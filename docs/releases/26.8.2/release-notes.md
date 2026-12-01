@@ -1,5 +1,7 @@
 # Keycloak.Admin.Sdk 26.8.2
 
+<img src="../../../src/assets/branding/keyclaok_ChaIT_02.png" alt="Keycloak.Admin.Sdk" width="480" />
+
 ## 中文升级说明
 
 本地候选面向 **Keycloak 26.8.2** 和 **.NET 10**。从 26.8.1 升级时，自建管理客户端最先需要配置 `kc-admin-api`。同时检查委派管理员的 Protocol Mapper 写入权限、动态客户端注册策略，以及应用对会话统计和令牌有效期的假设。`Keycloak.Admin.Sdk`、`Keycloak.Admin.Sdk.Protocols`、`Keycloak.Admin.Sdk.Hosting` 和 `Keycloak.Admin.Sdk.Platform` 统一使用 `26.8.2`，NuGet 发布状态为待发布。

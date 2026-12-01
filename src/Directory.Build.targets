@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <PackageIcon>keyclaok_ChaIT_03.png</PackageIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)assets/branding/$(PackageIcon)" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>
