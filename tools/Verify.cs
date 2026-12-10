@@ -61,7 +61,7 @@ return await ScriptHost.ExecuteAsync(args,
         ["Keycloak.Admin.Sdk"] = ["Microsoft.Extensions.Http", "Microsoft.Extensions.Http.Resilience"],
         ["Keycloak.Admin.Sdk.Platform"] = ["Keycloak.Admin.Sdk.Protocols", "Microsoft.FeatureManagement", "Microsoft.FeatureManagement.Telemetry.ApplicationInsights"],
         ["Keycloak.Admin.Sdk.Protocols"] = ["Keycloak.Admin.Sdk", "Microsoft.IdentityModel.JsonWebTokens", "Microsoft.Bcl.Cryptography", "System.Security.Cryptography.Cose"],
-        ["Keycloak.Admin.Sdk.Hosting"] = ["Keycloak.Admin.Sdk.Protocols", "ITfoxtec.Identity.Saml2", "System.Security.Cryptography.Pkcs", "System.Security.Cryptography.Xml", "Microsoft.AspNetCore.Authentication.OpenIdConnect", "Microsoft.AspNetCore.Authentication.JwtBearer"]
+        ["Keycloak.Admin.Sdk.Hosting"] = ["Keycloak.Admin.Sdk.Protocols", "ITfoxtec.Identity.Saml2", "Microsoft.IdentityModel.Protocols.OpenIdConnect", "Microsoft.IdentityModel.Tokens.Saml", "System.Security.Cryptography.Pkcs", "System.Security.Cryptography.Xml", "Microsoft.AspNetCore.Authentication.OpenIdConnect", "Microsoft.AspNetCore.Authentication.JwtBearer"]
     };
     foreach (var (id, expected) in dependencies)
     {
@@ -75,8 +75,9 @@ return await ScriptHost.ExecuteAsync(args,
         (string Dependency, string Version)[] versions = id switch
         {
             "Keycloak.Admin.Sdk" => [("Microsoft.Extensions.Http", "10.0.16"), ("Microsoft.Extensions.Http.Resilience", "10.11.1")],
-            "Keycloak.Admin.Sdk.Protocols" => [("Microsoft.Bcl.Cryptography", "10.0.16"), ("System.Security.Cryptography.Cose", "10.0.16")],
-            "Keycloak.Admin.Sdk.Hosting" => [("System.Security.Cryptography.Pkcs", "10.0.16"), ("System.Security.Cryptography.Xml", "10.0.16"),
+            "Keycloak.Admin.Sdk.Protocols" => [("Microsoft.IdentityModel.JsonWebTokens", "8.25.0"), ("Microsoft.Bcl.Cryptography", "10.0.16"), ("System.Security.Cryptography.Cose", "10.0.16")],
+            "Keycloak.Admin.Sdk.Hosting" => [("ITfoxtec.Identity.Saml2", "4.23.1"), ("Microsoft.IdentityModel.Protocols.OpenIdConnect", "8.25.0"), ("Microsoft.IdentityModel.Tokens.Saml", "8.25.0"),
+                ("System.Security.Cryptography.Pkcs", "10.0.16"), ("System.Security.Cryptography.Xml", "10.0.16"),
                 ("Microsoft.AspNetCore.Authentication.OpenIdConnect", "10.0.16"), ("Microsoft.AspNetCore.Authentication.JwtBearer", "10.0.16")],
             _ => []
         };
@@ -107,10 +108,13 @@ static async Task CheckPackageAuditAsync(string root, string project, Cancellati
     // The CLI can exit successfully while reporting vulnerabilities; inspect its structured report.
     // Evaluate the consumer with the same package/project-reference mode used for its restore.
     var environment = packageFeed is null ? null : new Dictionary<string, string?> { ["SdkPackageFeed"] = packageFeed };
-    var result = await ScriptHost.RunAsync(root, "dotnet", ["package", "list", "--project", project,
-        "--vulnerable", "--include-transitive", "--no-restore", "--format", "json", "--output-version", "1"], ct, capture: true, environment: environment);
-    if (result.ExitCode != 0 || !string.IsNullOrWhiteSpace(result.StandardError))
-        throw new InvalidDataException("NuGet audit did not complete cleanly: " + result.StandardOutput + result.StandardError);
-    PackageAudit.Validate(result.StandardOutput);
-    Console.WriteLine("PASS NuGet vulnerability audit (direct and transitive): " + project);
+    foreach (string audit in new[] { "--vulnerable", "--deprecated" })
+    {
+        var result = await ScriptHost.RunAsync(root, "dotnet", ["package", "list", "--project", project,
+            audit, "--include-transitive", "--no-restore", "--format", "json", "--output-version", "1"], ct, capture: true, environment: environment);
+        if (result.ExitCode != 0 || !string.IsNullOrWhiteSpace(result.StandardError))
+            throw new InvalidDataException("NuGet audit did not complete cleanly: " + result.StandardOutput + result.StandardError);
+        PackageAudit.Validate(result.StandardOutput);
+        Console.WriteLine($"PASS NuGet {audit} audit (direct and transitive; critical deprecations rejected): {project}");
+    }
 }

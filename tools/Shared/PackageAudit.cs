@@ -19,8 +19,12 @@ internal static class PackageAudit
                 foreach (string kind in new[] { "topLevelPackages", "transitivePackages" })
                     if (framework.TryGetProperty(kind, out var packages))
                         foreach (var package in packages.EnumerateArray())
+                        {
                             if (package.TryGetProperty("vulnerabilities", out var vulnerabilities) && vulnerabilities.GetArrayLength() > 0)
                                 throw new InvalidDataException($"Vulnerable dependency in {project.GetProperty("path").GetString()}: {package.GetProperty("id").GetString()} {package.GetProperty("resolvedVersion").GetString()}.");
+                            if (package.TryGetProperty("deprecationReasons", out var reasons) && reasons.EnumerateArray().Any(reason => reason.GetString() == "CriticalBugs"))
+                                throw new InvalidDataException($"Dependency deprecated for critical bugs in {project.GetProperty("path").GetString()}: {package.GetProperty("id").GetString()} {package.GetProperty("resolvedVersion").GetString()}.");
+                        }
         }
     }
 }

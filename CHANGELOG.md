@@ -4,14 +4,16 @@
 
 ## 26.8.1.2（开发中 / Unreleased）
 
-- COSE 与传递 CBOR 更新至 10.0.16，Protocols 显式声明 Bcl.Cryptography 10.0.16 安全下限，修复 CVE-2026-128145 与 CVE-2026-133286。HTTP、ASP.NET Core 认证与 Pkcs/Xml 同步至 10.0.16，Http.Resilience 更新至 10.11.1；IdentityModel 8.23.0 与 ITfoxtec SAML 4.21.1 保持原版本。
+- COSE 与传递 CBOR 更新至 10.0.16，Protocols 显式声明 Bcl.Cryptography 10.0.16 安全下限，修复 CVE-2026-128145 与 CVE-2026-133286。HTTP、ASP.NET Core 认证与 Pkcs/Xml 同步至 10.0.16，Http.Resilience 更新至 10.11.1；IdentityModel 依赖族统一至 8.25.0，ITfoxtec SAML 更新至 4.23.1。
 - 固定 SDK 10.0.405、Alpine SDK 10.0.405 和 ASP.NET 运行时 10.0.16，更新测试 SDK 与覆盖率收集器。验证流程检查发布依赖版本、直接/传递漏洞，以及独立 NuGet 消费者实际加载的加密组件版本。
+- SAML Artifact 保持现有单值 API，在回调和状态验证后对参数逐一编码，使用新版 GET Binding 要求的 QueryString。新增特殊 Base64/RelayState、重复与冲突 POST 字段回归；Hosting 门禁最低 37 项测试。安全审计增加 CriticalBugs 弃用检测，独立包消费要求九个 IdentityModel 组件均为 8.25.0。
 - 补齐错误正文捕获流、错误消息白名单与异常 JSON 的安全回归，简化媒体类型解析后的冗余判断。隔离协议测试使用容器临时内容目录，避免 Windows 挂载目录上的递归文件监听。
-- 本次补丁验证通过：747 项单测及既有覆盖率门禁、四包打包与独立消费、直接/传递依赖漏洞审计、Linux Native AOT 包消费。标准协议托管 434/434、原生 391/391；兼容协议两种模式各 20/20，新输入证据已归档。
-- Update COSE and transitive CBOR to 10.0.16, and publish an explicit Bcl.Cryptography 10.0.16 security floor from Protocols to fix CVE-2026-128145 and CVE-2026-133286. Update HTTP, ASP.NET Core authentication and Pkcs/Xml to 10.0.16, and Http.Resilience to 10.11.1; retain IdentityModel 8.23.0 and ITfoxtec SAML 4.21.1.
+- 本次补丁验证通过：752 项单测及既有覆盖率门禁、四包打包与独立消费、直接/传递依赖漏洞和严重缺陷弃用审计、Linux Native AOT 包消费。标准协议托管 434/434、原生 391/391；兼容协议两种模式各 20/20，新输入证据已归档。
+- Update COSE and transitive CBOR to 10.0.16, and publish an explicit Bcl.Cryptography 10.0.16 security floor from Protocols to fix CVE-2026-128145 and CVE-2026-133286. Update HTTP, ASP.NET Core authentication and Pkcs/Xml to 10.0.16, and Http.Resilience to 10.11.1; align the IdentityModel family at 8.25.0 and update ITfoxtec SAML to 4.23.1.
 - Pin SDK 10.0.405 and the Alpine SDK/runtime images to 10.0.405/10.0.16. Update test tooling, verify published dependency versions, audit direct/transitive vulnerabilities, and check the cryptography versions loaded by an independent NuGet consumer.
+- Preserve the scalar Artifact API, encode each validated value into the GET binding's QueryString, and cover opaque Base64/RelayState and ambiguous POST fields. Require at least 37 Hosting tests, reject CriticalBugs deprecations, and verify all nine IdentityModel runtime components at 8.25.0 in the independent package consumer.
 - Cover bounded error-body streams, reviewed display messages and malformed JSON, and remove a redundant post-parse media-type check. Use a temporary content root for isolated protocol hosts to avoid recursive file watchers over Windows mounts.
-- Validate this patch with all 747 unit tests and existing coverage gates, four-package packing and consumption, direct/transitive vulnerability audits, and Linux Native AOT package consumption. Standard protocols pass 434/434 Managed and 391/391 native checks; legacy protocols pass 20/20 in each mode, with current-input evidence archived.
+- Validate this patch with all 752 unit tests and existing coverage gates, four-package packing and consumption, direct/transitive vulnerability and critical-bug deprecation audits, and Linux Native AOT package consumption. Standard protocols pass 434/434 Managed and 391/391 native checks; legacy protocols pass 20/20 in each mode, with current-input evidence archived.
 
 ## 26.8.1（本地候选通过验收 / Validated local candidate）
 

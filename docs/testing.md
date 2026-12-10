@@ -37,7 +37,7 @@ Windows 原生发布需要 Visual Studio C++ 桌面工具链和 Windows SDK；Li
 
 `Verify.cs` 检查生成一致性和门禁负向控制，再运行 MSTest，将本次目录写入 `artifacts/test-results/latest.txt`。覆盖率门禁只读取该次 TRX 引用的 Cobertura；操作缺失、重复、跳过、失败或低于 [coverage-policy.json](../tests/coverage-policy.json) 均返回非零。当前测试总数、实测指标及统计口径仅在 [覆盖率报告](contracts/test-coverage.md) 维护。
 
-Platform 与 Hosting 分别由 `Check-ModuleCoverage.cs` 读取独立 TRX/Cobertura，报告见 [Platform](contracts/platform-coverage.md)、[Hosting](contracts/hosting-coverage.md)。Platform 与 Hosting 均要求源码方法、行、分支覆盖率 100%；Hosting 的 35 项测试包含框架事件与 Options 重建、签名 SAML 完整绑定、独立签名后校验、HTTP/XML 边界、证书清理及乱序注销存储。策略见 [module-coverage-policy.json](../tests/module-coverage-policy.json)。
+Platform 与 Hosting 分别由 `Check-ModuleCoverage.cs` 读取独立 TRX/Cobertura，报告见 [Platform](contracts/platform-coverage.md)、[Hosting](contracts/hosting-coverage.md)。Platform 与 Hosting 均要求源码方法、行、分支覆盖率 100%；Hosting 的 37 项测试包含框架事件与 Options 重建、签名 SAML 完整绑定、独立签名后校验、HTTP/XML 边界、证书清理及乱序注销存储。策略见 [module-coverage-policy.json](../tests/module-coverage-policy.json)。
 
 需要单独收集覆盖率时：
 
@@ -59,9 +59,9 @@ dotnet run --file tools/Check-Coverage.cs -- --results=artifacts/test-results/ma
 | AutoFixture、Bogus | 请求样本、局部固定种子的用户数据 |
 | Moq、PasswordGenerator | token/策略交互次数、密码透传与错误脱敏 |
 
-`ManagedTestDataTests.cs` 中的测试数据工具只进入 MSTest 项目，不进入 AOT。关键字段、密码策略边界仍用明确样本；随机测试不依赖特定输出。核心包不引用测试依赖，`Verify.cs` 检查四个 nuspec 的直接依赖清单、安全补丁版本及包数量，并对解决方案和独立包消费项目执行包含传递依赖的 NuGet 漏洞审计。
+`ManagedTestDataTests.cs` 中的测试数据工具只进入 MSTest 项目，不进入 AOT。关键字段、密码策略边界仍用明确样本；随机测试不依赖特定输出。核心包不引用测试依赖，`Verify.cs` 检查四个 nuspec 的直接依赖清单、安全补丁版本及包数量，并对解决方案和独立包消费项目执行包含传递依赖的 NuGet 漏洞审计和 CriticalBugs 弃用审计。
 
-`Verify.cs` 在本开发分支将主包、Platform、Protocols 和 Hosting 四个包写入 `artifacts/packages/<packageVersion>/`。主包直接依赖 Microsoft.Extensions.Http 10.0.16 和 Microsoft.Extensions.Http.Resilience 10.11.1；Platform 直接依赖 Protocols、Microsoft.FeatureManagement 4.8.0 和官方 Application Insights 遥测适配器，主包为传递依赖，Platform 仅声明 Managed 支持；Protocols 依赖主包、IdentityModel、COSE 和显式 Bcl.Cryptography 10.0.16 安全版本下限，CBOR 10.0.16 由 COSE 传递引入；Hosting 依赖 Protocols、ASP.NET Core OIDC/JWT、ITfoxtec SAML、Pkcs 和 Xml，要求 ASP.NET Core 10.0.16 或更高的 10.0 补丁版本，仅声明 Managed 支持。Hosting 保留 Pkcs/Xml 10.0.16 的显式 NuGet 依赖，并用未声明直接 ASP.NET Core FrameworkReference 的独立消费项目验证实际加载的 Pkcs、Xml、COSE、CBOR 和 Bcl 均不低于 10.0.16。独立的版本目录避免混入其他版本产物。
+`Verify.cs` 在本开发分支将主包、Platform、Protocols 和 Hosting 四个包写入 `artifacts/packages/<packageVersion>/`。主包直接依赖 Microsoft.Extensions.Http 10.0.16 和 Microsoft.Extensions.Http.Resilience 10.11.1；Platform 直接依赖 Protocols、Microsoft.FeatureManagement 4.8.0 和官方 Application Insights 遥测适配器，主包为传递依赖，Platform 仅声明 Managed 支持；Protocols 依赖主包、IdentityModel、COSE 和显式 Bcl.Cryptography 10.0.16 安全版本下限，CBOR 10.0.16 由 COSE 传递引入；Hosting 依赖 Protocols、ASP.NET Core OIDC/JWT、ITfoxtec SAML、Pkcs 和 Xml，要求 ASP.NET Core 10.0.16 或更高的 10.0 补丁版本，仅声明 Managed 支持。Hosting 使用 ITfoxtec 4.23.1，显式约束 Protocols.OpenIdConnect 和 Tokens.Saml 至 8.25.0，使九个 IdentityModel 组件统一为 8.25.0；包消费检查实际加载的全部九个组件版本。Hosting 保留 Pkcs/Xml 10.0.16 的显式 NuGet 依赖，并用未声明直接 ASP.NET Core FrameworkReference 的独立消费项目验证实际加载的 Pkcs、Xml、COSE、CBOR 和 Bcl 均不低于 10.0.16。独立的版本目录避免混入其他版本产物。
 
 `ResilienceContracts.cs` 的七组测试验证默认关闭、408/429/5xx/连接故障重试及响应释放、写入/内容/Token POST 排除、401 组合次数与策略单次判断、单次/总超时、Retry-After、取消、命名读熔断及流交付边界；校验所有配置限制。该文件同时链接到 AotSmoke，原生程序从本次 NuGet 包还原并实际启用管道，覆盖序列化关闭反射及裁剪边界。
 
