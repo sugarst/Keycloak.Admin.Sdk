@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 2,
+  "status": "metadata-only-repack",
+  "packageVersion": "26.8.1.2",
+  "keycloakVersion": "26.8.1",
+  "keycloakSourceCommit": "24ed1dadf3f246a555adb6d3d4a99e9b3003fb3b",
+  "sdkCommit": "aedbcade6214de75b896ac55443200861b666a95",
+  "dotnetSdk": "10.0.405",
+  "sourceFingerprint": "7a82b9e501cb74dd211f38c115b8324bba1116ea679bc6eb698954f3fb18c249",
+  "applicationValidationFingerprint": "9f6fde6619a096af1781b0e31942a505c221f6c2e9d68ae4583d2591dbdd1ce1",
+  "finishedUtc": "2026-12-10T07:37:42.4995214+00:00",
+  "buildCommand": "dotnet pack -c Release --no-build --no-restore",
+  "packages": [
+    {
+      "id": "Keycloak.Admin.Sdk",
+      "file": "Keycloak.Admin.Sdk.26.8.1.2.nupkg",
+      "sha256": "d63e8b69cfc50b5bd4aff306483fe9b04047f788c96c6f6de69d3274402b57c3",
+      "icon": "keyclaok_ChaIT_03.png",
+      "iconSha256": "34fbe2423afb9d0bd33f4c2164fe90c238d1680cded0774af365acc95ebb1977",
+      "releaseNotesSha256": "43d3e63a5b4375d999e7cfaf0930e0e91dc550cf563d1e174ee7d9f7b368226c",
+      "binaryPayloadSha256": {
+        "lib/net10.0/Keycloak.Admin.Sdk.dll": "fc449bc4127aa568e39e4a7f0161b4c7575229990e01878e3b5ee0b7a485c7be"
+      }
+    },
+    {
+      "id": "Keycloak.Admin.Sdk.Hosting",
+      "file": "Keycloak.Admin.Sdk.Hosting.26.8.1.2.nupkg",
+      "sha256": "71f4ea6a29431e3e1e68f6fa65322d6d7b2ee56f859996166f40b0bc840cb771",
+      "icon": "keyclaok_ChaIT_03.png",
+      "iconSha256": "34fbe2423afb9d0bd33f4c2164fe90c238d1680cded0774af365acc95ebb1977",
+      "releaseNotesSha256": "43d3e63a5b4375d999e7cfaf0930e0e91dc550cf563d1e174ee7d9f7b368226c",
+      "binaryPayloadSha256": {
+        "lib/net10.0/Keycloak.Admin.Sdk.Hosting.dll": "9f8cda2f2c722254986f9bb530d09f482b5d944336f3ac37dc5fb168c0d25bfd"
+      }
+    },
+    {
+      "id": "Keycloak.Admin.Sdk.Platform",
+      "file": "Keycloak.Admin.Sdk.Platform.26.8.1.2.nupkg",
+      "sha256": "46684f6340207fca85fff31a2a73ca3f9f4ade3387de030f35a1bfdb8c3d2d83",
+      "icon": "keyclaok_ChaIT_03.png",
+      "iconSha256": "34fbe2423afb9d0bd33f4c2164fe90c238d1680cded0774af365acc95ebb1977",
+      "releaseNotesSha256": "43d3e63a5b4375d999e7cfaf0930e0e91dc550cf563d1e174ee7d9f7b368226c",
+      "binaryPayloadSha256": {
+        "lib/net10.0/Keycloak.Admin.Sdk.Platform.dll": "28207d4ac0696a127d1eb45a593a1759cbb3e58a6b02b61a4e4595f66f734d6b"
+      }
+    },
+    {
+      "id": "Keycloak.Admin.Sdk.Protocols",
+      "file": "Keycloak.Admin.Sdk.Protocols.26.8.1.2.nupkg",
+      "sha256": "7ca57fd681ba73a5c16bd45345f91986883b80ea4deb1fbae33a51513705d60d",
+      "icon": "keyclaok_ChaIT_03.png",
+      "iconSha256": "34fbe2423afb9d0bd33f4c2164fe90c238d1680cded0774af365acc95ebb1977",
+      "releaseNotesSha256": "43d3e63a5b4375d999e7cfaf0930e0e91dc550cf563d1e174ee7d9f7b368226c",
+      "binaryPayloadSha256": {
+        "lib/net10.0/Keycloak.Admin.Sdk.Protocols.dll": "652d426bb8cb9cf9a6864af0a10b5dd1bd82710d2241ca03c891a13c87559459"
+      }
+    }
+  ],
+  "brandAssets": [
+    {
+      "file": "src/Branding/icons/keyclaok_ChaIT_01.png",
+      "sha256": "5aa49be244c49919e0b163a59da4bc2e33995fe1dfaf33648bb47eb76b045ada"
+    },
+    {
+      "file": "src/Branding/icons/keyclaok_ChaIT_02.png",
+      "sha256": "37222ee2677d120cdd545eff9bad0ac2a43bef1c564d3374fb4d438b4a26c232"
+    },
+    {
+      "file": "src/Branding/icons/keyclaok_ChaIT_03.png",
+      "sha256": "34fbe2423afb9d0bd33f4c2164fe90c238d1680cded0774af365acc95ebb1977"
+    },
+    {
+      "file": "src/Branding/icons/keyclaok_ChaIT_04.png",
+      "sha256": "441bee398476491734c66eb666f1bacf5e9f600828bc81aae455e4e9476e64a0"
+    }
+  ],
+  "testsRun": false,
+  "allGatesPassed": false,
+  "binaryPayloadUnchanged": true,
+  "dependencyMetadataUnchanged": true,
+  "retainedBinarySourceCommit": "9281ba6df857b1523c9f0fa22f8dbf655f950ca9",
+  "retainedBinarySourceFingerprint": "94441c1721d78b97a312a9e5b81c4c4a17e031189cfb49045b2241b55cc22e4b",
+  "retainedBinaryApplicationFingerprint": "8655ef22bfd21cdb8d36eba86c975a5af66b9fa8e4435f64095e6969b0481e71",
+  "previousFullReleaseRecord": "docs/releases/26.8.1.2/8f433ce638aa41edafb4d4a6349f06be91ff07a29e7ff00274b8bef79ee89e6b.json",
+  "validationNote": "Icon-only repack at the maintainer request. No tests or complete release gates rerun. Existing Release binary payloads and dependency metadata are preserved byte-for-byte.",
+  "published": false
+}
