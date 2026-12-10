@@ -4,6 +4,8 @@
 
 ## 26.8.2.1（完整发布验收通过 / Full release acceptance passed）
 
+- 已发布 [GitHub Release v26.8.2.1](https://github.com/sugarst/Keycloak.Admin.Sdk/releases/tag/v26.8.2.1)，提供四包、清单、SHA-256 与验收归档，未上传 NuGet.org；见[发布回执](docs/releases/26.8.2.1/github-release.json)。 / Published on GitHub with four packages, manifest, checksums and acceptance evidence; no NuGet.org upload.
+
 - 四包统一为 `26.8.2.1`，目标仍为 Keycloak `26.8.2` / .NET 10，保留 520 项 Admin 操作及管理 scope 支持。合入安全补丁、SAML 4.23.1 Artifact 适配和 IdentityModel 8.25.0，保留 Bcl.Cryptography 10.0.16 安全下限。
 - 公共构建配置与 CPM 中央包管理、SDK 10.0.405 与容器基线、四包统一图标及中英文说明同步纳入发布检查；按最终版本重新生成协议与完整发布验收证据。
 - Version all four packages at `26.8.2.1`, retaining Keycloak `26.8.2`, .NET 10, 520 Admin operations and admin scope support. Include security patches, SAML 4.23.1 Artifact adaptation and IdentityModel 8.25.0, with the explicit Bcl.Cryptography 10.0.16 floor.
