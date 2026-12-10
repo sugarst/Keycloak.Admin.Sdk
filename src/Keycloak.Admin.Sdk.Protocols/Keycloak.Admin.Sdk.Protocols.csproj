@@ -9,7 +9,9 @@
     <InternalsVisibleTo Include="Keycloak.Admin.Sdk.Protocols.Tests" />
     <ProjectReference Include="../Keycloak.Admin.Sdk/Keycloak.Admin.Sdk.csproj" />
     <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.23.0" />
-    <PackageReference Include="System.Security.Cryptography.Cose" Version="10.0.15" />
+    <!-- IdentityModel permits an older vulnerable Bcl version; publish this security floor to consumers. -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageReference Include="System.Security.Cryptography.Cose" Version="10.0.16" />
     <None Update="README.md" Pack="true" PackagePath="/" />
     <EmbeddedResource Include="../../contracts/platform-capabilities.json" LogicalName="Keycloak.Admin.Sdk.Protocols.PlatformCapabilities.json" />
   </ItemGroup>

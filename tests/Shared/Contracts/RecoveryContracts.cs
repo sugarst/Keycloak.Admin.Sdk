@@ -11,7 +11,7 @@ public static class RecoveryContracts
         await ErrorsAsync(); await ReplayAsync(); await StreamAsync(); await ConcurrencyAsync(); await FailuresAsync();
     }
 
-    public static async Task ErrorsAsync()
+    public static async Task ErrorsAsync(Action<Stream>? inspectCaptureStream = null)
     {
         foreach (var (status, kind) in new[] { (400, KeycloakErrorKind.BadRequest), (401, KeycloakErrorKind.Unauthorized),
             (403, KeycloakErrorKind.Forbidden), (404, KeycloakErrorKind.NotFound), (409, KeycloakErrorKind.Conflict), (500, KeycloakErrorKind.Unknown) })
@@ -44,6 +44,30 @@ public static class RecoveryContracts
             && details.Headers["x-request-id"].SequenceEqual(["first", "second"]), "native response preserves bytes and headers");
         Check(raw.Message == "The specified domain is invalid." && !raw.ToString().Contains("private-domain"), "legacy display never copies the domain");
 
+        foreach (string message in new[] { "Organization cannot be null.", "Group name is missing", "Group representation is missing", "Domain name cannot be empty", "Could not create user" })
+        {
+            handler.Action = (_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.BadRequest)
+            {
+                Content = new StringContent("{\"errorMessage\":\"" + message + "\"}", Encoding.UTF8, "application/problem+json")
+            });
+            var allowed = await Expect<KeycloakAdminException>(() => client.SendAsync(HttpMethod.Post, "/admin/serverinfo"));
+            Check(allowed.Message == message, "only explicitly reviewed server messages are displayed");
+        }
+        foreach (var (body, mediaType) in new (string Body, string? MediaType)[]
+        {
+            ("{", "application/json"), ("[]", "application/json"), ("{}", "application/json"),
+            ("{\"errorMessage\":123}", "application/json"), ("{\"errorMessage\":null}", "application/json"),
+            ("{\"errorMessage\":\"private-value\"}", "application/json"), (json, "text/plain"), (json, "invalid media type"), (json, null)
+        })
+        {
+            var content = new ByteArrayContent(Encoding.UTF8.GetBytes(body));
+            if (mediaType is not null) content.Headers.TryAddWithoutValidation("Content-Type", mediaType);
+            handler.Action = (_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.BadRequest) { Content = content });
+            var rejected = await Expect<KeycloakAdminException>(() => client.SendAsync(HttpMethod.Post, "/admin/serverinfo"));
+            Check(rejected.Message == "Keycloak Admin API returned 400 for POST." && rejected.Response is { BodyState: AdminErrorBodyState.Complete } captured
+                && Encoding.UTF8.GetString(captured.Content.Span) == body, "untrusted, malformed and non-JSON messages remain in the raw response only");
+        }
+
         const string html = "<html>proxy error</html>";
         handler.Action = (_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.BadGateway)
         {
@@ -57,10 +81,13 @@ public static class RecoveryContracts
         foreach (int size in new[] { 0, 65536, 65537 })
         {
             var bytes = Enumerable.Repeat((byte)0xAB, size).ToArray();
-            handler.Action = (_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.BadRequest) { Content = new ByteArrayContent(bytes) });
-            var failure = await Expect<KeycloakAdminException>(() => client.SendAsync(HttpMethod.Post, "/admin/serverinfo"));
-            Check(failure.Response is { } captured && captured.Content.Span.SequenceEqual(bytes.AsSpan(0, Math.Min(size, 65536)))
-                && captured.BodyState == (size > 65536 ? AdminErrorBodyState.Truncated : AdminErrorBodyState.Complete), "empty, exact-limit, and truncated bodies are distinguished");
+            foreach (var content in new HttpContent[] { new ByteArrayContent(bytes), new SynchronousErrorContent(bytes, inspectCaptureStream) })
+            {
+                handler.Action = (_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.BadRequest) { Content = content });
+                var failure = await Expect<KeycloakAdminException>(() => client.SendAsync(HttpMethod.Post, "/admin/serverinfo"));
+                Check(failure.Response is { } captured && captured.Content.Span.SequenceEqual(bytes.AsSpan(0, Math.Min(size, 65536)))
+                    && captured.BodyState == (size > 65536 ? AdminErrorBodyState.Truncated : AdminErrorBodyState.Complete), "empty, exact-limit, and truncated bodies are distinguished for asynchronous and synchronous writers");
+            }
         }
 
         handler.Action = (_, _) => Task.FromResult(Ok("broken JSON"));
@@ -313,6 +340,29 @@ public static class RecoveryContracts
         protected override Task SerializeToStreamAsync(Stream stream, TransportContext? context) { Read = true; throw new InvalidOperationException("sensitive body must not be read"); }
         protected override bool TryComputeLength(out long length) { length = 0; return false; }
         protected override void Dispose(bool disposing) { Disposed = true; base.Dispose(disposing); }
+    }
+
+    private sealed class SynchronousErrorContent(byte[] bytes, Action<Stream>? inspect) : HttpContent
+    {
+        protected override Task SerializeToStreamAsync(Stream stream, TransportContext? context)
+        {
+            Check(!stream.CanRead && !stream.CanSeek && stream.CanWrite, "custom content receives a forward-only write stream");
+            inspect?.Invoke(stream);
+            foreach (Action unsupported in new Action[]
+            {
+                () => _ = stream.Length, () => _ = stream.Position, () => stream.Position = 0,
+                () => _ = stream.Read(new byte[1], 0, 1), () => stream.Seek(0, SeekOrigin.Begin), () => stream.SetLength(0)
+            })
+            {
+                try { unsupported(); }
+                catch (NotSupportedException) { continue; }
+                throw new InvalidOperationException("Error capture stream must reject unsupported operations.");
+            }
+            stream.Flush();
+            stream.Write(bytes, 0, bytes.Length);
+            return Task.CompletedTask;
+        }
+        protected override bool TryComputeLength(out long length) { length = 0; return false; }
     }
 
     private sealed class SlowContent : HttpContent

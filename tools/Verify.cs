@@ -3,6 +3,7 @@
 #:property PublishAot=false
 #:include Shared/ScriptSupport.cs
 #:include Shared/TargetBaseline.cs
+#:include Shared/PackageAudit.cs
 
 using System.IO.Compression;
 using System.Runtime.InteropServices;
@@ -27,6 +28,7 @@ return await ScriptHost.ExecuteAsync(args,
         await ScriptHost.RunCheckedAsync(root, "dotnet", ["build", "tools/" + script, "-p:UseAppHost=false", "-o", toolsOutput + "/" + Path.GetFileNameWithoutExtension(script)], ct);
     await ScriptHost.RunCheckedAsync(root, "dotnet", ["build", "local/keycloak/Service.cs", "-p:UseAppHost=false", "-o", toolsOutput + "/Service"], ct);
     await ScriptHost.RunCheckedAsync(root, "dotnet", ["build", "Keycloak.Admin.Sdk.slnx", "-c", "Release"], ct);
+    await CheckPackageAuditAsync(root, "Keycloak.Admin.Sdk.slnx", ct);
     await ScriptHost.RunCheckedAsync(root, "dotnet", ["run", "--file", "tools/Generate-TestMatrix.cs", "--", "--check"], ct);
     await ScriptHost.RunCheckedAsync(root, "dotnet", ["run", "--file", "tools/Generate-LiveRoutes.cs", "--", "--check"], ct);
     await ScriptHost.RunCheckedAsync(root, "dotnet", ["run", "--file", "tools/Check-AdminRoutes.cs"], ct);
@@ -58,7 +60,7 @@ return await ScriptHost.ExecuteAsync(args,
     {
         ["Keycloak.Admin.Sdk"] = ["Microsoft.Extensions.Http", "Microsoft.Extensions.Http.Resilience"],
         ["Keycloak.Admin.Sdk.Platform"] = ["Keycloak.Admin.Sdk.Protocols", "Microsoft.FeatureManagement", "Microsoft.FeatureManagement.Telemetry.ApplicationInsights"],
-        ["Keycloak.Admin.Sdk.Protocols"] = ["Keycloak.Admin.Sdk", "Microsoft.IdentityModel.JsonWebTokens", "System.Security.Cryptography.Cose"],
+        ["Keycloak.Admin.Sdk.Protocols"] = ["Keycloak.Admin.Sdk", "Microsoft.IdentityModel.JsonWebTokens", "Microsoft.Bcl.Cryptography", "System.Security.Cryptography.Cose"],
         ["Keycloak.Admin.Sdk.Hosting"] = ["Keycloak.Admin.Sdk.Protocols", "ITfoxtec.Identity.Saml2", "System.Security.Cryptography.Pkcs", "System.Security.Cryptography.Xml", "Microsoft.AspNetCore.Authentication.OpenIdConnect", "Microsoft.AspNetCore.Authentication.JwtBearer"]
     };
     foreach (var (id, expected) in dependencies)
@@ -70,15 +72,23 @@ return await ScriptHost.ExecuteAsync(args,
         var actual = manifest.Descendants().Where(e => e.Name.LocalName == "dependency").Select(e => (string)e.Attribute("id")!);
         if (!expected.ToHashSet(StringComparer.OrdinalIgnoreCase).SetEquals(actual))
             throw new InvalidDataException($"Unexpected dependencies in {id}: {string.Join(", ", actual)}");
-        if (id == "Keycloak.Admin.Sdk")
-            foreach (var (dependency, version) in new[] { ("Microsoft.Extensions.Http", "10.0.15"), ("Microsoft.Extensions.Http.Resilience", "10.11.0") })
-                if (manifest.Descendants().Single(e => e.Name.LocalName == "dependency" && (string?)e.Attribute("id") == dependency).Attribute("version")!.Value != version)
-                    throw new InvalidDataException($"Unexpected dependency version for {dependency}.");
+        (string Dependency, string Version)[] versions = id switch
+        {
+            "Keycloak.Admin.Sdk" => [("Microsoft.Extensions.Http", "10.0.16"), ("Microsoft.Extensions.Http.Resilience", "10.11.1")],
+            "Keycloak.Admin.Sdk.Protocols" => [("Microsoft.Bcl.Cryptography", "10.0.16"), ("System.Security.Cryptography.Cose", "10.0.16")],
+            "Keycloak.Admin.Sdk.Hosting" => [("System.Security.Cryptography.Pkcs", "10.0.16"), ("System.Security.Cryptography.Xml", "10.0.16"),
+                ("Microsoft.AspNetCore.Authentication.OpenIdConnect", "10.0.16"), ("Microsoft.AspNetCore.Authentication.JwtBearer", "10.0.16")],
+            _ => []
+        };
+        foreach (var (dependency, version) in versions)
+            if (manifest.Descendants().Single(e => e.Name.LocalName == "dependency" && (string?)e.Attribute("id") == dependency).Attribute("version")!.Value != version)
+                throw new InvalidDataException($"Unexpected dependency version for {dependency}.");
     }
     if (Directory.GetFiles(feed, "*.nupkg").Length != dependencies.Count)
         throw new InvalidDataException($"Expected exactly {dependencies.Count} SDK packages in {feed}.");
     await ScriptHost.RunCheckedAsync(root, "dotnet", ["run", "--project", "tests/Keycloak.Admin.Sdk.Hosting.Tests/PackageSmoke", "-c", "Release", "-p:SdkPackageFeed=" + feed,
         "-p:RestorePackagesPath=" + Path.Combine(root, testResults, "hosting-package-cache")], ct);
+    await CheckPackageAuditAsync(root, "tests/Keycloak.Admin.Sdk.Hosting.Tests/PackageSmoke/PackageSmoke.csproj", ct, feed);
     if (args.Contains("--native-container"))
         await ScriptHost.RunCheckedAsync(root, "docker", ["build", .. target.DockerBuildArgs, "--build-context", "sdkpackages=" + feed, "-f", "tests/Keycloak.Admin.Sdk.AotSmoke/Dockerfile", "--target", "export",
             "--output", "type=local,dest=artifacts/aot/linux-musl-x64", "."], ct);
@@ -91,3 +101,16 @@ return await ScriptHost.ExecuteAsync(args,
         await ScriptHost.RunCheckedAsync(root, executable, [], ct);
     }
 });
+
+static async Task CheckPackageAuditAsync(string root, string project, CancellationToken ct, string? packageFeed = null)
+{
+    // The CLI can exit successfully while reporting vulnerabilities; inspect its structured report.
+    // Evaluate the consumer with the same package/project-reference mode used for its restore.
+    var environment = packageFeed is null ? null : new Dictionary<string, string?> { ["SdkPackageFeed"] = packageFeed };
+    var result = await ScriptHost.RunAsync(root, "dotnet", ["package", "list", "--project", project,
+        "--vulnerable", "--include-transitive", "--no-restore", "--format", "json", "--output-version", "1"], ct, capture: true, environment: environment);
+    if (result.ExitCode != 0 || !string.IsNullOrWhiteSpace(result.StandardError))
+        throw new InvalidDataException("NuGet audit did not complete cleanly: " + result.StandardOutput + result.StandardError);
+    PackageAudit.Validate(result.StandardOutput);
+    Console.WriteLine("PASS NuGet vulnerability audit (direct and transitive): " + project);
+}

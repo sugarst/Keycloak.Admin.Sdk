@@ -8,5 +8,6 @@
     <Compile Include="../../tools/ApplicationAcceptance.cs" Link="ApplicationAcceptance.cs" />
     <Compile Include="../../tools/Shared/IntegrationBuild.cs" Link="IntegrationBuild.cs" />
     <Compile Include="../../tools/Shared/StageTimings.cs" Link="StageTimings.cs" />
+    <Compile Include="../../tools/Shared/PackageAudit.cs" Link="PackageAudit.cs" />
   </ItemGroup>
 </Project>

@@ -2,6 +2,17 @@
 
 记录可分发版本的变化；本地候选通过验收后生成的机器记录见 [docs/releases](docs/releases/README.md)。实际发布以对应发布记录中的 NuGet 链接和发布时间为准。
 
+## 26.8.1.2（开发中 / Unreleased）
+
+- COSE 与传递 CBOR 更新至 10.0.16，Protocols 显式声明 Bcl.Cryptography 10.0.16 安全下限，修复 CVE-2026-128145 与 CVE-2026-133286。HTTP、ASP.NET Core 认证与 Pkcs/Xml 同步至 10.0.16，Http.Resilience 更新至 10.11.1；IdentityModel 8.23.0 与 ITfoxtec SAML 4.21.1 保持原版本。
+- 固定 SDK 10.0.405、Alpine SDK 10.0.405 和 ASP.NET 运行时 10.0.16，更新测试 SDK 与覆盖率收集器。验证流程检查发布依赖版本、直接/传递漏洞，以及独立 NuGet 消费者实际加载的加密组件版本。
+- 补齐错误正文捕获流、错误消息白名单与异常 JSON 的安全回归，简化媒体类型解析后的冗余判断。隔离协议测试使用容器临时内容目录，避免 Windows 挂载目录上的递归文件监听。
+- 本次补丁验证通过：747 项单测及既有覆盖率门禁、四包打包与独立消费、直接/传递依赖漏洞审计、Linux Native AOT 包消费。标准协议托管 434/434、原生 391/391；兼容协议两种模式各 20/20，新输入证据已归档。
+- Update COSE and transitive CBOR to 10.0.16, and publish an explicit Bcl.Cryptography 10.0.16 security floor from Protocols to fix CVE-2026-128145 and CVE-2026-133286. Update HTTP, ASP.NET Core authentication and Pkcs/Xml to 10.0.16, and Http.Resilience to 10.11.1; retain IdentityModel 8.23.0 and ITfoxtec SAML 4.21.1.
+- Pin SDK 10.0.405 and the Alpine SDK/runtime images to 10.0.405/10.0.16. Update test tooling, verify published dependency versions, audit direct/transitive vulnerabilities, and check the cryptography versions loaded by an independent NuGet consumer.
+- Cover bounded error-body streams, reviewed display messages and malformed JSON, and remove a redundant post-parse media-type check. Use a temporary content root for isolated protocol hosts to avoid recursive file watchers over Windows mounts.
+- Validate this patch with all 747 unit tests and existing coverage gates, four-package packing and consumption, direct/transitive vulnerability audits, and Linux Native AOT package consumption. Standard protocols pass 434/434 Managed and 391/391 native checks; legacy protocols pass 20/20 in each mode, with current-input evidence archived.
+
 ## 26.8.1（本地候选通过验收 / Validated local candidate）
 
 - 更新 COSE、HTTP、ASP.NET Core 认证与加密依赖。通过 COSE 传递解析 `System.Formats.Cbor` 10.0.15，修复 `CVE-2026-118747`。同步更新 SAML 和测试依赖。

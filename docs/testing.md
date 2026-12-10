@@ -2,6 +2,8 @@
 
 从仓库根目录运行；.NET SDK 版本以 [global.json](../global.json) 为准。文件式工具支持 `--help`；全部工具入口、参数和文件影响见 [tools 工具总览](tools-overview.md)。YAML 使用 `.yaml`；升级与发布验收见 [单基线流程](single-target-workflow.md)。
 
+修改文件式工具或其共享源码后，可用 `dotnet run --no-cache --file tools/Verify.cs` 强制重新构建，确保执行当前源码的验证规则。
+
 ## 常用入口
 
 | 目的 | 命令 |
@@ -57,15 +59,17 @@ dotnet run --file tools/Check-Coverage.cs -- --results=artifacts/test-results/ma
 | AutoFixture、Bogus | 请求样本、局部固定种子的用户数据 |
 | Moq、PasswordGenerator | token/策略交互次数、密码透传与错误脱敏 |
 
-`ManagedTestDataTests.cs` 中的测试数据工具只进入 MSTest 项目，不进入 AOT。关键字段、密码策略边界仍用明确样本；随机测试不依赖特定输出。核心包不引用测试依赖，`Verify.cs` 检查四个 nuspec 的直接依赖清单及包数量。
+`ManagedTestDataTests.cs` 中的测试数据工具只进入 MSTest 项目，不进入 AOT。关键字段、密码策略边界仍用明确样本；随机测试不依赖特定输出。核心包不引用测试依赖，`Verify.cs` 检查四个 nuspec 的直接依赖清单、安全补丁版本及包数量，并对解决方案和独立包消费项目执行包含传递依赖的 NuGet 漏洞审计。
 
-`Verify.cs` 在本开发分支将主包、Platform、Protocols 和 Hosting 四个包写入 `artifacts/packages/<packageVersion>/`。主包直接依赖 Microsoft.Extensions.Http 10.0.15 和 Microsoft.Extensions.Http.Resilience 10.11.0；Platform 直接依赖 Protocols、Microsoft.FeatureManagement 4.8.0 和官方 Application Insights 遥测适配器，主包为传递依赖，Platform 仅声明 Managed 支持；Protocols 依赖主包、IdentityModel 和 COSE，CBOR 由 COSE 传递引入；Hosting 依赖 Protocols、ASP.NET Core OIDC/JWT、ITfoxtec SAML、Pkcs 和 Xml，要求 ASP.NET Core 10.0.14 或更高的 10.0 补丁版本，仅声明 Managed 支持。Hosting 保留 Pkcs/Xml 10.0.15 的显式 NuGet 依赖，并用未声明直接 ASP.NET Core FrameworkReference 的独立消费项目验证实际恢复版本。独立的版本目录避免混入其他版本产物。
+`Verify.cs` 在本开发分支将主包、Platform、Protocols 和 Hosting 四个包写入 `artifacts/packages/<packageVersion>/`。主包直接依赖 Microsoft.Extensions.Http 10.0.16 和 Microsoft.Extensions.Http.Resilience 10.11.1；Platform 直接依赖 Protocols、Microsoft.FeatureManagement 4.8.0 和官方 Application Insights 遥测适配器，主包为传递依赖，Platform 仅声明 Managed 支持；Protocols 依赖主包、IdentityModel、COSE 和显式 Bcl.Cryptography 10.0.16 安全版本下限，CBOR 10.0.16 由 COSE 传递引入；Hosting 依赖 Protocols、ASP.NET Core OIDC/JWT、ITfoxtec SAML、Pkcs 和 Xml，要求 ASP.NET Core 10.0.16 或更高的 10.0 补丁版本，仅声明 Managed 支持。Hosting 保留 Pkcs/Xml 10.0.16 的显式 NuGet 依赖，并用未声明直接 ASP.NET Core FrameworkReference 的独立消费项目验证实际加载的 Pkcs、Xml、COSE、CBOR 和 Bcl 均不低于 10.0.16。独立的版本目录避免混入其他版本产物。
 
 `ResilienceContracts.cs` 的七组测试验证默认关闭、408/429/5xx/连接故障重试及响应释放、写入/内容/Token POST 排除、401 组合次数与策略单次判断、单次/总超时、Retry-After、取消、命名读熔断及流交付边界；校验所有配置限制。该文件同时链接到 AotSmoke，原生程序从本次 NuGet 包还原并实际启用管道，覆盖序列化关闭反射及裁剪边界。
 
 ## 原生与真实业务验收
 
 `Verify.cs` 的原生步骤通过 `SdkPackageFeed` 让 `AotSmoke` 引用本次本地 NuGet 主包与 Protocols 包（不引用 Managed Platform），源码链接执行完整管理操作矩阵、模型、适用的运行时、DI、能力策略及协议传输断言。直接构建 `AotSmoke` 项目时默认使用项目引用。托管通过后仍需实际发布并运行原生程序。Managed 快照验收记录 `snapshot-v1`，Native AOT 使用核心快照夹具并记录 `core-snapshot-v1`；官方微软引擎与遥测只在 Managed 单测中验证，详见 [平台开关面](platform-feature-gate.md)。
+
+隔离协议验收容器将 ASP.NET Core 内容目录设为 `/tmp`，避免宿主配置文件监听器递归扫描 Windows 挂载的源码和构建目录；工作目录、源码指纹和证据路径仍使用 `/workspace`。
 
 应用协议使用独立的 `Keycloak.Admin.Sdk.Protocols.Tests` 测试集和 `Check-ProtocolCoverage.cs` 门禁，要求其源码行和分支覆盖率 100%。`Test-ApplicationProtocols.cs` 对固定版本的临时 Keycloak 实例运行选定真实工作流，原生加 `--native-aot`；这些结果不等于完整协议晋升。全能力覆盖情况见 [矩阵](contracts/platform-capability-matrix.md) 和 [实施说明](full-platform-coverage.md)。
 
