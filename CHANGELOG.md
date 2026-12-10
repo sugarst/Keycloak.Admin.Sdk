@@ -4,8 +4,8 @@
 
 ## 26.8.1.2（开发中 / Unreleased）
 
-- 原样保存用户提供的四幅品牌 PNG，四包统一使用纯图形版 `keyclaok_ChaIT_03.png`；本轮按要求仅重打包并核对包内容、依赖及程序集哈希，未重新运行测试。
-- Preserve all four supplied brand PNGs byte-for-byte and use the symbol-only `keyclaok_ChaIT_03.png` in every package. Repack only as requested, checking package contents, dependencies and assembly hashes without rerunning tests.
+- 原样保存用户提供的四幅品牌 PNG，四包统一使用纯图形版 `keycloak-admin-sdk-icon.png`；本轮按要求仅重打包并核对包内容、依赖及程序集哈希，未重新运行测试。
+- Preserve all four supplied brand PNGs byte-for-byte and use the symbol-only `keycloak-admin-sdk-icon.png` in every package. Repack only as requested, checking package contents, dependencies and assembly hashes without rerunning tests.
 - 四包统一内嵌项目品牌 PNG 图标与本版中英文更新说明，同时提供包内 `RELEASE-NOTES.txt`。发布检查核对图标字节、尺寸、说明版本及四包一致性；图标和说明纳入验收指纹，重新生成候选及 SHA-256，依赖版本保持不变。
 - Embed one shared project PNG icon and bilingual release notes in all four packages, including `RELEASE-NOTES.txt`. Validate icon bytes/dimensions and versioned notes, fingerprint the publishing assets, and regenerate the candidate and SHA-256 hashes without changing dependency versions.
 - 将四个发布包的共同元数据抽取至 `src/Directory.Build.props`，所有显式包版本集中到 `Directory.Packages.props`，依赖版本与发布清单保持不变。固定仓库包源，为独立消费配置本地 SDK 包源映射；将中央版本和 NuGet 配置纳入验收指纹，并同步容器与 CI 缓存输入。

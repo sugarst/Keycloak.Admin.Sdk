@@ -78,12 +78,12 @@ return await ScriptHost.ExecuteAsync(args,
         using var notesReader = new StreamReader((package.GetEntry("RELEASE-NOTES.txt") ?? throw new InvalidDataException($"Missing release notes file in {id}.")).Open());
         if ((await notesReader.ReadToEndAsync(ct)).Replace("\r\n", "\n", StringComparison.Ordinal).Trim() != notes)
             throw new InvalidDataException($"Packaged release notes differ from the NuGet metadata in {id}.");
-        if (manifest.Descendants().SingleOrDefault(e => e.Name.LocalName == "icon")?.Value != "keyclaok_ChaIT_03.png")
+        if (manifest.Descendants().SingleOrDefault(e => e.Name.LocalName == "icon")?.Value != "keycloak-admin-sdk-icon.png")
             throw new InvalidDataException($"Missing shared package icon metadata in {id}.");
-        await using var iconStream = (package.GetEntry("keyclaok_ChaIT_03.png") ?? throw new InvalidDataException($"Missing package icon in {id}.")).Open();
+        await using var iconStream = (package.GetEntry("keycloak-admin-sdk-icon.png") ?? throw new InvalidDataException($"Missing package icon in {id}.")).Open();
         using var iconContent = new MemoryStream(); await iconStream.CopyToAsync(iconContent, ct);
         byte[] icon = iconContent.ToArray();
-        byte[] expectedIcon = await File.ReadAllBytesAsync(Path.Combine(root, "src/Branding/icons/keyclaok_ChaIT_03.png"), ct);
+        byte[] expectedIcon = await File.ReadAllBytesAsync(Path.Combine(root, "src/Branding/icons/keycloak-admin-sdk-icon.png"), ct);
         if (icon.Length is < 24 or > 1_048_576 || !icon.AsSpan(0, 8).SequenceEqual(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 })
             || BinaryPrimitives.ReadInt32BigEndian(icon.AsSpan(16, 4)) != BinaryPrimitives.ReadInt32BigEndian(expectedIcon.AsSpan(16, 4))
             || BinaryPrimitives.ReadInt32BigEndian(icon.AsSpan(20, 4)) != BinaryPrimitives.ReadInt32BigEndian(expectedIcon.AsSpan(20, 4))

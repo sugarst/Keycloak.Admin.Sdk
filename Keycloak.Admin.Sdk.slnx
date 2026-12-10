@@ -8,10 +8,10 @@
     <File Path="tests/PackageSmoke.NuGet.Config" />
   </Folder>
   <Folder Name="/Build/Branding/">
-    <File Path="src/Branding/icons/keyclaok_ChaIT_01.png" />
-    <File Path="src/Branding/icons/keyclaok_ChaIT_02.png" />
-    <File Path="src/Branding/icons/keyclaok_ChaIT_03.png" />
-    <File Path="src/Branding/icons/keyclaok_ChaIT_04.png" />
+    <File Path="src/Branding/icons/keycloak-admin-sdk-logo-stacked.png" />
+    <File Path="src/Branding/icons/keycloak-admin-sdk-logo-horizontal.png" />
+    <File Path="src/Branding/icons/keycloak-admin-sdk-icon.png" />
+    <File Path="src/Branding/icons/keycloak-admin-sdk-wordmark.png" />
     <File Path="src/Branding/RELEASE-NOTES.txt" />
   </Folder>
   <Folder Name="/src/">

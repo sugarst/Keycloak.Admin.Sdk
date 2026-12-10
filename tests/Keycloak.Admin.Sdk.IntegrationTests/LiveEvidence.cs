@@ -14,7 +14,7 @@ internal static class LiveEvidence
             .Concat(new[] { "global.json", "Directory.Build.props", "Directory.Packages.props", "NuGet.Config", "tests/PackageSmoke.NuGet.Config", "Keycloak.Admin.Sdk.slnx", "contracts/admin-api-routes.json", "contracts/baseline.json", "tests/Keycloak.Admin.Sdk.AotSmoke/Dockerfile", "tools/Shared/ScriptSupport.cs" }.Select(p => Path.Combine(root, p)))
             .Concat(new[] { "local/keycloak/kerberos/Dockerfile", "local/keycloak/kerberos/start.sh", "local/keycloak/kerberos/ticket.py" }.Select(p => Path.Combine(root, p)).Where(File.Exists))
             .Concat(new[] { "contracts/capabilities.json", "contracts/capability-rules.json", "Target.props", "tools/Shared/TargetBaseline.cs" }.Select(p => Path.Combine(root, p)))
-            .Concat(new[] { "src/Branding/icons/keyclaok_ChaIT_01.png", "src/Branding/icons/keyclaok_ChaIT_02.png", "src/Branding/icons/keyclaok_ChaIT_03.png", "src/Branding/icons/keyclaok_ChaIT_04.png", "src/Branding/RELEASE-NOTES.txt" }.Select(p => Path.Combine(root, p)))
+            .Concat(new[] { "src/Branding/icons/keycloak-admin-sdk-logo-stacked.png", "src/Branding/icons/keycloak-admin-sdk-logo-horizontal.png", "src/Branding/icons/keycloak-admin-sdk-icon.png", "src/Branding/icons/keycloak-admin-sdk-wordmark.png", "src/Branding/RELEASE-NOTES.txt" }.Select(p => Path.Combine(root, p)))
             .Concat(Directory.EnumerateFiles(Path.Combine(root, "contracts"), "*.json"))
             .Append(Path.Combine(root, "contracts/source-files.sha256"))
             .Select(Path.GetFullPath)
