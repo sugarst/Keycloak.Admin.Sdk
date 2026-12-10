@@ -1,6 +1,6 @@
 # Keycloak.Admin.Sdk 26.8.2
 
-<img src="../../../src/assets/branding/keyclaok_ChaIT_02.png" alt="Keycloak.Admin.Sdk" width="480" />
+<img src="../../../src/Branding/icons/keycloak-admin-sdk-logo-horizontal.png" alt="Keycloak.Admin.Sdk" width="480" />
 
 ## 中文升级说明
 

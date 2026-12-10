@@ -3,6 +3,8 @@
 记录可分发版本的变化；本地候选通过验收后生成的机器记录见 [docs/releases](docs/releases/README.md)。实际发布以对应发布记录中的 NuGet 链接和发布时间为准。
 
 ## 26.8.2 本地候选 / Validated local candidate
+- 合入 26.8.1.2 的安全依赖修复、SAML 4.23.1 / IdentityModel 8.25.0、CPM、SDK 10.0.405 与品牌资源，保留 Keycloak 26.8.2 目标及管理 scope 支持。下述历史候选验收对应合并前输入；合并后未刷新真实服务器与 Native AOT 验收。
+- Merge the 26.8.1.2 security dependency fixes, SAML 4.23.1 / IdentityModel 8.25.0, CPM, SDK 10.0.405 and branding while retaining the Keycloak 26.8.2 target and admin scope support. Historical candidate acceptance below refers to pre-merge inputs; live-server and Native AOT acceptance have not been refreshed for this merge.
 
 - 管理客户端须在签发 realm 分配 `kc-admin-api`。SDK 新增 `ClientCredentialsTokenProviderOptions.Scope` 来请求可选 scope。专项验证了 `401`、`403` 和 `200`。
 - 26.8.2 收紧 Protocol Mapper 委派写入和动态客户端注册策略，并按客户端可见性过滤会话统计。官方 OpenAPI 的哈希相同，SDK 继续覆盖 520 项 Admin 操作。
@@ -12,6 +14,27 @@
 - Managed and Linux Native AOT passed both FGAP routes, application protocols, coverage, and package consumption. All four 26.8.2 packages are local candidates.
 
 [中英文完整升级说明 / Complete bilingual upgrade notes](docs/releases/26.8.2/release-notes.md)
+
+## 26.8.1.2（开发中 / Unreleased）
+
+- 原样保存用户提供的四幅品牌 PNG，四包统一使用纯图形版 `keycloak-admin-sdk-icon.png`；本轮按要求仅重打包并核对包内容、依赖及程序集哈希，未重新运行测试。
+- Preserve all four supplied brand PNGs byte-for-byte and use the symbol-only `keycloak-admin-sdk-icon.png` in every package. Repack only as requested, checking package contents, dependencies and assembly hashes without rerunning tests.
+- 四包统一内嵌项目品牌 PNG 图标与本版中英文更新说明，同时提供包内 `RELEASE-NOTES.txt`。发布检查核对图标字节、尺寸、说明版本及四包一致性；图标和说明纳入验收指纹，重新生成候选及 SHA-256，依赖版本保持不变。
+- Embed one shared project PNG icon and bilingual release notes in all four packages, including `RELEASE-NOTES.txt`. Validate icon bytes/dimensions and versioned notes, fingerprint the publishing assets, and regenerate the candidate and SHA-256 hashes without changing dependency versions.
+- 将四个发布包的共同元数据抽取至 `src/Directory.Build.props`，所有显式包版本集中到 `Directory.Packages.props`，依赖版本与发布清单保持不变。固定仓库包源，为独立消费配置本地 SDK 包源映射；将中央版本和 NuGet 配置纳入验收指纹，并同步容器与 CI 缓存输入。
+- Extract shared publishing metadata into `src/Directory.Build.props` and centralize explicit package versions in `Directory.Packages.props`, preserving dependency versions and package manifests. Pin repository package sources, map SDK consumer references to the local feed, fingerprint central versions and NuGet configuration, and update container and CI cache inputs.
+- CPM 改造后的完整 Release 候选门禁通过：752 项单测及覆盖率、四包 Managed/Linux Native AOT 消费与安全审计；FGAP v1 两种模式各 492/492、v2 各 478/478，包含负向控制和已支持非稳定功能复验。候选清单保存四包 SHA-256 和来源指纹，尚未上传 NuGet。
+- Pass the full Release candidate gates after the CPM refactor: 752 unit tests and coverage, four-package Managed/Linux Native AOT consumption and security audits; 492/492 FGAP v1 and 478/478 v2 checks in each runtime, including negative controls and guarded checks for supported non-stable features. The unpublished candidate manifest records all four package hashes and source fingerprints.
+- COSE 与传递 CBOR 更新至 10.0.16，Protocols 显式声明 Bcl.Cryptography 10.0.16 安全下限，修复 CVE-2026-128145 与 CVE-2026-133286。HTTP、ASP.NET Core 认证与 Pkcs/Xml 同步至 10.0.16，Http.Resilience 更新至 10.11.1；IdentityModel 依赖族统一至 8.25.0，ITfoxtec SAML 更新至 4.23.1。
+- 固定 SDK 10.0.405、Alpine SDK 10.0.405 和 ASP.NET 运行时 10.0.16，更新测试 SDK 与覆盖率收集器。验证流程检查发布依赖版本、直接/传递漏洞，以及独立 NuGet 消费者实际加载的加密组件版本。
+- SAML Artifact 保持现有单值 API，在回调和状态验证后对参数逐一编码，使用新版 GET Binding 要求的 QueryString。新增特殊 Base64/RelayState、重复与冲突 POST 字段回归；Hosting 门禁最低 37 项测试。安全审计增加 CriticalBugs 弃用检测，独立包消费要求九个 IdentityModel 组件均为 8.25.0。
+- 补齐错误正文捕获流、错误消息白名单与异常 JSON 的安全回归，简化媒体类型解析后的冗余判断。隔离协议测试使用容器临时内容目录，避免 Windows 挂载目录上的递归文件监听。
+- 本次补丁验证通过：752 项单测及既有覆盖率门禁、四包打包与独立消费、直接/传递依赖漏洞和严重缺陷弃用审计、Linux Native AOT 包消费。标准协议托管 434/434、原生 391/391；兼容协议两种模式各 20/20，新输入证据已归档。
+- Update COSE and transitive CBOR to 10.0.16, and publish an explicit Bcl.Cryptography 10.0.16 security floor from Protocols to fix CVE-2026-128145 and CVE-2026-133286. Update HTTP, ASP.NET Core authentication and Pkcs/Xml to 10.0.16, and Http.Resilience to 10.11.1; align the IdentityModel family at 8.25.0 and update ITfoxtec SAML to 4.23.1.
+- Pin SDK 10.0.405 and the Alpine SDK/runtime images to 10.0.405/10.0.16. Update test tooling, verify published dependency versions, audit direct/transitive vulnerabilities, and check the cryptography versions loaded by an independent NuGet consumer.
+- Preserve the scalar Artifact API, encode each validated value into the GET binding's QueryString, and cover opaque Base64/RelayState and ambiguous POST fields. Require at least 37 Hosting tests, reject CriticalBugs deprecations, and verify all nine IdentityModel runtime components at 8.25.0 in the independent package consumer.
+- Cover bounded error-body streams, reviewed display messages and malformed JSON, and remove a redundant post-parse media-type check. Use a temporary content root for isolated protocol hosts to avoid recursive file watchers over Windows mounts.
+- Validate this patch with all 752 unit tests and existing coverage gates, four-package packing and consumption, direct/transitive vulnerability and critical-bug deprecation audits, and Linux Native AOT package consumption. Standard protocols pass 434/434 Managed and 391/391 native checks; legacy protocols pass 20/20 in each mode, with current-input evidence archived.
 
 ## 26.8.1（本地候选通过验收 / Validated local candidate）
 

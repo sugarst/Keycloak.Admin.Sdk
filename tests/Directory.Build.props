@@ -3,11 +3,12 @@
   <PropertyGroup>
     <IsPackable>false</IsPackable>
     <IsTestProject Condition="$(MSBuildProjectName.EndsWith('.Tests'))">true</IsTestProject>
+    <RestoreConfigFile Condition="'$(SdkPackageFeed)' != ''">$(MSBuildThisFileDirectory)PackageSmoke.NuGet.Config</RestoreConfigFile>
   </PropertyGroup>
   <ItemGroup Condition="'$(IsTestProject)' == 'true'">
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" PrivateAssets="all" />
-    <PackageReference Include="MSTest.TestAdapter" Version="4.5.3" PrivateAssets="all" />
-    <PackageReference Include="MSTest.TestFramework" Version="4.5.3" PrivateAssets="all" />
-    <PackageReference Include="coverlet.collector" Version="10.1.0" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" PrivateAssets="all" />
+    <PackageReference Include="MSTest.TestAdapter" PrivateAssets="all" />
+    <PackageReference Include="MSTest.TestFramework" PrivateAssets="all" />
+    <PackageReference Include="coverlet.collector" PrivateAssets="all" />
   </ItemGroup>
 </Project>

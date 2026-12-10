@@ -25,7 +25,12 @@ public sealed class ContractTests
     [TestMethod] public Task PolicyBlocksAllTransportsBeforeAuthentication() => CapabilityContracts.Transport();
     [TestMethod] public Task ServerCapabilitiesBootstrap() => CapabilityContracts.Bootstrap();
     [TestMethod] public Task DependencyInjectionLifetimesAndIsolation() => DependencyInjectionContracts.RunAsync();
-    [TestMethod] public Task StructuredHttpErrors() => RecoveryContracts.ErrorsAsync();
+    [TestMethod] public Task StructuredHttpErrors()
+    {
+        // The Stream finalizer path must leave the managed capture buffer usable by its owner.
+        var dispose = typeof(Stream).GetMethod("Dispose", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic, [typeof(bool)])!;
+        return RecoveryContracts.ErrorsAsync(stream => dispose.Invoke(stream, [false]));
+    }
     [TestMethod] public Task UnauthorizedReplayPolicy() => RecoveryContracts.ReplayAsync();
     [TestMethod] public Task StreamingRecoveryAndOwnership() => RecoveryContracts.StreamAsync();
     [TestMethod] public Task ConditionalInvalidationAndSharedAcquisition() => RecoveryContracts.ConcurrencyAsync();

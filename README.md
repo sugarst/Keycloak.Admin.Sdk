@@ -2,7 +2,7 @@
 
 简体中文 | [English](README.en.md)
 
-面向 **.NET 10 / Native AOT** 的 Keycloak Admin REST API 客户端，本分支的固定目标是 **Keycloak 26.8.2**。主包引用 Microsoft.Extensions.Http **10.0.15** 和 Microsoft.Extensions.Http.Resilience **10.11.0**，使用源生成 JSON 元数据，默认关闭反射序列化。仓库固定 .NET SDK **10.0.403**。
+面向 **.NET 10 / Native AOT** 的 Keycloak Admin REST API 客户端，本分支的固定目标是 **Keycloak 26.8.2**。主包引用 Microsoft.Extensions.Http **10.0.16** 和 Microsoft.Extensions.Http.Resilience **10.11.1**，使用源生成 JSON 元数据，默认关闭反射序列化。仓库固定 .NET SDK **10.0.405**。
 
 [从 26.8.1 到 26.8.2 的中英文升级说明](docs/releases/26.8.2/release-notes.md)
 
@@ -120,7 +120,7 @@ dotnet run --file local/keycloak/Service.cs                # 启动本地 Keyclo
 ## 文档
 
 - [架构与契约来源](docs/architecture.md)
-- [项目图标](src/assets/branding/)
+- [项目图标](src/Branding/icons/)
 - [版本变更](CHANGELOG.md) · [发布记录与保存规则](docs/releases/README.md)
 - [支持路线](docs/contracts/admin-api-routing.md) · [接口验证索引](docs/contracts/admin-api-validation-list.md)
 - [端点与源码](docs/contracts/endpoint-inventory.md) · [源码对齐审计](docs/contracts/keycloak-26.8.2-alignment-audit.md)

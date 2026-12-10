@@ -12,7 +12,7 @@ public sealed class FeatureAcceptanceTests
     {
         using var fixture = new Repository();
         foreach (string path in new[] { "tests/Shared/Contracts/Example.cs", "tests/Shared/CoreContracts.props",
-            "tests/Keycloak.Admin.Sdk.Platform.Tests/Example.cs", "tests/module-coverage-policy.json", "Keycloak.Admin.Sdk.slnx" })
+            "tests/Keycloak.Admin.Sdk.Platform.Tests/Example.cs", "tests/module-coverage-policy.json", "Keycloak.Admin.Sdk.slnx", "Directory.Packages.props", "NuGet.Config", "tests/PackageSmoke.NuGet.Config", "src/Branding/icons/keycloak-admin-sdk-logo-stacked.png", "src/Branding/icons/keycloak-admin-sdk-logo-horizontal.png", "src/Branding/icons/keycloak-admin-sdk-icon.png", "src/Branding/icons/keycloak-admin-sdk-wordmark.png", "src/Branding/RELEASE-NOTES.txt" })
         {
             string before = LiveEvidence.ValidationFingerprint(fixture.Root);
             string fullPath = Path.Combine(fixture.Root, path);
@@ -161,12 +161,12 @@ public sealed class FeatureAcceptanceTests
         public string Root { get; } = Path.Combine(Path.GetTempPath(), "keycloak-feature-tests-" + Guid.NewGuid().ToString("N"));
         public Repository()
         {
-            foreach (string directory in new[] { "src", "tests/Keycloak.Admin.Sdk.IntegrationTests", "tests/Keycloak.Admin.Sdk.Protocols.Tests", "tests/Keycloak.Admin.Sdk.Hosting.Tests", "tests/Keycloak.Admin.Sdk.AotSmoke", "local/keycloak", "tools/Shared", "contracts" })
+            foreach (string directory in new[] { "src/Branding/icons", "tests/Keycloak.Admin.Sdk.IntegrationTests", "tests/Keycloak.Admin.Sdk.Protocols.Tests", "tests/Keycloak.Admin.Sdk.Hosting.Tests", "tests/Keycloak.Admin.Sdk.AotSmoke", "local/keycloak", "tools/Shared", "contracts" })
                 Directory.CreateDirectory(Path.Combine(Root, directory));
             string source = ScriptHost.RepositoryRoot();
             foreach (string path in new[] { "contracts/baseline.json", "contracts/admin-api-routes.json", "contracts/capabilities.json", "contracts/capability-rules.json", "contracts/feature-validation-plans.json", "contracts/platform-feature-flags.example.json" })
                 File.Copy(Path.Combine(source, path), Path.Combine(Root, path));
-            foreach (string path in new[] { "global.json", "Directory.Build.props", "Keycloak.Admin.Sdk.slnx", "Target.props", "tools/Shared/TargetBaseline.cs", "tools/Shared/ScriptSupport.cs", "contracts/source-files.sha256", "tests/Keycloak.Admin.Sdk.AotSmoke/Dockerfile" })
+            foreach (string path in new[] { "global.json", "Directory.Build.props", "Directory.Packages.props", "NuGet.Config", "tests/PackageSmoke.NuGet.Config", "Keycloak.Admin.Sdk.slnx", "Target.props", "tools/Shared/TargetBaseline.cs", "tools/Shared/ScriptSupport.cs", "contracts/source-files.sha256", "tests/Keycloak.Admin.Sdk.AotSmoke/Dockerfile", "src/Branding/icons/keycloak-admin-sdk-logo-stacked.png", "src/Branding/icons/keycloak-admin-sdk-logo-horizontal.png", "src/Branding/icons/keycloak-admin-sdk-icon.png", "src/Branding/icons/keycloak-admin-sdk-wordmark.png", "src/Branding/RELEASE-NOTES.txt" })
                 File.WriteAllText(Path.Combine(Root, path), "test-input");
             // Begin with no Client Types or SSF verification, independently of the real catalog's current rollout.
             var catalog = JsonNode.Parse(File.ReadAllText(Path.Combine(Root, "contracts/capabilities.json")))!.AsObject();

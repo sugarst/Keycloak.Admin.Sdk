@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | English
 
-A **.NET 10 / Native AOT** client for the Keycloak Admin REST API, pinned to **Keycloak 26.8.2** on this branch. The main package references Microsoft.Extensions.Http **10.0.15** and Microsoft.Extensions.Http.Resilience **10.11.0**, and uses source-generated JSON metadata with reflection serialization disabled. This repository pins .NET SDK **10.0.403**.
+A **.NET 10 / Native AOT** client for the Keycloak Admin REST API, pinned to **Keycloak 26.8.2** on this branch. The main package references Microsoft.Extensions.Http **10.0.16** and Microsoft.Extensions.Http.Resilience **10.11.1**, and uses source-generated JSON metadata with reflection serialization disabled. This repository pins .NET SDK **10.0.405**.
 
 [Bilingual upgrade notes for 26.8.1 to 26.8.2](docs/releases/26.8.2/release-notes.md)
 
@@ -134,7 +134,7 @@ The local console is at <http://127.0.0.1:18080/admin/>. The default user is `ad
 The detailed guides and generated reports below are maintained in Chinese; the endpoint inventory is in English.
 
 - [Architecture and contract sources](docs/architecture.md)
-- [Project artwork](src/assets/branding/)
+- [Project artwork](src/Branding/icons/)
 - [Changelog](CHANGELOG.md) · [Release records and retention](docs/releases/README.md)
 - [Support routes](docs/contracts/admin-api-routing.md) · [Verification index](docs/contracts/admin-api-validation-list.md)
 - [Endpoints and source mapping](docs/contracts/endpoint-inventory.md) · [Source alignment audit](docs/contracts/keycloak-26.8.2-alignment-audit.md)

@@ -100,7 +100,7 @@ public sealed partial class KeycloakSamlServiceProvider
     {
         ValidateMessageId(request.IdAsString);
         var now = DateTimeOffset.UtcNow;
-        // ITfoxtec 4.21 does not populate NotOnOrAfter while reading. Keycloak may omit this optional attribute;
+        // ITfoxtec does not populate NotOnOrAfter while reading. Keycloak may omit this optional attribute;
         // in that case bound the request by its verified IssueInstant, never by the library constructor's default.
         DateTimeOffset expires = xml.Root!.Attribute("NotOnOrAfter") is { } expiryAttribute ? System.Xml.XmlConvert.ToDateTimeOffset(expiryAttribute.Value) : request.IssueInstant.AddMinutes(5);
         if (request.Destination != logoutCallback || request.Issuer != transport.Issuer.AbsoluteUri

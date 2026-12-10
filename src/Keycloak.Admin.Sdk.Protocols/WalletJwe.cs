@@ -7,7 +7,7 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace Keycloak.Admin.Sdk.Protocols;
 
-// IdentityModel 8.23 supports CBC-HMAC key wrapping but rejects GCM key wrapping.
+// IdentityModel 8.25 supports CBC-HMAC key wrapping but rejects GCM key wrapping.
 // RFC 7516 compact framing below uses platform AES-GCM and the same reviewed RSA-OAEP key-wrap provider;
 // it never implements a cipher or accepts an unauthenticated plaintext.
 internal static class WalletJwe

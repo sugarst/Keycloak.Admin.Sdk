@@ -57,11 +57,8 @@ public sealed class AdminErrorResponse : AdminResponse
     internal string? GetDisplayMessage()
     {
         if (StatusCode != HttpStatusCode.BadRequest || BodyState != AdminErrorBodyState.Complete || Content.IsEmpty
-            || !MediaTypeHeaderValue.TryParse(ContentType, out var type))
-            return null;
-        string mediaType = type.MediaType!;
-        if (!mediaType.Equals("application/json", StringComparison.OrdinalIgnoreCase)
-            && !mediaType.EndsWith("+json", StringComparison.OrdinalIgnoreCase))
+            || !MediaTypeHeaderValue.TryParse(ContentType, out var type)
+            || !(type.MediaType!.Equals("application/json", StringComparison.OrdinalIgnoreCase) || type.MediaType.EndsWith("+json", StringComparison.OrdinalIgnoreCase)))
             return null;
 
         try

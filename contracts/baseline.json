@@ -7,10 +7,10 @@
   "openApiSha256": "a1210e0a9eb8fad34db9b57e13086d3c3295109bda523f991add0188649ebbe9",
   "serverImage": "quay.io/keycloak/keycloak@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3",
   "testedServerPlatform": "linux/amd64",
-  "sdk": "10.0.403",
+  "sdk": "10.0.405",
   "discoveredEndpoints": 520,
   "postgresImage": "postgres:18.0-alpine3.22",
   "postgresVersionNumber": "180000",
-  "nativeSdkImage": "mcr.microsoft.com/dotnet/sdk:10.0.403-alpine3.24",
-  "nativeRuntimeImage": "mcr.microsoft.com/dotnet/aspnet:10.0.14-alpine3.24"
+  "nativeSdkImage": "mcr.microsoft.com/dotnet/sdk:10.0.405-alpine3.24",
+  "nativeRuntimeImage": "mcr.microsoft.com/dotnet/aspnet:10.0.16-alpine3.24"
 }
