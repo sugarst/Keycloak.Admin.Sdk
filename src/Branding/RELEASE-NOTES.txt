@@ -1,4 +1,4 @@
-Keycloak Admin SDK 26.8.2
+Keycloak Admin SDK 26.8.2.1
 Keycloak 26.8.2 / .NET 10
 
 中文
@@ -10,7 +10,7 @@ Keycloak 26.8.2 / .NET 10
 - 主包与 Protocols 支持经过验证的 Linux Native AOT 路线；Hosting、Platform 仅声明 Managed 支持。精确目标、能力边界和验收范围以随包能力目录及文档为准。
 
 English
-- Retain Keycloak 26.8.2 admin scope/audience checks and ClientCredentialsTokenProviderOptions.Scope; configure kc-admin-api in the issuing realm. Default package version and server target remain 26.8.2.
+- Retain Keycloak 26.8.2 admin scope/audience checks and ClientCredentialsTokenProviderOptions.Scope; configure kc-admin-api in the issuing realm. All four SDK packages use version 26.8.2.1; the server target remains Keycloak 26.8.2.
 - Security: use COSE, CBOR, HTTP, ASP.NET Core authentication and Pkcs/Xml 10.0.16, plus Http.Resilience 10.11.1; retain the explicit Bcl.Cryptography 10.0.16 security floor.
 - Protocol dependencies: upgrade ITfoxtec SAML to 4.23.1 and align all nine IdentityModel components at 8.25.0; adapt Artifact GET QueryString encoding and cover ambiguous callback fields.
 - Build and packaging: pin SDK 10.0.405, Alpine SDK 10.0.405 and ASP.NET runtime 10.0.16; share build metadata and adopt Central Package Management while preserving dependency versions and package relationships.

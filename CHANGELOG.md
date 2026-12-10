@@ -2,6 +2,15 @@
 
 记录可分发版本的变化；本地候选通过验收后生成的机器记录见 [docs/releases](docs/releases/README.md)。实际发布以对应发布记录中的 NuGet 链接和发布时间为准。
 
+## 26.8.2.1
+
+- 四包统一为 `26.8.2.1`，目标仍为 Keycloak `26.8.2` / .NET 10，保留 520 项 Admin 操作及管理 scope 支持。合入安全补丁、SAML 4.23.1 Artifact 适配和 IdentityModel 8.25.0，保留 Bcl.Cryptography 10.0.16 安全下限。
+- 公共构建配置与 CPM 中央包管理、SDK 10.0.405 与容器基线、四包统一图标及中英文说明同步纳入发布检查；按最终版本重新生成协议与完整发布验收证据。
+- Version all four packages at `26.8.2.1`, retaining Keycloak `26.8.2`, .NET 10, 520 Admin operations and admin scope support. Include security patches, SAML 4.23.1 Artifact adaptation and IdentityModel 8.25.0, with the explicit Bcl.Cryptography 10.0.16 floor.
+- Validate shared build settings and Central Package Management, SDK 10.0.405 and container baselines, and consistent embedded icons and bilingual notes. Refresh application protocol and full release acceptance against the final version.
+
+[详细升级说明 / Detailed upgrade guide](docs/blog/26.8.2.1-upgrade.md)
+
 ## 26.8.2 本地候选 / Validated local candidate
 - 合入 26.8.1.2 的安全依赖修复、SAML 4.23.1 / IdentityModel 8.25.0、CPM、SDK 10.0.405 与品牌资源，保留 Keycloak 26.8.2 目标及管理 scope 支持。下述历史候选验收对应合并前输入；合并后未刷新真实服务器与 Native AOT 验收。
 - Merge the 26.8.1.2 security dependency fixes, SAML 4.23.1 / IdentityModel 8.25.0, CPM, SDK 10.0.405 and branding while retaining the Keycloak 26.8.2 target and admin scope support. Historical candidate acceptance below refers to pre-merge inputs; live-server and Native AOT acceptance have not been refreshed for this merge.
