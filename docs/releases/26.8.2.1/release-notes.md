@@ -21,16 +21,16 @@
 - 保留 `kc-admin-api` scope/audience 检查及 `ClientCredentialsTokenProviderOptions.Scope`，管理客户端应在签发 realm 配置相应 scope。
 - 主包与 Protocols 声明经过验证的 Linux Native AOT 路线；Hosting 和 Platform 继续仅声明 Managed 支持。预览、实验与兼容功能遵循能力目录中的具体边界。
 - 当前审计未报告已知漏洞或 CriticalBugs 弃用；传递包 `Microsoft.ApplicationInsights 2.22.0` 的 **Other** 弃用标记仍保留为维护事项，未扩大本次依赖升级范围。
-- 本次只发布 **GitHub Release 资产**，**未上传 NuGet.org**。使用附件包时可放入本地 NuGet 源，并统一所使用模块的版本。
+- 四包已由维护者手动上传 **NuGet.org**，官方公开注册信息和搜索索引确认均已列出，并可下载；见[实际发布核验记录](publication.json)。可直接从 NuGet.org 安装，保持所使用模块的版本一致。
 
 ### 包与验收
 
 | NuGet 包 | 版本 |
 | --- | --- |
-| Keycloak.Admin.Sdk | 26.8.2.1 |
-| Keycloak.Admin.Sdk.Protocols | 26.8.2.1 |
-| Keycloak.Admin.Sdk.Hosting | 26.8.2.1 |
-| Keycloak.Admin.Sdk.Platform | 26.8.2.1 |
+| [Keycloak.Admin.Sdk](https://www.nuget.org/packages/Keycloak.Admin.Sdk/26.8.2.1) | 26.8.2.1 |
+| [Keycloak.Admin.Sdk.Protocols](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Protocols/26.8.2.1) | 26.8.2.1 |
+| [Keycloak.Admin.Sdk.Hosting](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Hosting/26.8.2.1) | 26.8.2.1 |
+| [Keycloak.Admin.Sdk.Platform](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Platform/26.8.2.1) | 26.8.2.1 |
 
 **最终 26.8.2.1 候选的全部发布门禁通过（2026-12-10）。 / All final-version release gates passed.**
 
@@ -53,7 +53,7 @@
 - 协议验证输入指纹 / protocol validation fingerprint: `45563ed0523f07ed4311d964488ed8619644d1f771afbf5db0107c7dd041dca5`。
 - [成功候选清单 / Successful candidate manifest](1364c9ff24427d32528458f32ad13f74c840d14f32647952ef0edef261e08517.json)。标签提交另保存最终说明及生成的验收文档，包源码由以上构建提交和指纹追溯。 / The tag also records final documentation and acceptance reports; the package build is traced by the commit and fingerprints above.
 
-附件包含四个 `.nupkg`、`release-manifest.json` 和 `SHA256SUMS.txt`；发布时核对本地 SHA-256 与 GitHub 资产摘要。候选清单中的 `published=false` 表示未发布到 NuGet.org，不影响 GitHub Release 资产公开下载。
+GitHub 附件保存原始四包、`release-manifest.json`、`SHA256SUMS.txt` 和验收归档。候选清单的 `published=false` 保留验收时的历史状态，后续手动 NuGet 发布另存 [publication.json](publication.json)。NuGet 签名后的公开包 SHA-256/SHA-512 与 GitHub 原始包哈希分别记录；发布核验逐项比较包内容、图标和双语说明，并验证公开包签名。
 
 [详细升级博客](../../blog/26.8.2.1-upgrade.md) · [中央依赖版本](../../../Directory.Packages.props) · [固定服务端基线](../../../contracts/baseline.json)
 
@@ -78,4 +78,4 @@ The server target, pinned upstream commit, OpenAPI and server image digest remai
 
 The current audit reports no known vulnerabilities or CriticalBugs deprecations. The transitive **Microsoft.ApplicationInsights 2.22.0** package retains an **Other** deprecation notice as a follow-up maintenance item.
 
-This publication provides **GitHub Release assets only; no packages are uploaded to NuGet.org**. Use the four attached version-matched packages through a local NuGet feed. The manifest's `published=false` records NuGet.org publication status; the GitHub assets remain publicly downloadable. Package checksums are provided in the manifest and SHA256SUMS.txt.
+All four **26.8.2.1** packages have been manually uploaded by the maintainer to **NuGet.org** and independently confirmed as publicly listed, indexed and downloadable. Install the required modules from NuGet.org with matching versions. The [publication record](publication.json) records per-package timestamps, signed-package hashes, signature verification, and payload comparisons with the validated candidate. GitHub retains the original packages and checksums. Historical manifests retain `published=false` from candidate validation; this is a snapshot, not the current NuGet publication status.

@@ -6,7 +6,7 @@
 
 [从 26.8.1 到 26.8.2 的中英文升级说明](docs/releases/26.8.2/release-notes.md)
 
-SDK **26.8.2.1** 保持 Keycloak 26.8.2 目标，更新安全及协议依赖、CPM 和四包发布元数据。见[详细升级博客](docs/blog/26.8.2.1-upgrade.md)与[中英文发布说明](docs/releases/26.8.2.1/release-notes.md)。本次通过 GitHub Release 提供四个 NuGet 包，未上传 NuGet.org。
+SDK **26.8.2.1** 保持 Keycloak 26.8.2 目标，更新安全及协议依赖、CPM 和四包发布元数据。四个系列包已由维护者手动发布至 **NuGet.org**，公开列出、可搜索及下载；见[NuGet 发布核验记录](docs/releases/26.8.2.1/publication.json)、[详细升级博客](docs/blog/26.8.2.1-upgrade.md)与[中英文发布说明](docs/releases/26.8.2.1/release-notes.md)。GitHub Release 继续保存原始候选包、校验清单和验收材料。
 
 公开 API 仍可能调整。开发时可引用[核心项目](src/Keycloak.Admin.Sdk/Keycloak.Admin.Sdk.csproj)。
 

@@ -6,6 +6,8 @@ A **.NET 10 / Native AOT** client for the Keycloak Admin REST API, pinned to **K
 
 [Bilingual upgrade notes for 26.8.1 to 26.8.2](docs/releases/26.8.2/release-notes.md)
 
+All four **26.8.2.1** packages have been manually published by the maintainer to **NuGet.org** and independently confirmed as publicly listed, indexed and downloadable. The server target remains Keycloak 26.8.2. See the [NuGet publication verification record](docs/releases/26.8.2.1/publication.json), [upgrade guide](docs/blog/26.8.2.1-upgrade.md) and [bilingual release notes](docs/releases/26.8.2.1/release-notes.md). GitHub Release retains the original candidate packages, checksums and acceptance evidence.
+
 Public APIs may change. For development, reference the [core project](src/Keycloak.Admin.Sdk/Keycloak.Admin.Sdk.csproj).
 
 ## Quick start

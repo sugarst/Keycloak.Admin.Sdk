@@ -2,9 +2,10 @@
 
 记录可分发版本的变化；本地候选通过验收后生成的机器记录见 [docs/releases](docs/releases/README.md)。实际发布以对应发布记录中的 NuGet 链接和发布时间为准。
 
-## 26.8.2.1（完整发布验收通过 / Full release acceptance passed）
+## 26.8.2.1（已发布 / Published）
 
-- 已发布 [GitHub Release v26.8.2.1](https://github.com/sugarst/Keycloak.Admin.Sdk/releases/tag/v26.8.2.1)，提供四包、清单、SHA-256 与验收归档，未上传 NuGet.org；见[发布回执](docs/releases/26.8.2.1/github-release.json)。 / Published on GitHub with four packages, manifest, checksums and acceptance evidence; no NuGet.org upload.
+- 四包已由维护者手动上传 NuGet.org；官方注册信息和搜索索引确认 `26.8.2.1` 均已公开列出并可下载。记录逐包发布时间、签名后 SHA-256/SHA-512、图标和双语说明，以及与验收候选的内容比对；见[NuGet 发布记录](docs/releases/26.8.2.1/publication.json)。 / All four packages were manually uploaded by the maintainer and verified as publicly listed, indexed and downloadable. Record per-package publication times, signed-package hashes, icons, bilingual notes and candidate payload comparisons.
+- [GitHub Release v26.8.2.1](https://github.com/sugarst/Keycloak.Admin.Sdk/releases/tag/v26.8.2.1) 保留原始四包、清单、SHA-256 与验收归档；见[首次 GitHub 发布回执](docs/releases/26.8.2.1/github-release.json)。 / GitHub retains the original packages, manifest, checksums and acceptance archive. Historical candidate manifests and the initial GitHub publication receipt retain their original state.
 
 - 四包统一为 `26.8.2.1`，目标仍为 Keycloak `26.8.2` / .NET 10，保留 520 项 Admin 操作及管理 scope 支持。合入安全补丁、SAML 4.23.1 Artifact 适配和 IdentityModel 8.25.0，保留 Bcl.Cryptography 10.0.16 安全下限。
 - 公共构建配置与 CPM 中央包管理、SDK 10.0.405 与容器基线、四包统一图标及中英文说明同步纳入发布检查；按最终版本重新生成协议与完整发布验收证据。
