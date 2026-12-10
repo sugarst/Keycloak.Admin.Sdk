@@ -11,9 +11,10 @@ internal static class LiveEvidence
         string[] roots = ["src", "tests", "local/keycloak", "tools"];
         var paths = roots.SelectMany(p => Directory.EnumerateFiles(Path.Combine(root, p), "*", SearchOption.AllDirectories))
             .Where(p => !p.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar).Any(s => s is "bin" or "obj") && Path.GetExtension(p) is ".cs" or ".csproj" or ".yaml" or ".props" or ".json")
-            .Concat(new[] { "global.json", "Directory.Build.props", "Keycloak.Admin.Sdk.slnx", "contracts/admin-api-routes.json", "contracts/baseline.json", "tests/Keycloak.Admin.Sdk.AotSmoke/Dockerfile", "tools/Shared/ScriptSupport.cs" }.Select(p => Path.Combine(root, p)))
+            .Concat(new[] { "global.json", "Directory.Build.props", "Directory.Packages.props", "NuGet.Config", "tests/PackageSmoke.NuGet.Config", "Keycloak.Admin.Sdk.slnx", "contracts/admin-api-routes.json", "contracts/baseline.json", "tests/Keycloak.Admin.Sdk.AotSmoke/Dockerfile", "tools/Shared/ScriptSupport.cs" }.Select(p => Path.Combine(root, p)))
             .Concat(new[] { "local/keycloak/kerberos/Dockerfile", "local/keycloak/kerberos/start.sh", "local/keycloak/kerberos/ticket.py" }.Select(p => Path.Combine(root, p)).Where(File.Exists))
             .Concat(new[] { "contracts/capabilities.json", "contracts/capability-rules.json", "Target.props", "tools/Shared/TargetBaseline.cs" }.Select(p => Path.Combine(root, p)))
+            .Concat(new[] { "src/Branding/icons/keyclaok_ChaIT_01.png", "src/Branding/icons/keyclaok_ChaIT_02.png", "src/Branding/icons/keyclaok_ChaIT_03.png", "src/Branding/icons/keyclaok_ChaIT_04.png", "src/Branding/RELEASE-NOTES.txt" }.Select(p => Path.Combine(root, p)))
             .Concat(Directory.EnumerateFiles(Path.Combine(root, "contracts"), "*.json"))
             .Append(Path.Combine(root, "contracts/source-files.sha256"))
             .Select(Path.GetFullPath)
@@ -24,7 +25,12 @@ internal static class LiveEvidence
         foreach (string path in paths)
         {
             hash.AppendData(Encoding.UTF8.GetBytes(Path.GetRelativePath(root, path).Replace('\\', '/') + "\n"));
-            hash.AppendData(Encoding.UTF8.GetBytes(File.ReadAllText(path).Replace("\r\n", "\n", StringComparison.Ordinal) + "\n"));
+            if (Path.GetExtension(path) == ".png")
+            {
+                hash.AppendData(File.ReadAllBytes(path));
+                hash.AppendData(new byte[] { (byte)'\n' });
+            }
+            else hash.AppendData(Encoding.UTF8.GetBytes(File.ReadAllText(path).Replace("\r\n", "\n", StringComparison.Ordinal) + "\n"));
         }
         return Convert.ToHexString(hash.GetHashAndReset()).ToLowerInvariant();
     }

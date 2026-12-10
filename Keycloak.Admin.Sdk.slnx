@@ -1,4 +1,19 @@
 <Solution>
+  <Folder Name="/Build/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="NuGet.Config" />
+    <File Path="src/Directory.Build.props" />
+    <File Path="tests/Directory.Build.props" />
+    <File Path="tests/PackageSmoke.NuGet.Config" />
+  </Folder>
+  <Folder Name="/Build/Branding/">
+    <File Path="src/Branding/icons/keyclaok_ChaIT_01.png" />
+    <File Path="src/Branding/icons/keyclaok_ChaIT_02.png" />
+    <File Path="src/Branding/icons/keyclaok_ChaIT_03.png" />
+    <File Path="src/Branding/icons/keyclaok_ChaIT_04.png" />
+    <File Path="src/Branding/RELEASE-NOTES.txt" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/Keycloak.Admin.Sdk/Keycloak.Admin.Sdk.csproj" />
     <Project Path="src/Keycloak.Admin.Sdk.Protocols/Keycloak.Admin.Sdk.Protocols.csproj" />

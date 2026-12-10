@@ -4,6 +4,14 @@
 
 ## 26.8.1.2（开发中 / Unreleased）
 
+- 原样保存用户提供的四幅品牌 PNG，四包统一使用纯图形版 `keyclaok_ChaIT_03.png`；本轮按要求仅重打包并核对包内容、依赖及程序集哈希，未重新运行测试。
+- Preserve all four supplied brand PNGs byte-for-byte and use the symbol-only `keyclaok_ChaIT_03.png` in every package. Repack only as requested, checking package contents, dependencies and assembly hashes without rerunning tests.
+- 四包统一内嵌项目品牌 PNG 图标与本版中英文更新说明，同时提供包内 `RELEASE-NOTES.txt`。发布检查核对图标字节、尺寸、说明版本及四包一致性；图标和说明纳入验收指纹，重新生成候选及 SHA-256，依赖版本保持不变。
+- Embed one shared project PNG icon and bilingual release notes in all four packages, including `RELEASE-NOTES.txt`. Validate icon bytes/dimensions and versioned notes, fingerprint the publishing assets, and regenerate the candidate and SHA-256 hashes without changing dependency versions.
+- 将四个发布包的共同元数据抽取至 `src/Directory.Build.props`，所有显式包版本集中到 `Directory.Packages.props`，依赖版本与发布清单保持不变。固定仓库包源，为独立消费配置本地 SDK 包源映射；将中央版本和 NuGet 配置纳入验收指纹，并同步容器与 CI 缓存输入。
+- Extract shared publishing metadata into `src/Directory.Build.props` and centralize explicit package versions in `Directory.Packages.props`, preserving dependency versions and package manifests. Pin repository package sources, map SDK consumer references to the local feed, fingerprint central versions and NuGet configuration, and update container and CI cache inputs.
+- CPM 改造后的完整 Release 候选门禁通过：752 项单测及覆盖率、四包 Managed/Linux Native AOT 消费与安全审计；FGAP v1 两种模式各 492/492、v2 各 478/478，包含负向控制和已支持非稳定功能复验。候选清单保存四包 SHA-256 和来源指纹，尚未上传 NuGet。
+- Pass the full Release candidate gates after the CPM refactor: 752 unit tests and coverage, four-package Managed/Linux Native AOT consumption and security audits; 492/492 FGAP v1 and 478/478 v2 checks in each runtime, including negative controls and guarded checks for supported non-stable features. The unpublished candidate manifest records all four package hashes and source fingerprints.
 - COSE 与传递 CBOR 更新至 10.0.16，Protocols 显式声明 Bcl.Cryptography 10.0.16 安全下限，修复 CVE-2026-128145 与 CVE-2026-133286。HTTP、ASP.NET Core 认证与 Pkcs/Xml 同步至 10.0.16，Http.Resilience 更新至 10.11.1；IdentityModel 依赖族统一至 8.25.0，ITfoxtec SAML 更新至 4.23.1。
 - 固定 SDK 10.0.405、Alpine SDK 10.0.405 和 ASP.NET 运行时 10.0.16，更新测试 SDK 与覆盖率收集器。验证流程检查发布依赖版本、直接/传递漏洞，以及独立 NuGet 消费者实际加载的加密组件版本。
 - SAML Artifact 保持现有单值 API，在回调和状态验证后对参数逐一编码，使用新版 GET Binding 要求的 QueryString。新增特殊 Base64/RelayState、重复与冲突 POST 字段回归；Hosting 门禁最低 37 项测试。安全审计增加 CriticalBugs 弃用检测，独立包消费要求九个 IdentityModel 组件均为 8.25.0。

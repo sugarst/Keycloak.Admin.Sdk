@@ -1,11 +1,11 @@
 # 应用协议选定工作流验收
 
-固定 Keycloak 26.8.1；验证输入指纹 `3f3c98a0d307cf37054154e4aa30e3571308f4f0212d52cb3afafb9d8d33569d`。
+固定 Keycloak 26.8.1；验证输入指纹 `8655ef22bfd21cdb8d36eba86c975a5af66b9fa8e4435f64095e6969b0481e71`。
 
 | 运行模式 | 业务断言 | 不可变证据 |
 | --- | --- | --- |
-| managed | 20/20 | [6edd9ecabe25](application-protocol-evidence/6edd9ecabe256bf0de159f01665dc11a5483859c119dc87a34d5fe86d17d67f7.json) |
-| native-aot | 20/20 | [c0a12da512a2](application-protocol-evidence/c0a12da512a2bee2c5686d9c7f13cc7f00288fb9c7899fd54e0590ae305704ad.json) |
+| managed | 20/20 | [a088f2536f0d](application-protocol-evidence/a088f2536f0ddab16217eb5413e2faca68803d9fa3583103b5980d6471897690.json) |
+| native-aot | 20/20 | [74aac0459220](application-protocol-evidence/74aac0459220a06015078474557a0dcb8b8a428dd9664dfd834f65491384f571.json) |
 
 覆盖安全登录、PAR、客户端委托、AuthZen、SCIM、账户、注册、UMA 共享与授权、Client Admin v2、管理端 OpenAPI、Docker 令牌、DPoP、身份代理和 SSF 的选定流程。两个运行模式均在隔离容器网络实际调用固定服务端；未验证能力不会继承这些结果。
 

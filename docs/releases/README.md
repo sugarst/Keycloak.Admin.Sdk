@@ -15,6 +15,8 @@
 
 候选状态固定为 `local-candidate`、`published=false`。相同版本、不同源码指纹各保留一份；相同指纹重跑更新该记录，Git 保留修改历史。失败不会写入本次成功记录，已有记录只代表其对应的历史成功执行。
 
+维护者明确要求跳过测试、仅替换图标时，另存 `metadata-only-repack` 记录。它使用现有 Release 程序集执行 `pack --no-build --no-restore`，记录保留的二进制哈希、图标来源、最新包 SHA-256 及 `testsRun=false`；`allGatesPassed=false` 表示本轮未执行完整发布门禁，历史成功候选仍按原指纹保留。
+
 `26.8.1-preview.2` 两个包已由维护者手动发布至 NuGet，见[实际发布记录](26.8.1-preview.2/publication.json)。候选记录仍保留运行验收时的原始状态；公开包与本地候选的文件哈希分别记录，未知信息不作推断。
 
 `26.8.1-preview.3` 四个包已由维护者手动发布，NuGet 官方元数据确认四个版本均已公开列出，见[中英文发布说明](26.8.1-preview.3/release-notes.md)。历史候选仍保留验收时的状态，候选包哈希不直接当作 NuGet 服务端签名后包的哈希。

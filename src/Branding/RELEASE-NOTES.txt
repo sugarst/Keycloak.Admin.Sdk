@@ -1,0 +1,16 @@
+Keycloak Admin SDK 26.8.1.2
+Keycloak 26.8.1 / .NET 10
+
+中文
+- 安全修复：COSE、CBOR、HTTP、ASP.NET Core 认证与 Pkcs/Xml 使用 10.0.16，Http.Resilience 使用 10.11.1；保留显式 Bcl.Cryptography 10.0.16 安全下限。
+- 协议依赖：ITfoxtec SAML 升级至 4.23.1，九个 IdentityModel 组件统一至 8.25.0；适配 Artifact GET QueryString 编码并补充歧义字段回归验证。
+- 构建与发布：固定 SDK 10.0.405、Alpine SDK 10.0.405 和 ASP.NET 运行时 10.0.16；抽取公共构建配置和 CPM 中央包管理，保持既有依赖版本及包依赖关系。
+- 四个包统一内嵌图标和本版中英文更新说明；增加漏洞、CriticalBugs 弃用、实际加载的依赖版本及发布元数据检查。
+- 主包与 Protocols 支持经过验证的 Linux Native AOT 路线；Hosting、Platform 仅声明 Managed 支持。精确目标、能力边界和验收范围以随包能力目录及文档为准。
+
+English
+- Security: use COSE, CBOR, HTTP, ASP.NET Core authentication and Pkcs/Xml 10.0.16, plus Http.Resilience 10.11.1; retain the explicit Bcl.Cryptography 10.0.16 security floor.
+- Protocol dependencies: upgrade ITfoxtec SAML to 4.23.1 and align all nine IdentityModel components at 8.25.0; adapt Artifact GET QueryString encoding and cover ambiguous callback fields.
+- Build and packaging: pin SDK 10.0.405, Alpine SDK 10.0.405 and ASP.NET runtime 10.0.16; share build metadata and adopt Central Package Management while preserving dependency versions and package relationships.
+- Embed one shared icon and these bilingual release notes in all four packages; verify vulnerabilities, CriticalBugs deprecations, loaded dependency versions and publishing metadata.
+- The core SDK and Protocols support verified Linux Native AOT routes; Hosting and Platform declare Managed support only. Consult the bundled capability catalogs and documentation for the exact target and verified scope.

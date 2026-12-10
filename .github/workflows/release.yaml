@@ -10,7 +10,9 @@ jobs:
         with:
           global-json-file: global.json
           cache: true
-          cache-dependency-path: '**/*.csproj'
+          cache-dependency-path: |
+            **/*.csproj
+            **/*.props
       - uses: actions/cache@v5
         with:
           path: .cache/keycloak/**/source.tar.gz

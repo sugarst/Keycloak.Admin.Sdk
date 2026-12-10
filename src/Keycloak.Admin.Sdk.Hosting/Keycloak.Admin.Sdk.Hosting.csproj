@@ -3,21 +3,19 @@
     <IsAotCompatible>false</IsAotCompatible>
     <!-- Preserve the patched XML dependency in the NuGet manifest: consumers do not prune framework references inherited through packages. -->
     <RestoreEnablePackagePruning>false</RestoreEnablePackagePruning>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <Description>Managed host integrations for the pinned Keycloak target. Support is independently verified per protocol and runtime.</Description>
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <ProjectReference Include="../Keycloak.Admin.Sdk.Protocols/Keycloak.Admin.Sdk.Protocols.csproj" />
-    <PackageReference Include="ITfoxtec.Identity.Saml2" Version="4.23.1" />
+    <PackageReference Include="ITfoxtec.Identity.Saml2" />
     <!-- Align the OIDC and SAML dependency families with Protocols' JsonWebTokens version. -->
-    <PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.25.0" />
-    <PackageReference Include="Microsoft.IdentityModel.Tokens.Saml" Version="8.25.0" />
-    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
-    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.16" />
-    <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="10.0.16" />
-    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />
+    <PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" />
+    <PackageReference Include="Microsoft.IdentityModel.Tokens.Saml" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
+    <PackageReference Include="System.Security.Cryptography.Xml" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
     <None Update="README.md" Pack="true" PackagePath="/" />
     <InternalsVisibleTo Include="Keycloak.Admin.Sdk.Hosting.Tests" />
   </ItemGroup>

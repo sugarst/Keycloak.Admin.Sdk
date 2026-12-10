@@ -61,6 +61,12 @@ dotnet run --file tools/Check-Coverage.cs -- --results=artifacts/test-results/ma
 
 `ManagedTestDataTests.cs` 中的测试数据工具只进入 MSTest 项目，不进入 AOT。关键字段、密码策略边界仍用明确样本；随机测试不依赖特定输出。核心包不引用测试依赖，`Verify.cs` 检查四个 nuspec 的直接依赖清单、安全补丁版本及包数量，并对解决方案和独立包消费项目执行包含传递依赖的 NuGet 漏洞审计和 CriticalBugs 弃用审计。
 
+构建配置分层维护：根 `Directory.Build.props` 保存共同工具链与编译规则，`src/Directory.Build.props` 保存四个发布包共用的许可证及 README 元数据，`tests/Directory.Build.props` 保存测试依赖和非打包规则。所有显式 NuGet 版本统一在根 `Directory.Packages.props`，项目只声明使用哪些包；不启用传递依赖提升，也不允许项目通过 VersionOverride 绕过中央版本。此次 CPM 抽取保持原有依赖版本及发布依赖清单不变。
+
+根 `NuGet.Config` 只使用 nuget.org，隔离个人机器上的其他源。独立包消费通过 `SdkPackageFeed` 环境变量选择当前本地产物目录，并使用 `tests/PackageSmoke.NuGet.Config`：SDK 自身的精确版本只映射至 `sdk-local`，外部依赖映射至 nuget.org。`Verify.cs` 与 Docker 流程自动设置该变量并使用新的隔离缓存。中央版本文件及两份 NuGet 配置均纳入证据指纹，修改它们后必须重新验收。
+
+四包的 `PackageIcon` 和 `PackageReleaseNotes` 由 `src/Directory.Build.props` 统一配置。`src/Branding/icons/` 原样保存四幅项目品牌 PNG，四包统一使用纯图形版 `keyclaok_ChaIT_03.png`，`src/Branding/RELEASE-NOTES.txt` 保存本版中英文说明；每个包根目录都包含选定 PNG 与说明文本，nuspec 的 `releaseNotes` 与该文本一致。`Verify.cs` 检查实际 nupkg 的图标路径、原始 PNG 尺寸/大小/字节及中英文说明和包版本。上述资源纳入验收指纹，PNG 按原始字节计算；完整发布候选通过 `Release.cs` 重建四包清单及 SHA-256。仅修改图标时可按维护者明确要求使用 `dotnet pack --no-build --no-restore` 保留既有程序集重打包，另行记录二进制来源、包哈希及未重跑测试的事实。
+
 `Verify.cs` 在本开发分支将主包、Platform、Protocols 和 Hosting 四个包写入 `artifacts/packages/<packageVersion>/`。主包直接依赖 Microsoft.Extensions.Http 10.0.16 和 Microsoft.Extensions.Http.Resilience 10.11.1；Platform 直接依赖 Protocols、Microsoft.FeatureManagement 4.8.0 和官方 Application Insights 遥测适配器，主包为传递依赖，Platform 仅声明 Managed 支持；Protocols 依赖主包、IdentityModel、COSE 和显式 Bcl.Cryptography 10.0.16 安全版本下限，CBOR 10.0.16 由 COSE 传递引入；Hosting 依赖 Protocols、ASP.NET Core OIDC/JWT、ITfoxtec SAML、Pkcs 和 Xml，要求 ASP.NET Core 10.0.16 或更高的 10.0 补丁版本，仅声明 Managed 支持。Hosting 使用 ITfoxtec 4.23.1，显式约束 Protocols.OpenIdConnect 和 Tokens.Saml 至 8.25.0，使九个 IdentityModel 组件统一为 8.25.0；包消费检查实际加载的全部九个组件版本。Hosting 保留 Pkcs/Xml 10.0.16 的显式 NuGet 依赖，并用未声明直接 ASP.NET Core FrameworkReference 的独立消费项目验证实际加载的 Pkcs、Xml、COSE、CBOR 和 Bcl 均不低于 10.0.16。独立的版本目录避免混入其他版本产物。
 
 `ResilienceContracts.cs` 的七组测试验证默认关闭、408/429/5xx/连接故障重试及响应释放、写入/内容/Token POST 排除、401 组合次数与策略单次判断、单次/总超时、Retry-After、取消、命名读熔断及流交付边界；校验所有配置限制。该文件同时链接到 AotSmoke，原生程序从本次 NuGet 包还原并实际启用管道，覆盖序列化关闭反射及裁剪边界。
