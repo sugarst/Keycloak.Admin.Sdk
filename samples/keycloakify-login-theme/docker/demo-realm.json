@@ -1,0 +1,11 @@
+{
+  "realm": "demo",
+  "enabled": true,
+  "loginTheme": "portal-login",
+  "registrationAllowed": true,
+  "internationalizationEnabled": true,
+  "supportedLocales": ["zh-CN", "en"],
+  "defaultLocale": "zh-CN",
+  "resetPasswordAllowed": false,
+  "verifyEmail": false
+}

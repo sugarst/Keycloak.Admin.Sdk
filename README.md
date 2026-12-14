@@ -113,6 +113,10 @@ dotnet run --file local/keycloak/Service.cs                # 启动本地 Keyclo
 
 本地控制台：<http://127.0.0.1:18080/admin/>，默认用户 `admin`，随机密码保存在生成的 `local/keycloak/.env`。数据库持久化、服务命令见 [本地环境](local/keycloak/README.md)；测试入口与报告见 [测试说明](docs/testing.md)。不带参数的 `Verify.cs` 验证当前平台原生程序，所需编译工具见测试说明。
 
+## 示例
+
+- [使用 Keycloakify 和 React 自定义登录主题](samples/keycloakify-login-theme/README.md) · 独立运行的 Keycloak 26.8.1 示例，无需 .NET SDK。
+
 ## 文档
 
 - [架构与契约来源](docs/architecture.md)
