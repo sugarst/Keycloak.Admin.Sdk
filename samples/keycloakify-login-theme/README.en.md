@@ -4,6 +4,16 @@
 
 Build a React login page for Keycloak 26.8.1. This sample runs independently of the .NET SDK, a business application and an external database. Keycloak handles authentication. The theme changes the combined username and password page.
 
+## Screenshots
+
+These screenshots show the sample running on Keycloak 26.8.1. The login page uses the custom Portal theme, while registration uses Keycloakify’s default form. The mobile view was captured using Chromium’s device emulation. Select any image to see it at full size.
+
+| Chinese login | English login |
+| :---: | :---: |
+| [![Portal login form with Chinese labels and a language switcher](screenshots/login-zh-CN.png)](screenshots/login-zh-CN.png) | [![Portal login form with English labels and a Register link](screenshots/login-en.png)](screenshots/login-en.png) |
+| **Registration** | **Mobile login · 390 × 844** |
+| [![Default Keycloakify registration form in Chinese](screenshots/register-zh-CN.png)](screenshots/register-zh-CN.png) | [![Chinese login card in a simulated mobile viewport](screenshots/login-mobile-zh-CN.png)](screenshots/login-mobile-zh-CN.png) |
+
 ## Run locally
 
 Open the folder containing `package.json` and `compose.yaml`. In a repository checkout, run `cd samples/keycloakify-login-theme` from the root. In the standalone ZIP, open `keycloakify-login-theme/`.

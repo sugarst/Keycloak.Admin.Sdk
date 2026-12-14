@@ -4,6 +4,16 @@
 
 配套文章《Keycloakify 实战：用 React 开发 Keycloak 自定义登录主题，从本地预览到 Docker 部署》。在仓库根目录执行 `cd samples/keycloakify-login-theme`，或解压独立 ZIP 后进入 `keycloakify-login-theme/`。确认当前目录包含 `package.json` 和 `compose.yaml`。示例独立运行，不需要 .NET SDK、业务站点、外部数据库或管理员账号。
 
+## 运行效果展示
+
+以下截图来自运行在 Keycloak 26.8.1 上的示例。登录页使用自定义 Portal 主题，注册页沿用 Keycloakify 默认表单。移动端截图使用 Chromium 模拟手机视口。点击图片可查看原图。
+
+| 中文登录页 | 英文登录页 |
+| :---: | :---: |
+| [![带语言切换入口的 Portal 中文登录表单](screenshots/login-zh-CN.png)](screenshots/login-zh-CN.png) | [![带 Register 链接的 Portal 英文登录表单](screenshots/login-en.png)](screenshots/login-en.png) |
+| **注册页** | **移动端登录页 · 390 × 844** |
+| [![Keycloakify 默认中文注册表单](screenshots/register-zh-CN.png)](screenshots/register-zh-CN.png) | [![模拟手机视口中的中文登录卡片](screenshots/login-mobile-zh-CN.png)](screenshots/login-mobile-zh-CN.png) |
+
 ## 跑起来
 
 使用 Node.js 24、npm 11、OpenJDK 21、Maven 3.9，以及支持 Linux 容器的 Docker 和 Compose v2。Windows 可用 Docker Desktop 和 PowerShell 7。确认以下命令都能执行，尤其检查 Maven 显示的 Java 版本也是 21。
