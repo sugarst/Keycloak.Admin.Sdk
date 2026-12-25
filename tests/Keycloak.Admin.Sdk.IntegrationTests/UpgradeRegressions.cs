@@ -239,18 +239,18 @@ internal static class UpgradeRegressions
             await admin.Policy.CreatePOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionTypeAsync(realm, permissions, "scope", permission, ct);
         }
         await statsReader.Client.UpdateAsync(realm, hiddenId, new() { Name = "managed without view" }, ct);
-        string scopeId = (await admin.ClientScopes.GetClientScopesAsync(realm, ct)).Body!
+        string scopeId = (await statsReader.Client.GetAvailableClientScopesAsync(realm, hiddenId, ct)).Body!
             .Single(s => s.Name == "mapper-client-scope").Id!;
-        await ExpectForbiddenAsync("FGAP v2: the client manager also needs permission to manage the scope to assign it",
-            () => statsReader.Client.AddOptionalClientScopeAsync(realm, hiddenId, scopeId, ct));
-        await manager.Client.AddOptionalClientScopeAsync(realm, hiddenId, scopeId, ct);
-        await ExpectForbiddenAsync("FGAP v2: the client manager also needs permission to manage the scope to remove it",
-            () => statsReader.Client.RemoveOptionalClientScopeAsync(realm, hiddenId, scopeId, ct));
+        await ExpectForbiddenAsync("FGAP v2: managing a client does not grant access to assigned scope summaries",
+            () => statsReader.Client.GetOptionalClientScopesAsync(realm, hiddenId, ct));
+        await ExpectForbiddenAsync("FGAP v2: viewing a client does not grant access to assignable scopes",
+            () => statsReader.Client.GetAvailableClientScopesAsync(realm, visibleId, ct));
+        await statsReader.Client.AddOptionalClientScopeAsync(realm, hiddenId, scopeId, ct);
         Check((await admin.Client.GetOptionalClientScopesAsync(realm, hiddenId, ct)).Body!.Any(s => s.Id == scopeId),
-            "FGAP v2: manage-clients can assign the scope and a denied removal preserves the assignment");
-        await manager.Client.RemoveOptionalClientScopeAsync(realm, hiddenId, scopeId, ct);
+            "FGAP v2: a per-client manager can assign an existing optional scope");
+        await statsReader.Client.RemoveOptionalClientScopeAsync(realm, hiddenId, scopeId, ct);
         Check((await admin.Client.GetOptionalClientScopesAsync(realm, hiddenId, ct)).Body!.All(s => s.Id != scopeId),
-            "FGAP v2: manage-clients can remove the assigned scope");
+            "FGAP v2: a per-client manager can remove the scope without global manage-clients");
         var filtered = await statsReader.RealmAdmin.GetClientSessionStatsAsync(realm, ct);
         Check(filtered.StatusCode == HttpStatusCode.OK && filtered.Body is [var row] && row["clientId"] == visible && row["active"] == "1",
             "FGAP v2: 200 statistics include the view client and exclude the manage-only client");

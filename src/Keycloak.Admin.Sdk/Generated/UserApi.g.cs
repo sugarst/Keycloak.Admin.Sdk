@@ -60,6 +60,10 @@ public sealed class UserApi(KeycloakAdminClient transport) : IUserApi
     public Task<AdminResponse<List<FederatedIdentityRepresentation>>> GetFederatedIdentityAsync(string @realm, string @userId, CancellationToken cancellationToken = default) =>
         transport.SendJsonOperationAsync("User.GetFederatedIdentityAsync", HttpMethod.Get, AdminUri.Path("/admin/realms/{0}/users/{1}/federated-identity", [@realm, @userId]), AdminUri.Query([]), null, AdminJson.TypeInfo<List<FederatedIdentityRepresentation>>(), cancellationToken);
 
+    /// <summary>Get the identity provider links for the user</summary>
+    public Task<AdminResponse<List<FederatedIdentityLinkRepresentation>>> GetFederatedIdentityLinksAsync(string @realm, string @userId, int? @first = null, bool? @linked = null, int? @max = null, string? @search = null, CancellationToken cancellationToken = default) =>
+        transport.SendJsonOperationAsync("User.GetFederatedIdentityLinksAsync", HttpMethod.Get, AdminUri.Path("/admin/realms/{0}/users/{1}/federated-identity-links", [@realm, @userId]), AdminUri.Query([new("first", @first), new("linked", @linked), new("max", @max), new("search", @search)]), null, AdminJson.TypeInfo<List<FederatedIdentityLinkRepresentation>>(), cancellationToken);
+
     /// <summary>Add a social login provider to the user</summary>
     public Task<AdminResponse> AddFederatedIdentityAsync(string @realm, string @userId, string @provider, FederatedIdentityRepresentation? body = null, CancellationToken cancellationToken = default) =>
         transport.SendOperationAsync("User.AddFederatedIdentityAsync", HttpMethod.Post, AdminUri.Path("/admin/realms/{0}/users/{1}/federated-identity/{2}", [@realm, @userId, @provider]), AdminUri.Query([]), body is null ? null : AdminJson.Content(body, AdminJson.TypeInfo<FederatedIdentityRepresentation>()), cancellationToken);

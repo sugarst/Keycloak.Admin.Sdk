@@ -45,6 +45,7 @@ public static class ModelMatrix
         CheckErrorRepresentation();
         CheckEvaluationResultRepresentation();
         CheckEventRepresentation();
+        CheckFederatedIdentityLinkRepresentation();
         CheckFederatedIdentityRepresentation();
         CheckGlobalRequestResult();
         CheckGroupRepresentation();
@@ -716,6 +717,18 @@ public static class ModelMatrix
         MatrixJson.SingleProperty(new EventRepresentation { IpAddress = full.IpAddress }, "ipAddress", sample);
         MatrixJson.SingleProperty(new EventRepresentation { Error = full.Error }, "error", sample);
         MatrixJson.SingleProperty(new EventRepresentation { Details = full.Details }, "details", sample);
+    }
+    private static void CheckFederatedIdentityLinkRepresentation()
+    {
+        string sample = "{\u0022identityProvider\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022userId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022userName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022providerId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022displayName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022social\u0022:false,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}";
+        MatrixJson.RoundTrip<FederatedIdentityLinkRepresentation>(sample);
+        var full = MatrixJson.Read<FederatedIdentityLinkRepresentation>(sample);
+        MatrixJson.SingleProperty(new FederatedIdentityLinkRepresentation { IdentityProvider = full.IdentityProvider }, "identityProvider", sample);
+        MatrixJson.SingleProperty(new FederatedIdentityLinkRepresentation { UserId = full.UserId }, "userId", sample);
+        MatrixJson.SingleProperty(new FederatedIdentityLinkRepresentation { UserName = full.UserName }, "userName", sample);
+        MatrixJson.SingleProperty(new FederatedIdentityLinkRepresentation { ProviderId = full.ProviderId }, "providerId", sample);
+        MatrixJson.SingleProperty(new FederatedIdentityLinkRepresentation { DisplayName = full.DisplayName }, "displayName", sample);
+        MatrixJson.SingleProperty(new FederatedIdentityLinkRepresentation { Social = full.Social }, "social", sample);
     }
     private static void CheckFederatedIdentityRepresentation()
     {

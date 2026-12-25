@@ -2,6 +2,14 @@
 
 记录可分发版本的变化；本地候选通过验收后生成的机器记录见 [docs/releases](docs/releases/README.md)。实际发布以对应发布记录中的 NuGet 链接和发布时间为准。
 
+## 26.8.4（已发布 / Published · 2026-12-25）
+
+- 维护者已手动发布四个 NuGet 包。四包均可搜索和下载，仓库签名验证通过，包内容与 [GitHub Release v26.8.4](https://github.com/sugarst/Keycloak.Admin.Sdk/releases/tag/v26.8.4) 附件一致。见[发布记录](docs/releases/26.8.4/publication.json)。
+- All four packages are listed, indexed and downloadable on NuGet.org. Repository signatures passed verification. All entries except the NuGet signature match the [GitHub release assets](docs/releases/26.8.4/github-release.json) byte for byte.
+
+- 四包仅面向 Keycloak 26.8.4。Admin API 从 520 增至 522 项。组织邀请新增 `clientId` 参数，需重新编译。详见[升级说明](docs/releases/26.8.4/release-notes.md)。
+- Add assignable client scopes and federated identity link queries. Verify delegated permissions, consent form submission, PAR limits and SCIM membership changes on the pinned server. Package dependencies are unchanged.
+
 ## 26.8.3（已发布 / Published · 2026-12-25）
 
 - 维护者已手动发布四个 NuGet 包。四包均可搜索和下载，仓库签名验证通过，包内容与 [GitHub Release v26.8.3](https://github.com/sugarst/Keycloak.Admin.Sdk/releases/tag/v26.8.3) 附件一致。见[发布记录](docs/releases/26.8.3/publication.json)。

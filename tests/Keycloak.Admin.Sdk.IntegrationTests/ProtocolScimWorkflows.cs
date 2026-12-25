@@ -60,6 +60,24 @@ internal static class ProtocolScimWorkflows
         await groups.PatchAsync(groupId, Element(patch), serviceToken, ct);
         var readGroup = (await groups.GetAsync(groupId, serviceToken, [new("attributes", "displayName,members")], ct)).Json!.Value;
         check(readGroup.GetProperty("members").EnumerateArray().Any(m => m.GetProperty("value").GetString() == userId), "SCIM group create and membership PATCH persist an actual user membership");
+        await admin.User.JoinGroupAsync(realm, secondId, groupId, ct);
+        async Task<bool> IsMember(string id) =>
+            (await admin.User.GroupMembershipAsync(realm, id, cancellationToken: ct)).Body!.Any(g => g.Id == groupId);
+        async Task RemoveMembers(params string[] ids)
+        {
+            patch["Operations"] = new JsonArray(new JsonObject
+            {
+                ["op"] = "remove", ["path"] = "members",
+                ["value"] = new JsonArray(ids.Select(id => (JsonNode)new JsonObject { ["value"] = id }).ToArray())
+            });
+            await groups.PatchAsync(groupId, Element(patch), serviceToken, ct);
+        }
+        bool rejected = false;
+        try { await RemoveMembers(secondId, Guid.NewGuid().ToString()); }
+        catch (KeycloakProtocolException e) when (e.StatusCode == HttpStatusCode.BadRequest) { rejected = true; }
+        check(rejected && await IsMember(secondId) && await IsMember(userId), "SCIM rejects missing member IDs without partial removal");
+        await RemoveMembers(secondId);
+        check(!await IsMember(secondId) && await IsMember(userId), "SCIM value-list removal persists and preserves other group members");
         group["displayName"] = "scim-team-replaced"; group["id"] = groupId;
         await groups.ReplaceAsync(groupId, Element(group), serviceToken, ct);
         patch["Operations"] = new JsonArray(new JsonObject { ["op"] = "replace", ["path"] = "displayName", ["value"] = "scim-team-patched" },

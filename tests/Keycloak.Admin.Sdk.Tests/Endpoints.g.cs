@@ -155,6 +155,9 @@ public static partial class ContractSuite
         handler.ExpectedMethod = "DELETE"; handler.ExpectedPath = "/prefix/admin/realms/value%20%2F%25%E4%B8%AD/clients/value%20%2F%25%E4%B8%AD"; handler.ResponseBody = "";
         await sdk.Client.DeleteClientAsync("value /%中", "value /%中");
         handler.AssertCalled();
+        handler.ExpectedMethod = "GET"; handler.ExpectedPath = "/prefix/admin/realms/value%20%2F%25%E4%B8%AD/clients/value%20%2F%25%E4%B8%AD/available-client-scopes"; handler.ResponseBody = "[]";
+        await sdk.Client.GetAvailableClientScopesAsync("value /%中", "value /%中");
+        handler.AssertCalled();
         handler.ExpectedMethod = "GET"; handler.ExpectedPath = "/prefix/admin/realms/value%20%2F%25%E4%B8%AD/clients/value%20%2F%25%E4%B8%AD/client-secret"; handler.ResponseBody = "{}";
         await sdk.Client.GetClientSecretAsync("value /%中", "value /%中");
         handler.AssertCalled();
@@ -1444,6 +1447,9 @@ public static partial class ContractSuite
         handler.AssertCalled();
         handler.ExpectedMethod = "GET"; handler.ExpectedPath = "/prefix/admin/realms/value%20%2F%25%E4%B8%AD/users/value%20%2F%25%E4%B8%AD/federated-identity"; handler.ResponseBody = "[]";
         await sdk.User.GetFederatedIdentityAsync("value /%中", "value /%中");
+        handler.AssertCalled();
+        handler.ExpectedMethod = "GET"; handler.ExpectedPath = "/prefix/admin/realms/value%20%2F%25%E4%B8%AD/users/value%20%2F%25%E4%B8%AD/federated-identity-links"; handler.ResponseBody = "[]";
+        await sdk.User.GetFederatedIdentityLinksAsync("value /%中", "value /%中", @first: 0, @linked: false, @max: 0, @search: "q +&中");
         handler.AssertCalled();
         handler.ExpectedMethod = "POST"; handler.ExpectedPath = "/prefix/admin/realms/value%20%2F%25%E4%B8%AD/users/value%20%2F%25%E4%B8%AD/federated-identity/value%20%2F%25%E4%B8%AD"; handler.ResponseBody = "";
         await sdk.User.AddFederatedIdentityAsync("value /%中", "value /%中", "value /%中", body: JsonSerializer.Deserialize("{}", (System.Text.Json.Serialization.Metadata.JsonTypeInfo<FederatedIdentityRepresentation>)KeycloakJsonContext.Default.GetTypeInfo(typeof(FederatedIdentityRepresentation))!)!);

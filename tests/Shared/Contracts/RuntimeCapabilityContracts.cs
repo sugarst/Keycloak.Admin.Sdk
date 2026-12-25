@@ -103,7 +103,7 @@ public static class RuntimeCapabilityContracts
     {
         string profile = $$"""{"id":"managed","route":"FgapV2Stable","runtime":"Managed","runtimeIdentifier":null,"verification":"Contract, Managed","sourceFingerprint":"{{new string('a',64)}}","evidence":"proof.json","evidenceSha256":"{{new string('b',64)}}"}""";
         string endpoint = """{"operation":"Example.ReadAsync","method":"GET","path":"/admin/example","featureId":"KeycloakSdk.AdminApi","stage":"Stable","implementation":"Implemented","support":"Supported","routes":["FgapV2Stable"],"verification":"Contract, Managed","requiredServerFeatures":["ADMIN_API"],"evidence":"proof.json","supportProfiles":["managed"]}""";
-        string Json(string p, string e, int schema = 2) => $$"""{"schemaVersion":{{schema}},"serverVersion":"{{KeycloakTarget.Version}}","sourceCommit":"test","verificationProfiles":[{{p}}],"endpoints":[{{e}}]}""";
+        string Json(string p, string e, int schema = 2) => $$"""{"schemaVersion":{{schema}},"serverVersion":"26.8.1","sourceCommit":"test","verificationProfiles":[{{p}}],"endpoints":[{{e}}]}""";
         KeycloakReleaseCapabilities Read(string json) { using var d = JsonDocument.Parse(json); return KeycloakCapabilityCatalog.Read(d.RootElement); }
         Check(Read(Json(profile, endpoint)).Endpoints.Single().SupportProfiles.Single().Runtime == KeycloakRuntimeProfile.Managed);
         Check(Read(Json(profile, endpoint, 1)).Endpoints.Single().SupportProfiles.Count == 0);

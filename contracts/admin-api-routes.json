@@ -1,5 +1,5 @@
 {
-  "keycloakVersion": "26.8.3",
+  "keycloakVersion": "26.8.4",
   "defaultRoute": "fgap-v2-stable",
   "environmentVariable": "KEYCLOAK_ADMIN_API_ROUTE",
   "routes": {

@@ -13,8 +13,7 @@
 | 同时验证 Linux 容器 Native AOT | `dotnet run --file tools/Verify.cs -- --native-container` |
 | 仅运行 MSTest | `dotnet test tests/Keycloak.Admin.Sdk.Tests -c Release` |
 | 隔离 Keycloak 场景 | `dotnet run --file tools/Test-Integration.cs`；原生加 `-- --native-aot` |
-| 26.8.3 升级专项回归（含 FGAP 作用域、SCIM 可见性） | `dotnet run --file tools/Test-Integration.cs -- --upgrade-regressions` |
-| 26.8.3 升级专项回归（Linux Native AOT） | `dotnet run --file tools/Test-Integration.cs -- --upgrade-regressions --native-aot` |
+| 26.8.4 升级专项回归（含 FGAP 作用域、SCIM 可见性） | `dotnet run --file tools/Test-Integration.cs -- --upgrade-regressions` |
 | 两条路线、托管/AOT 全量验收及证据更新 | `dotnet run --file tools/Test-AllAdminRoutes.cs -- --update-docs` |
 | 独立源码审计 | `dotnet run --file tools/Audit-Contracts.cs`；在线来源核验加 `-- --online` |
 | 隔离非 Stable 功能验证 | `dotnet run --file tools/Test-Feature.cs -- --feature=client-types`；原生加 `--native-aot`，晋升后加 `--guarded` |

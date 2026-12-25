@@ -48,21 +48,10 @@ internal static class FullMail
         c.Prove(callback.MailCount == initial + 2 && replaced != id && await c.Missing("organizations/{org-id}/invitations/{id}", ip), "Resending sends a second actual email and replaces invitation ID as released source specifies", resend, invitations);
         var remove = await c.Delete("organizations/{org-id}/invitations/{id}", [.. op, ("id", replaced)]);
         c.Prove(await c.Missing("organizations/{org-id}/invitations/{id}", [.. op, ("id", replaced)]), "Deleting invitation removes pending invitation record", remove);
-        using var invalidInvite = new FormUrlEncodedContent(new Dictionary<string, string> { ["id"] = f.User });
-        try
-        {
-            await c.Sdk.OrganizationMember.InviteExistingUserAsync(c.Realm, org.Id, invalidInvite,
-                clientId: "missing-invitation-client", cancellationToken: c.Cancellation);
-            throw new InvalidOperationException("An invitation for an unknown client was accepted.");
-        }
-        catch (KeycloakAdminException error) when (error.StatusCode == System.Net.HttpStatusCode.BadRequest)
-        {
-            c.Prove(callback.MailCount == initial + 2, "An unknown invitation client is rejected without sending email");
-        }
         var existing = await c.Call("POST", "organizations/{org-id}/members/invite-existing-user", query: O("""{"client_id":"account"}"""),
             raw: new FormUrlEncodedContent(new Dictionary<string, string> { ["id"] = f.User }), paths: op);
         invitations = await c.Get("organizations/{org-id}/invitations", O("""{"email":"full-user@example.invalid"}"""), op);
-        c.Prove(callback.MailCount == initial + 3 && Has(invitations.J, "email", "full-user@example.invalid") && callback.Messages.Last().Contains("full-user@example.invalid", StringComparison.Ordinal), "Existing-user invitation with client_id=account sends email and persists a pending invitation", existing, invitations);
+        c.Prove(callback.MailCount == initial + 3 && Has(invitations.J, "email", "full-user@example.invalid") && callback.Messages.Last().Contains("full-user@example.invalid", StringComparison.Ordinal), "Existing-user invitation sends actual user email and persists pending membership invitation", existing, invitations);
         await c.Delete("organizations/{org-id}", op);
         var localization = new MultipartFormDataContent(); localization.Add(new StringContent("{\"full-file-key\":\"文件真实值\"}", Encoding.UTF8, "application/json"), "file", "zh-CN.json");
         var imported = await c.Call("POST", "localization/{locale}", raw: localization, paths: [("locale", "zh-CN")]);

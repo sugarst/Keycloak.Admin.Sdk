@@ -2,15 +2,15 @@
 
 [简体中文](README.md) | English
 
-A **.NET 10 / Native AOT** client for the Keycloak Admin REST API, pinned to **Keycloak 26.8.3** on this branch. The main package references Microsoft.Extensions.Http **10.0.16** and Microsoft.Extensions.Http.Resilience **10.11.1**, and uses source-generated JSON metadata with reflection serialization disabled. This repository pins .NET SDK **10.0.405**.
+A **.NET 10 / Native AOT** client for the Keycloak Admin REST API, pinned to **Keycloak 26.8.4** on this branch. The main package references Microsoft.Extensions.Http **10.0.16** and Microsoft.Extensions.Http.Resilience **10.11.1**, and uses source-generated JSON metadata with reflection serialization disabled. This repository pins .NET SDK **10.0.405**.
 
-**26.8.3 is available on NuGet.org** · [GitHub Release v26.8.3](https://github.com/sugarst/Keycloak.Admin.Sdk/releases/tag/v26.8.3) · [Publication record](docs/releases/26.8.3/publication.json)
+**26.8.4 is available on NuGet.org** · [GitHub Release v26.8.4](https://github.com/sugarst/Keycloak.Admin.Sdk/releases/tag/v26.8.4) · [Publication record](docs/releases/26.8.4/publication.json)
 
-[Keycloak.Admin.Sdk](https://www.nuget.org/packages/Keycloak.Admin.Sdk/26.8.3) · [Protocols](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Protocols/26.8.3) · [Hosting](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Hosting/26.8.3) · [Platform](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Platform/26.8.3)
+[Keycloak.Admin.Sdk](https://www.nuget.org/packages/Keycloak.Admin.Sdk/26.8.4) · [Protocols](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Protocols/26.8.4) · [Hosting](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Hosting/26.8.4) · [Platform](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Platform/26.8.4)
 
-[Keycloak 26.8.3 upgrade notes](docs/releases/26.8.3/release-notes.md)
+[Upgrade guide for Keycloak 26.8.4](docs/releases/26.8.4/release-notes.md)
 
-All four SDK packages target this exact server version. `InviteExistingUserAsync` accepts an optional `clientId` query argument. Recompile callers and pass `cancellationToken` by name if omitting `clientId`.
+All four 26.8.4 packages target this server version only. Use `GetAvailableClientScopesAsync` and `GetFederatedIdentityLinksAsync` for the new queries. Recompile calls to `InviteExistingUserAsync` and pass `cancellationToken` by name when omitting the new `clientId` argument.
 
 Public APIs may change. For development, reference the [core project](src/Keycloak.Admin.Sdk/Keycloak.Admin.Sdk.csproj).
 
@@ -50,7 +50,7 @@ public sealed class UserService(IKeycloakAdminClient sdk)
 
 Provide `Keycloak:ClientSecret` through a secure host configuration source. DI manages the HTTP client and token provider lifetimes and disables automatic redirects by default. The authentication realm is independent of the target realm. Use realm names and internal client UUIDs in paths; a client UUID is different from the OIDC `clientId`. All network methods support cancellation. Pagination exposes server parameters without snapshot or total-count guarantees.
 
-In Keycloak 26.8.3, assign `kc-admin-api` to the admin client in the token-issuing realm. For an optional client scope, set `options.Token = new() { Scope = "kc-admin-api" };`. See the [26.8.3 admin scope setup](docs/authentication-and-errors.md#keycloak-2683-管理-scope).
+In Keycloak 26.8.4, assign `kc-admin-api` to the admin client in the token-issuing realm. For an optional client scope, set `options.Token = new() { Scope = "kc-admin-api" };`. See the [26.8.4 admin scope setup](docs/authentication-and-errors.md#keycloak-2684-管理-scope).
 
 `IKeycloakAdminClient` exposes generated resource interfaces such as `IUsersApi` for business test doubles. DI supports both the interface and concrete type, resolving the same client instance for each name. See [interfaces and test doubles](docs/authentication-and-errors.md#接口与测试替身).
 
@@ -84,9 +84,9 @@ Platform integrates Microsoft.FeatureManagement and its official Application Ins
 - Build explicit update requests to avoid writing back read-only fields, masked secrets or brief representations. Include `authorizationServicesEnabled=true` when updating a client whose authorization services should stay enabled.
 - HTTP errors throw `KeycloakAdminException`. Optional 401 recovery is disabled by default and permits one safe read replay when enabled. A timed-out write may have an unknown outcome. See [authentication and errors](docs/authentication-and-errors.md) for details.
 
-## Keycloak 26.8.3 capability boundaries
+## Keycloak 26.8.4 capability boundaries
 
-This branch maintains separate matrices for [Admin API operations](docs/contracts/admin-api-support-matrix.tsv) and [platform capabilities](docs/contracts/platform-capability-matrix.md), covering 80 pinned upstream feature flags and 52 application capability families. Application capabilities are independently verified for an exact version and runtime. Deployment, databases, clustering, server UI and Java SPI responsibilities are documented in the [implementation scope](docs/full-platform-coverage.md). The 520-operation count below applies only to the Admin API.
+This branch maintains separate matrices for [Admin API operations](docs/contracts/admin-api-support-matrix.tsv) and [platform capabilities](docs/contracts/platform-capability-matrix.md), covering 80 pinned upstream feature flags and 52 application capability families. Application capabilities are independently verified for an exact version and runtime. Deployment, databases, clustering, server UI and Java SPI responsibilities are documented in the [implementation scope](docs/full-platform-coverage.md). The 522-operation count below applies only to the Admin API.
 
 The [standard protocol report](docs/contracts/application-protocol-workflows.md), [legacy protocol report](docs/contracts/application-protocol-legacy-workflows.md) and [Admin API results](docs/contracts/full-live-acceptance.md) identify the checks completed for each runtime on the pinned server image.
 
@@ -97,13 +97,13 @@ The [standard protocol report](docs/contracts/application-protocol-workflows.md)
 | `Keycloak.Admin.Sdk.Hosting` | ASP.NET Core login, resource tokens, logout, MCP metadata and SAML; Managed only |
 | `Keycloak.Admin.Sdk.Platform` | Managed host switches for Admin and protocols, with Microsoft's engine and optional official Application Insights telemetry |
 
-The main package generates 520 Admin API operations, counted by HTTP method and path. Supported areas include realms, users, groups, roles, clients, client scopes, identity providers, authentication flows, authorization policies, organizations, workflows and admin console extensions. Availability also depends on the declared FGAP route, server features and account permissions.
+The main package generates 522 Admin API operations, counted by HTTP method and path. Supported areas include realms, users, groups, roles, clients, client scopes, identity providers, authentication flows, authorization policies, organizations, workflows and admin console extensions. Availability also depends on the declared FGAP route, server features and account permissions.
 
 | Scope | Operations | Verification |
 | --- | --- | --- |
-| Full generated contract | 520 | One independent contract test per operation |
-| `fgap-v2-stable` (default) | 478 | Real business acceptance in managed and Linux Native AOT modes |
-| `fgap-v1-compat` | 492 | Real business acceptance in managed and Linux Native AOT modes |
+| Full generated contract | 522 | One independent contract test per operation |
+| `fgap-v2-stable` (default) | 480 | Real business acceptance in managed and Linux Native AOT modes |
+| `fgap-v1-compat` | 494 | Real business acceptance in managed and Linux Native AOT modes |
 
 The following APIs remain outside the default formal acceptance scope. Non-stable capabilities use separate, runtime-specific validation plans:
 
@@ -117,7 +117,7 @@ Schema 2 supports Managed, NativeAot and Portable verification profiles. Managed
 
 The default v2 route also excludes 14 FGAP v1-only operations; those have passed acceptance on the v1 compatibility route. **A generated method does not itself imply SDK support.** Use `KeycloakSupportedClient.CreateAsync` to check version, maturity, route, server features and verification before sending a request. Constructing `KeycloakAdminClient` directly provides the underlying transport without applying the support policy automatically.
 
-The core package covers the Keycloak 26.8.3 Admin API. Protocols and Hosting provide OAuth/OIDC, Account, SCIM and Client Admin API v2 with independent acceptance evidence. Keycloak owns console static assets and third-party SPI execution. Results apply to the pinned version, verified runtimes, and tested configurations.
+The core package covers the Keycloak 26.8.4 Admin API. Protocols and Hosting provide OAuth/OIDC, Account, SCIM and Client Admin API v2 with independent acceptance evidence. Keycloak owns console static assets and third-party SPI execution. Results apply to the pinned version, verified runtimes, and tested configurations.
 
 See the [support matrix](docs/contracts/admin-api-support-matrix.tsv) for per-operation status and exclusion reasons, the [verification index](docs/contracts/admin-api-validation-list.md) for a summary, and [live acceptance](docs/contracts/full-live-acceptance.md) for tested environments and evidence. See [capability policy](docs/capability-policy.md) for integration.
 
@@ -145,7 +145,7 @@ The detailed guides and generated reports below are maintained in Chinese; the e
 - [Project artwork](src/Branding/icons/)
 - [Changelog](CHANGELOG.md) · [Release records and retention](docs/releases/README.md)
 - [Support routes](docs/contracts/admin-api-routing.md) · [Verification index](docs/contracts/admin-api-validation-list.md)
-- [Endpoints and source mapping](docs/contracts/endpoint-inventory.md) · [Source alignment audit](docs/contracts/keycloak-26.8.3-alignment-audit.md)
+- [Endpoints and source mapping](docs/contracts/endpoint-inventory.md) · [Source alignment audit](docs/contracts/keycloak-26.8.4-alignment-audit.md)
 
 [Apache License 2.0](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for contract provenance and attribution.
 

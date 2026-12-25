@@ -25,7 +25,7 @@ dotnet run --file local/keycloak/Service.cs -- up
 2. FGAP 启用版本与声明一致，另一版本明确关闭。
 3. 实际 `enabled=true` 的功能不属于 PREVIEW、PREVIEW_DISABLED_BY_DEFAULT 或 EXPERIMENTAL。
 
-`profileInfo.previewFeatures` / `experimentalFeatures` 是功能目录，不能用其非空判断已启用。分类来自固定源码 `Profile.java` 和运行时 feature 数据。26.8.3 的 Workflows 为 DEFAULT，纳入正式验收；OID4VC_VCI 为 PREVIEW，SSF 和 CLIENT_TYPES 为 EXPERIMENTAL，均从标准路线排除。这三项功能使用单独启用的 FGAP v2 环境验证，见[功能生命周期](../non-stable-feature-lifecycle.md)。
+`profileInfo.previewFeatures` / `experimentalFeatures` 是功能目录，不能用其非空判断已启用。分类来自固定源码 `Profile.java` 和运行时 feature 数据。26.8.4 的 Workflows 为 DEFAULT，纳入正式验收；OID4VC_VCI 为 PREVIEW，SSF 和 CLIENT_TYPES 为 EXPERIMENTAL，均政策排除。
 
 ## 验收
 

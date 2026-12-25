@@ -17,9 +17,9 @@ var sdk = new KeycloakAdminClient(http, server, tokens);
 
 也可使用 `StaticAccessTokenProvider` 或实现 `IAccessTokenProvider`。调用方须在所有调用及共享 token 获取结束后释放自己创建的 HTTP 客户端和 provider。
 
-## Keycloak 26.8.3 管理 scope
+## Keycloak 26.8.4 管理 scope
 
-26.8.3 要求 Admin REST API 的 access token 同时包含 `kc-admin-api` scope 和对应的 `aud`。在签发 token 的 realm 中，将内置 `kc-admin-api` 分配给自建管理客户端。设为默认 client scope 时，现有取 token 方式即可使用。设为可选 client scope 时，在 `AddKeycloakAdminSdk` 的配置中显式请求它：
+26.8.4 要求 Admin REST API 的 access token 同时包含 `kc-admin-api` scope 和对应的 `aud`。在签发 token 的 realm 中，将内置 `kc-admin-api` 分配给自建管理客户端。设为默认 client scope 时，现有取 token 方式即可使用。设为可选 client scope 时，在 `AddKeycloakAdminSdk` 的配置中显式请求它：
 
 ```csharp
 options.Token = new() { Scope = "kc-admin-api" };
@@ -27,7 +27,7 @@ options.Token = new() { Scope = "kc-admin-api" };
 
 手动构造 `ClientCredentialsTokenProvider` 时，给 `ClientCredentialsTokenProviderOptions.Scope` 传相同的值。`Scope` 接受以空格分隔的 scope，默认 `null`，此时省略 form 参数。自行提供 access token 时，也要从已分配该 scope 的客户端获取 token。跨 realm 管理时，`aud` 由签发 realm 的前端 URL 派生，业务角色仍须授予目标 realm 的访问权限。
 
-收到 `Stage = AdminApi` 的 `401` 时，先检查 access token 的 scope 和 `aud`。收到 `403` 时，再检查服务账号对目标资源的角色或细粒度权限。更新 Realm 的默认或可选作用域需要 `manage-realm`。将作用域绑定到单个客户端或解除绑定时，调用者需要同时具备客户端和作用域的管理权限。见 [Keycloak 26.8.3 升级指南](https://github.com/keycloak/keycloak/blob/26.8.3/docs/documentation/upgrading/topics/changes/changes-26_8_3.adoc)。
+收到 `Stage = AdminApi` 的 `401` 时，先检查 access token 的 scope 和 `aud`。收到 `403` 时，再检查服务账号对目标资源的角色或细粒度权限。见 [Keycloak 26.8.4 升级指南](https://www.keycloak.org/docs/26.8.4/upgrading/)。
 
 ## 结构化错误
 
@@ -41,7 +41,7 @@ options.Token = new() { Scope = "kc-admin-api" };
 | `Response` | 最终 Admin API 错误响应，包含状态码、响应头、`Location`、`ContentType` 和原始正文字节 `Content` |
 | `ErrorCode` | 当前始终为 null |
 
-生成的 Admin API 方法及 `SendAsync`、`SendJsonAsync`、`OpenStreamAsync` 都自动采集最终错误响应。`BodyState` 表示读到完整正文 (`Complete`，可能为空)、超过 64 KiB 后截断 (`Truncated`)，或在两秒读取预算内未能读完 (`ReadFailed`，可能包含已读前缀)。已重放的 401 不采集。调用方取消仍以取消异常传播。SDK 取 token 时抛出的异常和手动创建的异常没有 `Response`。
+自 SDK 包 `26.8.4.1` 起，生成的 Admin API 方法及 `SendAsync`、`SendJsonAsync`、`OpenStreamAsync` 都自动采集最终错误响应。`BodyState` 表示读到完整正文 (`Complete`，可能为空)、超过 64 KiB 后截断 (`Truncated`)，或在两秒读取预算内未能读完 (`ReadFailed`，可能包含已读前缀)。已重放的 401 不采集。调用方取消仍以取消异常传播。SDK 取 token 时抛出的异常和手动创建的异常没有 `Response`。
 
 `Message` 仅包含少量审核过的上游报错文案或通用 HTTP 提示。`Response` 仍可能含敏感信息，业务应用应根据已知字段选择自己的用户提示。`ErrorKind` 只表示 HTTP 分类，例如 `Conflict` 对应 409。成功的流式响应通过 `Headers` 暴露响应头。成功状态下 JSON 格式错误抛出 `KeycloakResponseFormatException`，原始响应可从其 `Response` 读取。
 

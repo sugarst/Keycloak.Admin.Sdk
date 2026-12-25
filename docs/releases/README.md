@@ -25,6 +25,8 @@
 
 `26.8.3` 的四个包已由维护者手动发布至 NuGet.org。查看[中英文说明及下载链接](26.8.3/release-notes.md)、[NuGet 发布记录](26.8.3/publication.json)和[GitHub 发布回执](26.8.3/github-release.json)。原始验收清单保留构建时的状态。
 
+`26.8.4` 的四个包已由维护者手动发布至 NuGet.org。查看[中英文说明及下载链接](26.8.4/release-notes.md)、[NuGet 发布记录](26.8.4/publication.json)和[GitHub 发布回执](26.8.4/github-release.json)。原始验收清单保留构建时的状态。
+
 ## 单独保存的制品
 
 `.nupkg`、`.snupkg`、完整日志、TRX、Cobertura、缓存和 AOT 二进制继续由 `.gitignore` 排除。本地候选位于 `artifacts/releases/<packageVersion>/<sourceFingerprint>/`，清理前如需保存，应复制到长期制品存储。CI 会上传候选及测试附件，但 CI 附件会按保留策略过期，不能作为唯一的长期存档。

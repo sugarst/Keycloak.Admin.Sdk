@@ -1,16 +1,16 @@
-Keycloak Admin SDK 26.8.3
-Keycloak 26.8.3 / .NET 10
+Keycloak Admin SDK 26.8.4
+Keycloak 26.8.4 / .NET 10
 
 中文
-- 四个包仅面向 Keycloak 26.8.3。根据该标签源码与官方 OpenAPI 重新生成 520 个管理操作和 119 个模型。
-- OrganizationMember.InviteExistingUserAsync 增加可选的 clientId 查询参数（client_id），用户 id 仍通过表单传递。调用方需重新编译，原先按位置传入的取消令牌请改用 cancellationToken 命名参数。
-- Realm 级默认及可选作用域的变更需要 manage-realm。对单个客户端绑定或解绑作用域时，服务器同时校验客户端与作用域的管理权限。
-- 补充 SCIM 列表与搜索权限、邀请目标客户端、PAR 参数长度的真实服务回归。管理令牌必须满足目标服务器的 scope 和 audience 要求。
-- 依赖版本保持不变。主包和 Protocols 验证 Managed 和 Linux Native AOT，Hosting 和 Platform 仅声明 Managed 支持。
+- 四个包仅面向 Keycloak 26.8.4，管理接口共 522 项。保留 .NET SDK 10.0.405 和既有 NuGet 依赖版本。
+- 新增 GetAvailableClientScopesAsync 和 GetFederatedIdentityLinksAsync。后者支持 linked、search、first 和 max，并返回包含提供方信息的类型化结果。
+- InviteExistingUserAsync 增加 clientId 查询参数。升级时请重新编译，原来按位置传入的第四个 CancellationToken 请改用 cancellationToken 命名参数。
+- 验证 PAR 超长参数拒绝和 SCIM 按值删除组成员。管理全域默认作用域需要 manage-realm，分配已有作用域给单个客户端需要该客户端的管理权限。
+- 主包和 Protocols 提供 Linux Native AOT 验收路线。Hosting 和 Platform 仅支持 Managed。
 
 English
-- All four packages target Keycloak 26.8.3 exclusively. The pinned source and official OpenAPI define 520 Admin operations and 119 schemas.
-- OrganizationMember.InviteExistingUserAsync accepts an optional clientId query parameter (client_id). Send the user id in the form body. Recompile callers and pass positional cancellation tokens by name using cancellationToken.
-- Changing realm default or optional scopes requires manage-realm. Assigning or removing a scope on a client requires permission to manage both the client and the scope.
-- Live regressions cover SCIM list and search visibility, invitation target selection and PAR length limits. Admin tokens must meet the server's scope and audience requirements.
-- Dependency versions are unchanged. The core SDK and Protocols cover Managed and Linux Native AOT. Hosting and Platform support Managed only.
+- All four packages target Keycloak 26.8.4 exclusively, with 522 Admin API operations. The .NET SDK stays at 10.0.405 and NuGet dependency versions are unchanged.
+- Add GetAvailableClientScopesAsync and GetFederatedIdentityLinksAsync. The latter accepts linked, search, first and max and returns typed provider metadata.
+- InviteExistingUserAsync now accepts clientId. Recompile callers and pass the previous fourth positional CancellationToken as a named cancellationToken argument.
+- Cover oversized PAR parameter rejection and SCIM group member removal by value. Realm-wide defaults require manage-realm. Assigning existing scopes to a client requires permission to manage that client.
+- The core SDK and Protocols include Linux Native AOT validation. Hosting and Platform support Managed execution only.

@@ -68,9 +68,18 @@ internal static class FullIdentity
         using var returned = X509CertificateLoader.LoadCertificate(Convert.FromBase64String(encoded));
         c.Prove(returned.Thumbprint == cert.Thumbprint && S(uploaded.J, "publicKey").Length > 0, "Certificate upload parses actual X509 certificate and extracts its public key", uploaded);
         if (c.Route.FgapVersion == 1) await FullRoles.Permissions(c, "identity-provider/instances/{alias}/management/permissions", [("alias", "full-oidc-idp")]);
+        const string links = "users/{user-id}/federated-identity-links";
+        var filter = O("""{"linked":false,"search":"full-oidc","first":0,"max":1}""");
+        var available = await c.Get(links, filter, ("user-id", f.User));
+        c.Prove(Has(available.J, "identityProvider", "full-oidc-idp") && Has(available.J, "providerId", "oidc"),
+            "Available providers include the enabled matching identity provider", available);
         var federate = await c.Post("users/{user-id}/federated-identity/{provider}", O("""{"userId":"external-full-user","userName":"external-full-name"}"""), null, ("user-id", f.User), ("provider", "full-oidc-idp"));
         var identities = await c.Get("users/{user-id}/federated-identity", null, ("user-id", f.User));
         c.Prove(Has(identities.J, "identityProvider", "full-oidc-idp") && Has(identities.J, "userId", "external-full-user"), "Federated identity link persists provider and external subject", federate, identities);
+        var linked = await c.Get(links, null, ("user-id", f.User));
+        available = await c.Get(links, filter, ("user-id", f.User));
+        c.Prove(Has(linked.J, "userId", "external-full-user") && Has(linked.J, "displayName", "Full provider updated")
+            && available.J!.AsArray().Count == 0, "Linked identities include provider metadata and leave the available provider list", linked, available);
         await FullOrganizations.RunAsync(c, f);
         var unfederate = await c.Delete("users/{user-id}/federated-identity/{provider}", ("user-id", f.User), ("provider", "full-oidc-idp")); identities = await c.Get("users/{user-id}/federated-identity", null, ("user-id", f.User));
         c.Prove(!Has(identities.J, "identityProvider", "full-oidc-idp"), "Federated identity removal persists", unfederate, identities);

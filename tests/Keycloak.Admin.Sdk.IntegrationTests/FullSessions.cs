@@ -1,6 +1,5 @@
 using System.Net;
 using System.Text.Json.Nodes;
-using System.Text.RegularExpressions;
 using static LiveContext;
 
 internal static class FullSessions
@@ -72,50 +71,14 @@ internal static class FullSessions
     private static async Task Consent(LiveContext c, LiveFacts f, Uri server)
     {
         await c.Put("clients/{client-uuid}", O("""{"consentRequired":true,"authorizationServicesEnabled":true}"""), ("client-uuid", f.Client));
-        using var browser = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false }) { BaseAddress = server };
-        var cookies = new Dictionary<string, string>(StringComparer.Ordinal);
-        void ReceiveCookies(HttpResponseMessage response)
-        {
-            if (response.Headers.TryGetValues("Set-Cookie", out var values)) foreach (string value in values)
-            {
-                string pair = value.Split(';', 2)[0]; int separator = pair.IndexOf('=');
-                if (separator > 0) cookies[pair[..separator]] = pair[(separator + 1)..];
-            }
-            browser.DefaultRequestHeaders.Remove("Cookie");
-            if (cookies.Count > 0) browser.DefaultRequestHeaders.TryAddWithoutValidation("Cookie", string.Join("; ", cookies.Select(p => p.Key + "=" + p.Value)));
-        }
-        string auth = new Uri(server, "realms/" + c.Realm + "/protocol/openid-connect/auth?client_id=full-client&redirect_uri=http%3A%2F%2Flocalhost%2Fcallback&response_type=code&scope=openid%20profile%20email&state=full-consent").AbsoluteUri;
-        using var page = await browser.GetAsync(auth, cancellationToken: c.Cancellation);
-        ReceiveCookies(page);
-        string html = await page.Content.ReadAsStringAsync(cancellationToken: c.Cancellation);
-        c.Prove(cookies.ContainsKey("AUTH_SESSION_ID"), "Actual login response establishes authentication-session cookie");
-        static string Action(string pageText) => WebUtility.HtmlDecode(Regex.Match(pageText, "<form[^>]*action=\"([^\"]+)\"", RegexOptions.IgnoreCase).Groups[1].Value);
-        string action = Action(html);
-        if (action.Length == 0) throw new InvalidOperationException("OIDC login form missing: " + html[..Math.Min(html.Length, 300)]);
-        using var credentials = new FormUrlEncodedContent(new Dictionary<string, string> { ["username"] = "full-user", ["password"] = f.Password, ["credentialId"] = "" });
-        using var login = await browser.PostAsync(action, credentials, cancellationToken: c.Cancellation);
-        ReceiveCookies(login);
-        html = await login.Content.ReadAsStringAsync(cancellationToken: c.Cancellation);
-        var location = login.Headers.Location;
-        for (int redirects = 0; location is not null && redirects < 8; redirects++)
-        {
-            var target = location.IsAbsoluteUri ? location : new Uri(server, location);
-            if (target.GetLeftPart(UriPartial.Authority) != server.GetLeftPart(UriPartial.Authority)) throw new InvalidOperationException("Consent must be shown before external authorization redirect.");
-            using var next = await browser.GetAsync(target, cancellationToken: c.Cancellation); ReceiveCookies(next);
-            html = await next.Content.ReadAsStringAsync(cancellationToken: c.Cancellation); location = next.Headers.Location;
-        }
-        action = Action(html);
-        if (html.Contains("name=\"password\"", StringComparison.Ordinal) && !html.Contains("consent", StringComparison.OrdinalIgnoreCase))
-        {
-            using var secondForm = new FormUrlEncodedContent(new Dictionary<string, string> { ["username"] = "full-user", ["password"] = f.Password, ["credentialId"] = "" });
-            using var secondLogin = await browser.PostAsync(action, secondForm, cancellationToken: c.Cancellation);
-            ReceiveCookies(secondLogin);
-            html = await secondLogin.Content.ReadAsStringAsync(cancellationToken: c.Cancellation); action = Action(html);
-        }
-        if (action.Length == 0 || !html.Contains("consent", StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("OIDC consent page missing after real login: " + html[..Math.Min(html.Length, 300)]);
-        using var accept = new FormUrlEncodedContent(new Dictionary<string, string> { ["accept"] = "Yes" });
-        using var consent = await browser.PostAsync(action, accept, cancellationToken: c.Cancellation);
-        c.Prove(consent.StatusCode == HttpStatusCode.Found && consent.Headers.Location?.OriginalString.Contains("code=", StringComparison.Ordinal) == true, "Actual browser login and consent issue authorization code");
+        // Keycloak binds acceptance to the hidden session_code from the rendered consent form.
+        var callback = new Uri("http://localhost/callback");
+        var auth = new Uri(server, "realms/" + c.Realm + "/protocol/openid-connect/auth?client_id=full-client&redirect_uri="
+            + Uri.EscapeDataString(callback.AbsoluteUri) + "&response_type=code&scope=openid%20profile%20email&state=full-consent");
+        var login = await ProtocolBrowserFixture.LoginAsync(auth, callback, "full-user", f.Password, c.Cancellation);
+        var query = System.Web.HttpUtility.ParseQueryString(login.Callback.Query);
+        c.Prove(login.Consented && query["state"] == "full-consent" && !string.IsNullOrEmpty(query["code"]) && query["error"] is null,
+            "Actual browser login and consent issue authorization code for the original transaction");
         var grants = await c.Get("users/{user-id}/consents", null, ("user-id", f.User));
         c.Prove(grants.J is JsonArray { Count: > 0 } && grants.J.AsArray().Any(n => S(n?["client"], "clientId") == "full-client" || S(n, "clientId") == "full-client"), "Consent API reads persisted browser-approved client grant", grants);
         var revoke = await c.Delete("users/{user-id}/consents/{client}", ("user-id", f.User), ("client", "full-client"));

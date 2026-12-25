@@ -18,7 +18,7 @@
 
 ## 当前落地范围
 
-以 [支持目录](../contracts/capabilities.json) 为准，当前固定目标为 Keycloak 26.8.3：
+以 [支持目录](../contracts/capabilities.json) 为准，当前固定目标为 Keycloak 26.8.4：
 
 | 功能 | 上游阶段 | 操作数 | SDK 验证与晋升状态 |
 | --- | --- | --- | --- |

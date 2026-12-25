@@ -1,6 +1,6 @@
-# Keycloak 26.8.3 接口验证索引
+# Keycloak 26.8.4 接口验证索引
 
-由 `tools/Generate-ValidationList.cs` 从支持矩阵与真实业务表生成，共 520 个 HTTP 方法 + 路径。v2 正式范围 478 项，v1 兼容范围 492 项，两者均有托管及 Linux Native AOT 业务证明。执行时间和环境见 [验收汇总](full-live-acceptance.md)。
+由 `tools/Generate-ValidationList.cs` 从支持矩阵与真实业务表生成，共 522 个 HTTP 方法 + 路径。v2 正式范围 480 项，v1 兼容范围 494 项，两者均有托管及 Linux Native AOT 业务证明。执行时间和环境见 [验收汇总](full-live-acceptance.md)。
 
 ## 按资源入口
 
@@ -14,7 +14,7 @@
 | ClearKeysCache | 1 | 1 | 1 | 0 |
 | ClearRealmCache | 1 | 1 | 1 | 0 |
 | ClearUserCache | 1 | 1 | 1 | 0 |
-| Client | 26 | 24 | 26 | 0 |
+| Client | 27 | 25 | 27 | 0 |
 | ClientAttributeCertificate | 6 | 6 | 6 | 0 |
 | ClientInitialAccess | 3 | 3 | 3 | 0 |
 | ClientPolicies | 2 | 2 | 2 | 0 |
@@ -69,7 +69,7 @@
 | UiSessions | 2 | 2 | 2 | 0 |
 | UiUIRealm | 2 | 2 | 2 | 0 |
 | UiUIRealms | 1 | 1 | 1 | 0 |
-| User | 28 | 28 | 28 | 0 |
+| User | 29 | 29 | 29 | 0 |
 | UserProfile | 3 | 3 | 3 | 0 |
 | UserStorageProvider | 5 | 5 | 5 | 0 |
 | UserVerifiableCredential | 7 | 0 | 0 | 7 |

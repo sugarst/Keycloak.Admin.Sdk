@@ -5380,6 +5380,44 @@
         }
       } ]
     },
+    "/admin/realms/{realm}/clients/{client-uuid}/available-client-scopes" : {
+      "get" : {
+        "tags" : [ "Clients" ],
+        "summary" : "Get summaries of client scopes that can be assigned to this client",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ClientScopeRepresentation"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "parameters" : [ {
+        "name" : "realm",
+        "in" : "path",
+        "description" : "realm name (not id!)",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "client-uuid",
+        "in" : "path",
+        "description" : "id of client (not client-id!)",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
     "/admin/realms/{realm}/clients/{client-uuid}/certificates/{attr}" : {
       "get" : {
         "tags" : [ "Client Attribute Certificate" ],
@@ -5754,7 +5792,7 @@
     "/admin/realms/{realm}/clients/{client-uuid}/default-client-scopes" : {
       "get" : {
         "tags" : [ "Clients" ],
-        "summary" : "Get default client scopes.  Only name and ids are returned.",
+        "summary" : "Get default client scopes, including their names, IDs, descriptions, and parameterized scope flags.",
         "responses" : {
           "200" : {
             "description" : "OK",
@@ -6498,7 +6536,7 @@
     "/admin/realms/{realm}/clients/{client-uuid}/optional-client-scopes" : {
       "get" : {
         "tags" : [ "Clients" ],
-        "summary" : "Get optional client scopes.  Only name and ids are returned.",
+        "summary" : "Get optional client scopes, including their names, IDs, descriptions, and parameterized scope flags.",
         "responses" : {
           "200" : {
             "description" : "OK",
@@ -15256,6 +15294,78 @@
         }
       } ]
     },
+    "/admin/realms/{realm}/users/{user-id}/federated-identity-links" : {
+      "get" : {
+        "tags" : [ "Users" ],
+        "summary" : "Get the identity provider links for the user",
+        "description" : "Returns the identity providers the user is currently linked to, or the enabled identity providers available for the user to link to, avoiding the need to separately fetch and cross-reference the full list of identity providers in the realm.",
+        "parameters" : [ {
+          "name" : "first",
+          "in" : "query",
+          "description" : "Pagination offset",
+          "schema" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        }, {
+          "name" : "linked",
+          "in" : "query",
+          "description" : "if true (default), returns the identity providers the user is linked to; if false, returns the identity providers available for the user to link to",
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "name" : "max",
+          "in" : "query",
+          "description" : "Maximum results size",
+          "schema" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        }, {
+          "name" : "search",
+          "in" : "query",
+          "description" : "Filter by provider alias or display name. Can be prefixed (name*), contains (*name*) or exact (\"name\"). Default prefixed.",
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/FederatedIdentityLinkRepresentation"
+                  }
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden"
+          }
+        }
+      },
+      "parameters" : [ {
+        "name" : "realm",
+        "in" : "path",
+        "description" : "realm name (not id!)",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "user-id",
+        "in" : "path",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
     "/admin/realms/{realm}/users/{user-id}/federated-identity/{provider}" : {
       "post" : {
         "tags" : [ "Users" ],
@@ -18274,6 +18384,29 @@
             "additionalProperties" : {
               "type" : "string"
             }
+          }
+        }
+      },
+      "FederatedIdentityLinkRepresentation" : {
+        "type" : "object",
+        "properties" : {
+          "identityProvider" : {
+            "type" : "string"
+          },
+          "userId" : {
+            "type" : "string"
+          },
+          "userName" : {
+            "type" : "string"
+          },
+          "providerId" : {
+            "type" : "string"
+          },
+          "displayName" : {
+            "type" : "string"
+          },
+          "social" : {
+            "type" : "boolean"
           }
         }
       },

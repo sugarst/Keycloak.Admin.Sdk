@@ -1,10 +1,10 @@
 # Keycloak 全能力覆盖矩阵 / Platform capability coverage
 
-固定目标 / Exact target: Keycloak 26.8.3, upstream `877a59c2b810b774b743818e805d132983803b0c`.
+固定目标 / Exact target: Keycloak 26.8.4, upstream `25276dfef2cd63ca74882346ba44a4d90cf31488`.
 
 本表登记上游功能及责任边界。应用协议和 HostIntegration 的支持范围按下表的运行模式、服务端配置和验收证据确定。ServerRuntime 和 ServerExtension 由 Keycloak 或外部工具承担。用户自定义 SPI 需要独立契约。
 
-Admin API 的 520 项操作独立维护于 [操作支持矩阵](admin-api-support-matrix.tsv)。下表的上游功能数不能与操作数相加。
+Admin API 的 522 项操作独立维护于 [操作支持矩阵](admin-api-support-matrix.tsv)。下表的上游功能数不能与操作数相加。
 
 ## 上游功能 / Upstream features
 

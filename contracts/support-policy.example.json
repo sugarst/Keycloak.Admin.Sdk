@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "serverVersion": "26.8.3",
+  "serverVersion": "26.8.4",
   "route": "fgap-v2-stable",
   "allowPreview": false,
   "allowExperimental": false,

@@ -289,7 +289,7 @@
     "responseJson": "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:282"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:276"
     ]
   },
   {
@@ -396,7 +396,7 @@
       "application/json"
     ],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:824"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:825"
     ]
   },
   {
@@ -411,7 +411,7 @@
     "responseJson": "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:477"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:480"
     ]
   },
   {
@@ -426,7 +426,7 @@
     "responseJson": "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:715"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:716"
     ]
   },
   {
@@ -441,7 +441,7 @@
     "responseJson": "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:522"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:523"
     ]
   },
   {
@@ -661,7 +661,7 @@
     "responseJson": "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:138"
+      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:140"
     ]
   },
   {
@@ -676,7 +676,7 @@
     "responseJson": "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:469"
+      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:507"
     ]
   },
   {
@@ -815,7 +815,7 @@
     "responseJson": "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/organization/admin/resource/OrganizationInvitationResource.java:405"
+      "services/src/main/java/org/keycloak/organization/admin/resource/OrganizationInvitationResource.java:419"
     ]
   },
   {
@@ -1022,7 +1022,7 @@
     "responseJson": "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:727"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:848"
     ]
   },
   {
@@ -1037,7 +1037,7 @@
     "responseJson": "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:667"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:788"
     ]
   },
   {
@@ -1052,7 +1052,7 @@
     "responseJson": "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:900"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:1021"
     ]
   },
   {
@@ -1067,7 +1067,7 @@
     "responseJson": "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:569"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:690"
     ]
   },
   {
@@ -1082,7 +1082,7 @@
     "responseJson": "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:1222"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:1343"
     ]
   },
   {
@@ -2065,7 +2065,7 @@
     "responseJson": "{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022clientId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022description\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022type\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022rootUrl\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022adminUrl\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022baseUrl\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022surrogateAuthRequired\u0022:false,\u0022enabled\u0022:false,\u0022alwaysDisplayInConsole\u0022:false,\u0022clientAuthenticatorType\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022secret\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022registrationAccessToken\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022defaultRoles\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022redirectUris\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022webOrigins\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022notBefore\u0022:7,\u0022bearerOnly\u0022:false,\u0022consentRequired\u0022:false,\u0022standardFlowEnabled\u0022:false,\u0022implicitFlowEnabled\u0022:false,\u0022directAccessGrantsEnabled\u0022:false,\u0022serviceAccountsEnabled\u0022:false,\u0022authorizationServicesEnabled\u0022:false,\u0022directGrantsOnly\u0022:false,\u0022publicClient\u0022:false,\u0022frontchannelLogout\u0022:false,\u0022protocol\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022attributes\u0022:{\u0022entry\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022},\u0022authenticationFlowBindingOverrides\u0022:{\u0022entry\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022},\u0022fullScopeAllowed\u0022:false,\u0022nodeReRegistrationTimeout\u0022:7,\u0022registeredNodes\u0022:{\u0022entry\u0022:7},\u0022protocolMappers\u0022:[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022protocol\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022protocolMapper\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022consentRequired\u0022:false,\u0022consentText\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022config\u0022:{\u0022entry\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022},\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022clientTemplate\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022useTemplateConfig\u0022:false,\u0022useTemplateScope\u0022:false,\u0022useTemplateMappers\u0022:false,\u0022defaultClientScopes\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022optionalClientScopes\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022authorizationSettings\u0022:{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022clientId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022allowRemoteResourceManagement\u0022:false,\u0022policyEnforcementMode\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022resources\u0022:[{\u0022_id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022uris\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022type\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022scopes\u0022:[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022iconUri\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022policies\u0022:[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022description\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022type\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022policies\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022resources\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022scopes\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022logic\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022decisionStrategy\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022owner\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022resourceType\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022resourcesData\u0022:[{}],\u0022scopesData\u0022:[{}],\u0022config\u0022:{\u0022entry\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022},\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022resources\u0022:[{}],\u0022displayName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022icon_uri\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022owner\u0022:{\u0022entry\u0022:{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}},\u0022ownerManagedAccess\u0022:false,\u0022displayName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022attributes\u0022:{\u0022entry\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022]},\u0022uri\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022scopesUma\u0022:[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022iconUri\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022policies\u0022:[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022description\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022type\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022policies\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022resources\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022scopes\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022logic\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022decisionStrategy\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022owner\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022resourceType\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022resourcesData\u0022:[{}],\u0022scopesData\u0022:[{}],\u0022config\u0022:{\u0022entry\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022},\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022resources\u0022:[{}],\u0022displayName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022policies\u0022:[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022description\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022type\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022policies\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022resources\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022scopes\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022logic\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022decisionStrategy\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022owner\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022resourceType\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022resourcesData\u0022:[{\u0022_id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022uris\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022type\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022scopes\u0022:[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022iconUri\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022policies\u0022:[{}],\u0022resources\u0022:[{}],\u0022displayName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022icon_uri\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022owner\u0022:{\u0022entry\u0022:{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}},\u0022ownerManagedAccess\u0022:false,\u0022displayName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022attributes\u0022:{\u0022entry\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022]},\u0022uri\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022scopesUma\u0022:[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022iconUri\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022policies\u0022:[{}],\u0022resources\u0022:[{}],\u0022displayName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022scopesData\u0022:[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022iconUri\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022policies\u0022:[{}],\u0022resources\u0022:[{\u0022_id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022uris\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022type\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022scopes\u0022:[{}],\u0022icon_uri\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022owner\u0022:{\u0022entry\u0022:{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}},\u0022ownerManagedAccess\u0022:false,\u0022displayName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022attributes\u0022:{\u0022entry\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022]},\u0022uri\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022scopesUma\u0022:[{}],\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022displayName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022config\u0022:{\u0022entry\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022},\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022scopes\u0022:[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022iconUri\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022policies\u0022:[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022description\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022type\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022policies\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022resources\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022scopes\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022logic\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022decisionStrategy\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022owner\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022resourceType\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022resourcesData\u0022:[{\u0022_id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022uris\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022type\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022scopes\u0022:[{}],\u0022icon_uri\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022owner\u0022:{\u0022entry\u0022:{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}},\u0022ownerManagedAccess\u0022:false,\u0022displayName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022attributes\u0022:{\u0022entry\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022]},\u0022uri\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022scopesUma\u0022:[{}],\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022scopesData\u0022:[{}],\u0022config\u0022:{\u0022entry\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022},\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022resources\u0022:[{\u0022_id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022uris\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022type\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022scopes\u0022:[{}],\u0022icon_uri\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022owner\u0022:{\u0022entry\u0022:{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}},\u0022ownerManagedAccess\u0022:false,\u0022displayName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022attributes\u0022:{\u0022entry\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022]},\u0022uri\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022scopesUma\u0022:[{}],\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022displayName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022decisionStrategy\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022authorizationSchema\u0022:{\u0022resourceTypes\u0022:{\u0022entry\u0022:{\u0022type\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022scopes\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022scopeAliases\u0022:{\u0022entry\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022]},\u0022groupType\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}},\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}},\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}},\u0022access\u0022:{\u0022entry\u0022:false},\u0022origin\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:218"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:217"
     ]
   },
   {
@@ -3021,6 +3021,21 @@
   },
   {
     "method": "GET",
+    "path": "/admin/realms/{realm}/clients/{client-uuid}/available-client-scopes",
+    "sdkMethod": "Client.GetAvailableClientScopesAsync",
+    "queries": [],
+    "successStatuses": [
+      200
+    ],
+    "requestJson": "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}",
+    "responseJson": "[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022description\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022protocol\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022attributes\u0022:{\u0022entry\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022},\u0022protocolMappers\u0022:[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022protocol\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022protocolMapper\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022consentRequired\u0022:false,\u0022consentText\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022config\u0022:{\u0022entry\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022},\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}]",
+    "mediaTypes": [],
+    "sources": [
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:437"
+    ]
+  },
+  {
+    "method": "GET",
     "path": "/admin/realms/{realm}/clients/{client-uuid}/certificates/{attr}",
     "sdkMethod": "ClientAttributeCertificate.GetKeyInfoAsync",
     "queries": [],
@@ -3046,7 +3061,7 @@
     "responseJson": "{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022type\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022userLabel\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022createdDate\u0022:7,\u0022secretData\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022credentialData\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022priority\u0022:7,\u0022value\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022temporary\u0022:false,\u0022device\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022hashedSaltedValue\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022salt\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022hashIterations\u0022:7,\u0022counter\u0022:7,\u0022algorithm\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022digits\u0022:7,\u0022period\u0022:7,\u0022config\u0022:{\u0022entry\u0022:{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}},\u0022federationLink\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:387"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:381"
     ]
   },
   {
@@ -3061,7 +3076,7 @@
     "responseJson": "{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022type\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022userLabel\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022createdDate\u0022:7,\u0022secretData\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022credentialData\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022priority\u0022:7,\u0022value\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022temporary\u0022:false,\u0022device\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022hashedSaltedValue\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022salt\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022hashIterations\u0022:7,\u0022counter\u0022:7,\u0022algorithm\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022digits\u0022:7,\u0022period\u0022:7,\u0022config\u0022:{\u0022entry\u0022:{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}},\u0022federationLink\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:860"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:861"
     ]
   },
   {
@@ -3076,7 +3091,7 @@
     "responseJson": "[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022description\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022protocol\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022attributes\u0022:{\u0022entry\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022},\u0022protocolMappers\u0022:[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022protocol\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022protocolMapper\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022consentRequired\u0022:false,\u0022consentText\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022config\u0022:{\u0022entry\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022},\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}]",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:424"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:418"
     ]
   },
   {
@@ -3249,7 +3264,7 @@
     "responseJson": "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:265"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:259"
     ]
   },
   {
@@ -3264,7 +3279,7 @@
     "responseJson": "{\u0022enabled\u0022:false,\u0022resource\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022scopePermissions\u0022:{\u0022entry\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022},\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:768"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:769"
     ]
   },
   {
@@ -3279,7 +3294,7 @@
     "responseJson": "{\u0022entry\u0022:7}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:635"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:636"
     ]
   },
   {
@@ -3303,7 +3318,7 @@
     "responseJson": "[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022username\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022userId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022ipAddress\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022start\u0022:7,\u0022lastAccess\u0022:7,\u0022rememberMe\u0022:false,\u0022clients\u0022:{\u0022entry\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022},\u0022transientUser\u0022:false,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}]",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:658"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:659"
     ]
   },
   {
@@ -3318,7 +3333,7 @@
     "responseJson": "[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022description\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022protocol\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022attributes\u0022:{\u0022entry\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022},\u0022protocolMappers\u0022:[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022protocol\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022protocolMapper\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022consentRequired\u0022:false,\u0022consentText\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022config\u0022:{\u0022entry\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022},\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}]",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:504"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:505"
     ]
   },
   {
@@ -3656,7 +3671,7 @@
     "responseJson": "{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022username\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022firstName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022lastName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022email\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022emailVerified\u0022:false,\u0022attributes\u0022:{\u0022entry\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022]},\u0022userProfileMetadata\u0022:{\u0022attributes\u0022:[{\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022displayName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022required\u0022:false,\u0022readOnly\u0022:false,\u0022annotations\u0022:{\u0022entry\u0022:{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}},\u0022validators\u0022:{\u0022entry\u0022:{\u0022entry\u0022:{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}}},\u0022group\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022multivalued\u0022:false,\u0022defaultValue\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022groups\u0022:[{\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022displayHeader\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022displayDescription\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022annotations\u0022:{\u0022entry\u0022:{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}},\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}},\u0022enabled\u0022:false,\u0022self\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022origin\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022createdTimestamp\u0022:7,\u0022totp\u0022:false,\u0022federationLink\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022serviceAccountClientId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022credentials\u0022:[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022type\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022userLabel\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022createdDate\u0022:7,\u0022secretData\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022credentialData\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022priority\u0022:7,\u0022value\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022temporary\u0022:false,\u0022device\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022hashedSaltedValue\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022salt\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022hashIterations\u0022:7,\u0022counter\u0022:7,\u0022algorithm\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022digits\u0022:7,\u0022period\u0022:7,\u0022config\u0022:{\u0022entry\u0022:{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}},\u0022federationLink\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022disableableCredentialTypes\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022requiredActions\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022federatedIdentities\u0022:[{\u0022identityProvider\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022userId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022userName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022realmRoles\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022clientRoles\u0022:{\u0022entry\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022]},\u0022clientConsents\u0022:[{\u0022clientId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022grantedClientScopes\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022createdDate\u0022:7,\u0022lastUpdatedDate\u0022:7,\u0022grantedRealmRoles\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022notBefore\u0022:7,\u0022verifiableCredentials\u0022:[{\u0022credentialScopeName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022credentialConfigurationId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022revision\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022createdDate\u0022:7,\u0022updatedDate\u0022:7,\u0022userAttributes\u0022:{\u0022entry\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022]},\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022issuedVerifiableCredentials\u0022:[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022userId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022credentialType\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022issuedAt\u0022:7,\u0022expiresAt\u0022:7,\u0022clientId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022clientName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022clientBaseUrl\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022revision\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022applicationRoles\u0022:{\u0022entry\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022]},\u0022socialLinks\u0022:[{\u0022socialProvider\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022socialUserId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022socialUsername\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022groups\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022access\u0022:{\u0022entry\u0022:false},\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:542"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:543"
     ]
   },
   {
@@ -3671,7 +3686,7 @@
     "responseJson": "{\u0022entry\u0022:7}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:586"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:587"
     ]
   },
   {
@@ -3686,7 +3701,7 @@
     "responseJson": "{\u0022successRequests\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022failedRequests\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:741"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:742"
     ]
   },
   {
@@ -3710,7 +3725,7 @@
     "responseJson": "[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022username\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022userId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022ipAddress\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022start\u0022:7,\u0022lastAccess\u0022:7,\u0022rememberMe\u0022:false,\u0022clients\u0022:{\u0022entry\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022},\u0022transientUser\u0022:false,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}]",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:609"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:610"
     ]
   },
   {
@@ -4263,7 +4278,7 @@
     "responseJson": "{\u0022alias\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022displayName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022internalId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022providerId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022enabled\u0022:false,\u0022updateProfileFirstLoginMode\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022trustEmail\u0022:false,\u0022storeToken\u0022:false,\u0022addReadTokenRoleOnCreate\u0022:false,\u0022authenticateByDefault\u0022:false,\u0022linkOnly\u0022:false,\u0022hideOnLogin\u0022:false,\u0022firstBrokerLoginFlowAlias\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022postBrokerLoginFlowAlias\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022organizationLinks\u0022:[{\u0022organizationId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022autoMembership\u0022:false,\u0022membershipType\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022config\u0022:{\u0022entry\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022},\u0022types\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022updateProfileFirstLogin\u0022:false,\u0022organizationId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:117"
+      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:119"
     ]
   },
   {
@@ -4283,7 +4298,7 @@
     "responseJson": "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:275"
+      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:313"
     ]
   },
   {
@@ -4298,7 +4313,7 @@
     "responseJson": "{\u0022enabled\u0022:false,\u0022resource\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022scopePermissions\u0022:{\u0022entry\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022},\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:495"
+      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:533"
     ]
   },
   {
@@ -4313,7 +4328,7 @@
     "responseJson": "{\u0022entry\u0022:{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022category\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022helpText\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022properties\u0022:[{\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022label\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022helpText\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022type\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022defaultValue\u0022:{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022},\u0022options\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022secret\u0022:false,\u0022required\u0022:false,\u0022readOnly\u0022:false,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:302"
+      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:340"
     ]
   },
   {
@@ -4328,7 +4343,7 @@
     "responseJson": "[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022identityProviderAlias\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022identityProviderMapper\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022config\u0022:{\u0022entry\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022},\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}]",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:337"
+      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:375"
     ]
   },
   {
@@ -4343,7 +4358,7 @@
     "responseJson": "{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022identityProviderAlias\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022identityProviderMapper\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022config\u0022:{\u0022entry\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022},\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:402"
+      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:440"
     ]
   },
   {
@@ -4358,7 +4373,7 @@
     "responseJson": "false",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:555"
+      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:593"
     ]
   },
   {
@@ -4938,7 +4953,7 @@
     "responseJson": "[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022organizationId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022email\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022firstName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022lastName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022sentDate\u0022:7,\u0022expiresAt\u0022:7,\u0022status\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022inviteLink\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}]",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/organization/admin/resource/OrganizationInvitationResource.java:341"
+      "services/src/main/java/org/keycloak/organization/admin/resource/OrganizationInvitationResource.java:355"
     ]
   },
   {
@@ -4953,7 +4968,7 @@
     "responseJson": "{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022organizationId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022email\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022firstName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022lastName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022sentDate\u0022:7,\u0022expiresAt\u0022:7,\u0022status\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022inviteLink\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/organization/admin/resource/OrganizationInvitationResource.java:389"
+      "services/src/main/java/org/keycloak/organization/admin/resource/OrganizationInvitationResource.java:403"
     ]
   },
   {
@@ -6232,7 +6247,7 @@
     "responseJson": "{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022username\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022firstName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022lastName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022email\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022emailVerified\u0022:false,\u0022attributes\u0022:{\u0022entry\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022]},\u0022userProfileMetadata\u0022:{\u0022attributes\u0022:[{\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022displayName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022required\u0022:false,\u0022readOnly\u0022:false,\u0022annotations\u0022:{\u0022entry\u0022:{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}},\u0022validators\u0022:{\u0022entry\u0022:{\u0022entry\u0022:{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}}},\u0022group\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022multivalued\u0022:false,\u0022defaultValue\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022groups\u0022:[{\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022displayHeader\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022displayDescription\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022annotations\u0022:{\u0022entry\u0022:{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}},\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}},\u0022enabled\u0022:false,\u0022self\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022origin\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022createdTimestamp\u0022:7,\u0022totp\u0022:false,\u0022federationLink\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022serviceAccountClientId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022credentials\u0022:[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022type\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022userLabel\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022createdDate\u0022:7,\u0022secretData\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022credentialData\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022priority\u0022:7,\u0022value\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022temporary\u0022:false,\u0022device\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022hashedSaltedValue\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022salt\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022hashIterations\u0022:7,\u0022counter\u0022:7,\u0022algorithm\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022digits\u0022:7,\u0022period\u0022:7,\u0022config\u0022:{\u0022entry\u0022:{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}},\u0022federationLink\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022disableableCredentialTypes\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022requiredActions\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022federatedIdentities\u0022:[{\u0022identityProvider\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022userId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022userName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022realmRoles\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022clientRoles\u0022:{\u0022entry\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022]},\u0022clientConsents\u0022:[{\u0022clientId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022grantedClientScopes\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022createdDate\u0022:7,\u0022lastUpdatedDate\u0022:7,\u0022grantedRealmRoles\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022notBefore\u0022:7,\u0022verifiableCredentials\u0022:[{\u0022credentialScopeName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022credentialConfigurationId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022revision\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022createdDate\u0022:7,\u0022updatedDate\u0022:7,\u0022userAttributes\u0022:{\u0022entry\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022]},\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022issuedVerifiableCredentials\u0022:[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022userId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022credentialType\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022issuedAt\u0022:7,\u0022expiresAt\u0022:7,\u0022clientId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022clientName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022clientBaseUrl\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022revision\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022applicationRoles\u0022:{\u0022entry\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022]},\u0022socialLinks\u0022:[{\u0022socialProvider\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022socialUserId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022socialUsername\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}],\u0022groups\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022access\u0022:{\u0022entry\u0022:false},\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:359"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:367"
     ]
   },
   {
@@ -6247,7 +6262,7 @@
     "responseJson": "[\u0022value \\u4E2D \\u002B\\u0026\u0022]",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:879"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:1000"
     ]
   },
   {
@@ -6262,7 +6277,7 @@
     "responseJson": "[{\u0022entry\u0022:{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}}]",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:592"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:713"
     ]
   },
   {
@@ -6277,7 +6292,7 @@
     "responseJson": "[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022type\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022userLabel\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022createdDate\u0022:7,\u0022secretData\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022credentialData\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022priority\u0022:7,\u0022value\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022temporary\u0022:false,\u0022device\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022hashedSaltedValue\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022salt\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022hashIterations\u0022:7,\u0022counter\u0022:7,\u0022algorithm\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022digits\u0022:7,\u0022period\u0022:7,\u0022config\u0022:{\u0022entry\u0022:{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}},\u0022federationLink\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}]",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:846"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:967"
     ]
   },
   {
@@ -6292,7 +6307,39 @@
     "responseJson": "[{\u0022identityProvider\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022userId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022userName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}]",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:509"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:517"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin/realms/{realm}/users/{user-id}/federated-identity-links",
+    "sdkMethod": "User.GetFederatedIdentityLinksAsync",
+    "queries": [
+      {
+        "name": "linked",
+        "kind": "bool"
+      },
+      {
+        "name": "search",
+        "kind": "string"
+      },
+      {
+        "name": "first",
+        "kind": "int"
+      },
+      {
+        "name": "max",
+        "kind": "int"
+      }
+    ],
+    "successStatuses": [
+      200
+    ],
+    "requestJson": "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}",
+    "responseJson": "[{\u0022identityProvider\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022userId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022userName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022providerId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022displayName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022social\u0022:false,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}]",
+    "mediaTypes": [],
+    "sources": [
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:550"
     ]
   },
   {
@@ -6324,7 +6371,7 @@
     "responseJson": "[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022name\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022description\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022path\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022parentId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022subGroupCount\u0022:7,\u0022subGroups\u0022:[{}],\u0022attributes\u0022:{\u0022entry\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022]},\u0022realmRoles\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022clientRoles\u0022:{\u0022entry\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022]},\u0022access\u0022:{\u0022entry\u0022:false},\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}]",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:1170"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:1291"
     ]
   },
   {
@@ -6344,7 +6391,7 @@
     "responseJson": "{\u0022entry\u0022:7}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:1196"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:1317"
     ]
   },
   {
@@ -6359,7 +6406,7 @@
     "responseJson": "[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022username\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022userId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022ipAddress\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022start\u0022:7,\u0022lastAccess\u0022:7,\u0022rememberMe\u0022:false,\u0022clients\u0022:{\u0022entry\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022},\u0022transientUser\u0022:false,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}]",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:483"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:491"
     ]
   },
   {
@@ -6489,7 +6536,7 @@
     "responseJson": "[{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022username\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022userId\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022ipAddress\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022start\u0022:7,\u0022lastAccess\u0022:7,\u0022rememberMe\u0022:false,\u0022clients\u0022:{\u0022entry\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022},\u0022transientUser\u0022:false,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}]",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:462"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:470"
     ]
   },
   {
@@ -6504,7 +6551,7 @@
     "responseJson": "{\u0022entry\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022]}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:1298"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:1419"
     ]
   },
   {
@@ -7416,7 +7463,7 @@
       "application/json"
     ],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:320"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:314"
     ]
   },
   {
@@ -7433,7 +7480,7 @@
       "application/json"
     ],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:682"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:683"
     ]
   },
   {
@@ -7482,7 +7529,7 @@
     "responseJson": "{\u0022successRequests\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022failedRequests\u0022:[\u0022value \\u4E2D \\u002B\\u0026\u0022],\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:561"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:562"
     ]
   },
   {
@@ -7499,7 +7546,7 @@
       "application/json"
     ],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:363"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:357"
     ]
   },
   {
@@ -7707,7 +7754,7 @@
       "application/json"
     ],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:359"
+      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:397"
     ]
   },
   {
@@ -7894,7 +7941,7 @@
     "responseJson": "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/organization/admin/resource/OrganizationInvitationResource.java:428"
+      "services/src/main/java/org/keycloak/organization/admin/resource/OrganizationInvitationResource.java:442"
     ]
   },
   {
@@ -8421,7 +8468,7 @@
     "responseJson": "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:982"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:1103"
     ]
   },
   {
@@ -8436,7 +8483,7 @@
     "responseJson": "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:964"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:1085"
     ]
   },
   {
@@ -8453,7 +8500,7 @@
       "application/json"
     ],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:538"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:659"
     ]
   },
   {
@@ -8468,7 +8515,7 @@
     "responseJson": "{\u0022entry\u0022:{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:398"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:406"
     ]
   },
   {
@@ -8483,7 +8530,7 @@
     "responseJson": "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:701"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:822"
     ]
   },
   {
@@ -8851,7 +8898,7 @@
       "application/json"
     ],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:165"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:164"
     ]
   },
   {
@@ -8985,7 +9032,7 @@
     "responseJson": "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:444"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:449"
     ]
   },
   {
@@ -9002,7 +9049,7 @@
       "application/json"
     ],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:801"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:802"
     ]
   },
   {
@@ -9017,7 +9064,7 @@
     "responseJson": "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:513"
+      "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:514"
     ]
   },
   {
@@ -9198,7 +9245,7 @@
       "application/json"
     ],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:173"
+      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:175"
     ]
   },
   {
@@ -9215,7 +9262,7 @@
       "application/json"
     ],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:532"
+      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:570"
     ]
   },
   {
@@ -9232,7 +9279,7 @@
       "application/json"
     ],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:426"
+      "services/src/main/java/org/keycloak/services/resources/admin/IdentityProviderResource.java:464"
     ]
   },
   {
@@ -9468,7 +9515,7 @@
       "application/json"
     ],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:195"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:203"
     ]
   },
   {
@@ -9485,7 +9532,7 @@
       "text/plain"
     ],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:934"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:1055"
     ]
   },
   {
@@ -9502,7 +9549,7 @@
       "application/json"
     ],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:764"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:885"
     ]
   },
   {
@@ -9532,7 +9579,7 @@
       "application/json"
     ],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:1063"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:1184"
     ]
   },
   {
@@ -9547,7 +9594,7 @@
     "responseJson": "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}",
     "mediaTypes": [],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:1264"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:1385"
     ]
   },
   {
@@ -9564,7 +9611,7 @@
       "application/json"
     ],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:795"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:916"
     ]
   },
   {
@@ -9590,7 +9637,7 @@
       "application/json"
     ],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:1026"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:1147"
     ]
   },
   {
@@ -9620,7 +9667,7 @@
       "application/json"
     ],
     "sources": [
-      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:1128"
+      "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:1249"
     ]
   },
   {
