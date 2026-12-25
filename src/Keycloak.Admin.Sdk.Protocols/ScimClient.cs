@@ -12,7 +12,7 @@ public sealed class ScimClient(ProtocolTransport transport)
         => GetAsync("Schemas/" + ProtocolTransport.Segment(id), token, cancellationToken);
     public Task<ProtocolResponse> GetResourceTypesAsync(string token, CancellationToken cancellationToken = default)
         => GetAsync("ResourceTypes", token, cancellationToken);
-    /// <summary>26.8.1's individual ResourceTypes provider throws UnsupportedOperationException.
+    /// <summary>Keycloak's individual ResourceTypes provider throws UnsupportedOperationException.
     /// Resolve the exact id from its authorized collection instead of calling the broken server route.</summary>
     public async Task<ProtocolResponse> GetResourceTypeAsync(string id, string token, CancellationToken cancellationToken = default)
     {

@@ -6,7 +6,7 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace Keycloak.Admin.Sdk.Protocols;
 
-/// <summary>Request encryption and optional response encryption. Keycloak 26.8.1 requires an encrypted request when requesting an encrypted response.
+/// <summary>Request encryption and optional response encryption. Keycloak requires an encrypted request when requesting an encrypted response.
 /// The host owns response keys and their lifetime.
 /// Authenticated decryption protects the transport content; issued credentials still need issuer and holder verification.</summary>
 public sealed class Oid4vcCredentialEncryption

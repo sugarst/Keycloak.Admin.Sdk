@@ -2099,9 +2099,9 @@ public static class EndpointMatrix
             var reply = await sdk.OrganizationMember.AddMemberAsync("p0 /%\u002B\u0026\u4E2D", "p1 /%\u002B\u0026\u4E2D", body: input.HasBody ? MatrixJson.Read<string>(input.RequestJson) : null, cancellationToken: input.CancellationToken);
             return MatrixResult.From(reply);
         }),
-        new("POST", "/admin/realms/{realm}/organizations/{org-id}/members/invite-existing-user", "OrganizationMember.InviteExistingUserAsync", "Operation419", "raw", "raw", "{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}", "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}", [], [204], ["application/x-www-form-urlencoded"], async (sdk, input) =>
+        new("POST", "/admin/realms/{realm}/organizations/{org-id}/members/invite-existing-user", "OrganizationMember.InviteExistingUserAsync", "Operation419", "raw", "raw", "{\u0022id\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}", "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}", [new("client_id", "string")], [204], ["application/x-www-form-urlencoded"], async (sdk, input) =>
         {
-            var reply = await sdk.OrganizationMember.InviteExistingUserAsync("p0 /%\u002B\u0026\u4E2D", "p1 /%\u002B\u0026\u4E2D", body: input.RawContent, cancellationToken: input.CancellationToken);
+            var reply = await sdk.OrganizationMember.InviteExistingUserAsync("p0 /%\u002B\u0026\u4E2D", "p1 /%\u002B\u0026\u4E2D", body: input.RawContent, @clientId: input.TextFor("client_id"), cancellationToken: input.CancellationToken);
             return MatrixResult.From(reply);
         }),
         new("POST", "/admin/realms/{realm}/organizations/{org-id}/members/invite-user", "OrganizationMember.InviteUserAsync", "Operation420", "raw", "raw", "{\u0022email\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022firstName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022lastName\u0022:\u0022value \\u4E2D \\u002B\\u0026\u0022,\u0022futureField\u0022:{\u0022nested\u0022:\u0022preserved\u0022}}", "{\u0022raw\u0022:\u0022\\u4E2D \\u002B\\u0026\u0022}", [new("client_id", "string")], [204], ["application/x-www-form-urlencoded"], async (sdk, input) =>

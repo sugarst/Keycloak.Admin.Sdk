@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "serverVersion": "26.8.2",
-  "sourceCommit": "e514445f9dcdabc5bdcf67cab56c1e49655de067",
+  "serverVersion": "26.8.3",
+  "sourceCommit": "877a59c2b810b774b743818e805d132983803b0c",
   "profileSha256": "93df273bd9b57b16d68baf26493f995e732d523bb34f18bd6b85162f7884ac68",
   "adminCatalog": "contracts/capabilities.json",
   "features": [
@@ -738,8 +738,8 @@
         "Client credentials, refresh, token introspection and revocation"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -750,8 +750,8 @@
       ],
       "responsibility": "SdkProtocol",
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "implementation": "Implemented",
       "acceptanceCriteria": [
@@ -766,8 +766,8 @@
       ],
       "responsibility": "SdkProtocol",
       "verificationProfiles": [
-        "5ca0cd38dbd9a2b5fa617ee9d8ab81bcecf4ecf2224ea1153d02ff7e92622be4",
-        "8d82303801c9a9dc8ed8f2b0854d97e389377de21fc99bcd4d04b60c1b767f00"
+        "1666b00ae7dd7d8350b51a3e836cc4cce34594448db0d4ce342d7d136b639003",
+        "6e06c20205f3e73c8bb179c6d5a832db591f47c76b1b5f71fca8d9df2223df12"
       ],
       "implementation": "Implemented",
       "acceptanceCriteria": [
@@ -782,8 +782,8 @@
       ],
       "responsibility": "SdkProtocol",
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "implementation": "Implemented",
       "acceptanceCriteria": [
@@ -798,8 +798,8 @@
       ],
       "responsibility": "SdkProtocol",
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "implementation": "Implemented",
       "acceptanceCriteria": [
@@ -814,8 +814,8 @@
       ],
       "responsibility": "SdkProtocol",
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "implementation": "Implemented",
       "acceptanceCriteria": [
@@ -830,14 +830,14 @@
       ],
       "responsibility": "SdkProtocol",
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "implementation": "Implemented",
       "acceptanceCriteria": [
         "CIBA poll and ping authenticate notifications and enforce request lifecycle"
       ],
-      "upstreamNotes": "Pinned CibaConfig.CIBA_SUPPORTED_MODES contains poll and ping only. Push delivery and user_code are rejected by Keycloak 26.8.2.",
+      "upstreamNotes": "Pinned CibaConfig.CIBA_SUPPORTED_MODES contains poll and ping only. Push delivery and user_code are rejected by Keycloak 26.8.3.",
       "support": "Supported"
     },
     {
@@ -847,8 +847,8 @@
       ],
       "responsibility": "SdkProtocol",
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "implementation": "Implemented",
       "acceptanceCriteria": [
@@ -863,8 +863,8 @@
       ],
       "responsibility": "SdkProtocol",
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "implementation": "Implemented",
       "acceptanceCriteria": [
@@ -879,8 +879,8 @@
       ],
       "responsibility": "SdkProtocol",
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "implementation": "Implemented",
       "acceptanceCriteria": [
@@ -895,14 +895,14 @@
       ],
       "responsibility": "SdkProtocol",
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "implementation": "Implemented",
       "acceptanceCriteria": [
         "Identity assertions bind the verified upstream subject and relying party"
       ],
-      "upstreamNotes": "The pinned 26.8.2 source consumes oauth-id-jag\u002Bjwt using the JWT authorization grant; it does not expose an ID-JAG issuance or exchange endpoint.",
+      "upstreamNotes": "The pinned 26.8.3 source consumes oauth-id-jag\u002Bjwt using the JWT authorization grant; it does not expose an ID-JAG issuance or exchange endpoint.",
       "support": "Supported"
     },
     {
@@ -912,8 +912,8 @@
       ],
       "responsibility": "SdkProtocol",
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "implementation": "Implemented",
       "acceptanceCriteria": [
@@ -934,8 +934,8 @@
         "Read/write authorization and cross-user denial"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -952,8 +952,8 @@
         "Cross-user and cross-realm authorization denial"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -967,8 +967,8 @@
         "Registration access token lifecycle and SAML metadata provider"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -985,8 +985,8 @@
         "PAT authorization and least-privilege checks"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1002,8 +1002,8 @@
         "Decision semantics and authorization denial"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1019,8 +1019,8 @@
         "Configuration reconciliation and validation failures"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1031,8 +1031,8 @@
       ],
       "responsibility": "SdkProtocol",
       "verificationProfiles": [
-        "5ca0cd38dbd9a2b5fa617ee9d8ab81bcecf4ecf2224ea1153d02ff7e92622be4",
-        "8d82303801c9a9dc8ed8f2b0854d97e389377de21fc99bcd4d04b60c1b767f00"
+        "1666b00ae7dd7d8350b51a3e836cc4cce34594448db0d4ce342d7d136b639003",
+        "6e06c20205f3e73c8bb179c6d5a832db591f47c76b1b5f71fca8d9df2223df12"
       ],
       "implementation": "Implemented",
       "acceptanceCriteria": [
@@ -1052,8 +1052,8 @@
         "Client user and provider authorization and immediate access shutdown"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1069,8 +1069,8 @@
         "JWT and SD-JWT credential issuance verifies issuer holder binding and selective disclosures; nonce proof batch encryption refresh and account revocation"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1085,8 +1085,8 @@
         "Pre-authorized credential issuance binds the offer and user and rejects replay expiry and revoked entitlements without retrying terminal upstream errors"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1101,8 +1101,8 @@
         "REST credential offers preserve configured authorization and reject unauthorized targets; URI and bounded PNG QR responses interoperate"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1117,8 +1117,8 @@
         "Issued mdoc credentials verify COSE issuer signature certificate trust mobile security object digest validity and holder device key"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1133,8 +1133,8 @@
         "OID4VP signed requests bind issuer client nonce state and response destination; selective disclosure and holder key binding complete real broker login without replay"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1149,8 +1149,8 @@
         "A trusted attester and fresh holder proof authenticate the expected client and reject untrusted attesters foreign holder keys invalid audience and expired attestations"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1166,8 +1166,8 @@
         "SET signature, audience, replay and CAEP/RISC semantics"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1182,8 +1182,8 @@
         "Registry authentication challenge and access token flow"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1200,7 +1200,7 @@
         "Mandatory signed authentication assurance and local-session authentication freshness"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23"
       ],
       "support": "Supported"
     },
@@ -1217,7 +1217,7 @@
         "SP and IdP initiated single logout, atomic host revocation and signed step-up assurance"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23"
       ],
       "support": "Supported"
     },
@@ -1232,8 +1232,8 @@
         "DPoP signing, htm/htu/ath, nonce, replay and key binding"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1246,8 +1246,8 @@
         "Server-hosted authentication and application-initiated actions retain PKCE state nonce and verified identity without treating an action callback as proof of a persisted business change"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1265,8 +1265,8 @@
         "Kubernetes projected credential integration"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1282,8 +1282,8 @@
         "Specification identifies the pinned client API and schema subtypes without forwarding realm credentials"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1294,8 +1294,8 @@
         "mTLS certificate-bound tokens and authenticated TLS peer validation"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "id": "mutual-tls",
       "implementation": "Implemented",
@@ -1312,8 +1312,8 @@
       ],
       "id": "spiffe-client-auth",
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1324,8 +1324,8 @@
         "Browser federation verifies the downstream subject and exact linked upstream identity"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "upstreamFeatures": [],
       "id": "identity-broker-login",
@@ -1338,8 +1338,8 @@
         "Application-initiated linking requires explicit consent preserves local identity and enforces self-service unlink"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "upstreamFeatures": [],
       "id": "identity-linking",
@@ -1354,8 +1354,8 @@
         "Signed and encrypted request objects preserve the bound state nonce PKCE redirect and client identity and reject tampering"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1368,8 +1368,8 @@
         "JARM validates signature encryption issuer audience expiry state and every supported response transport before code redemption"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1382,8 +1382,8 @@
         "Implicit hybrid and none responses preserve explicit browser correlation validate nonce and token or code hashes and cannot substitute an unsolicited identity"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1398,8 +1398,8 @@
         "Verified ID-token acr auth_time and amr enforce application assurance and reject stale or weaker protocol login identities"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1414,8 +1414,8 @@
         "WebAuthn registration and login bind challenge origin RP user verification and signature; invalid origins and signatures cannot produce application identities"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1430,8 +1430,8 @@
         "Resident user-verified passkeys complete passwordless login for the bound account through server-hosted browser mediation"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1446,8 +1446,8 @@
         "SPNEGO negotiation validates the trusted Kerberos service ticket and maps its principal to the independently observed application identity"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1462,8 +1462,8 @@
         "Recovery-code registration requires confirmation and one-time consumption prevents replay during second-factor login"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1478,8 +1478,8 @@
         "Application-initiated email changes require server-hosted confirmation and independently persist only the verified target address"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1494,8 +1494,8 @@
         "Broker login verifies a transient identity without persisting a local user and cannot silently turn it into an ordinary stored account"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1510,8 +1510,8 @@
         "Explicit legacy logout-other-sessions compatibility revokes regular sessions while retaining offline sessions and requires independent deprecated capability opt-in"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1526,8 +1526,8 @@
         "Explicit deprecated conditional passkey UI retains challenge origin and credential binding without enabling ordinary stable login implicitly"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1542,8 +1542,8 @@
         "Deprecated Instagram federation preserves server-side state and maps only the independently verified upstream identity"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     },
@@ -1558,21 +1558,21 @@
         "Deprecated Twitter federation preserves server-side state and maps only the independently verified upstream identity"
       ],
       "verificationProfiles": [
-        "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
-        "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950"
+        "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
+        "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5"
       ],
       "support": "Supported"
     }
   ],
   "verificationProfiles": [
     {
-      "id": "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
+      "id": "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
       "serverProfile": "standard",
       "runtime": "managed",
       "runtimeIdentifier": null,
-      "sourceFingerprint": "45563ed0523f07ed4311d964488ed8619644d1f771afbf5db0107c7dd041dca5",
-      "evidence": "docs/contracts/application-protocol-evidence/3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b.json",
-      "evidenceSha256": "3c8e8beea355b9a827ca96174efa339672988a66f01fbfedcac5da1dfe9fd30b",
+      "sourceFingerprint": "adfde8c62b67a8eefa3e99bbb7b853a5c09cd3d37114e9fa75ac2484ee17eb45",
+      "evidence": "docs/contracts/application-protocol-evidence/eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23.json",
+      "evidenceSha256": "eeef47048912e07f44d6bb4b6a4ad97edcd7be2793045ad1f235dc805955fb23",
       "capabilities": [
         {
           "id": "authzen",
@@ -1947,6 +1947,7 @@
             {
               "criterion": "PAR completes the original authorization transaction without replacing state nonce or PKCE",
               "checks": [
+                "PAR rejects oversized login_hint with invalid_request instead of silently dropping it",
                 "Pushed authorization request completes with the original PKCE state and nonce"
               ]
             }
@@ -2682,7 +2683,7 @@
             {
               "criterion": "Pinned credential metadata and offers with authorization-code PKCE credential authorization",
               "checks": [
-                "Explicit realm scope configuration removes protocol-less SSF scopes before Keycloak 26.8.1 wallet offer lookup",
+                "Explicit realm scope configuration removes protocol-less SSF scopes before wallet offer lookup",
                 "Admin credential entitlement creation persists the expected sdk-jwt configuration for the independent account user",
                 "Credential authorization code and PKCE bind the expected user and exact sdk-jwt configuration",
                 "Real jwt_vc_json issuance verifies the pinned issuer signature disclosed user claims and exact wallet holder key",
@@ -2722,7 +2723,7 @@
             {
               "criterion": "JWT and SD-JWT credential issuance verifies issuer holder binding and selective disclosures; nonce proof batch encryption refresh and account revocation",
               "checks": [
-                "Explicit realm scope configuration removes protocol-less SSF scopes before Keycloak 26.8.1 wallet offer lookup",
+                "Explicit realm scope configuration removes protocol-less SSF scopes before wallet offer lookup",
                 "Admin credential entitlement creation persists the expected sdk-jwt configuration for the independent account user",
                 "Credential authorization code and PKCE bind the expected user and exact sdk-jwt configuration",
                 "Real jwt_vc_json issuance verifies the pinned issuer signature disclosed user claims and exact wallet holder key",
@@ -3061,13 +3062,13 @@
       ]
     },
     {
-      "id": "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950",
+      "id": "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5",
       "serverProfile": "standard",
       "runtime": "native-aot",
       "runtimeIdentifier": "linux-musl-x64",
-      "sourceFingerprint": "45563ed0523f07ed4311d964488ed8619644d1f771afbf5db0107c7dd041dca5",
-      "evidence": "docs/contracts/application-protocol-evidence/5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950.json",
-      "evidenceSha256": "5c5a81602246f9badfa796ce76d87d35e5a0f719f61d243ce6aed81b0cb32950",
+      "sourceFingerprint": "adfde8c62b67a8eefa3e99bbb7b853a5c09cd3d37114e9fa75ac2484ee17eb45",
+      "evidence": "docs/contracts/application-protocol-evidence/20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5.json",
+      "evidenceSha256": "20597fd1c14c6bbb9449d239670625954f4b53224b8ead55c84afb5f81439ef5",
       "capabilities": [
         {
           "id": "authzen",
@@ -3442,6 +3443,7 @@
             {
               "criterion": "PAR completes the original authorization transaction without replacing state nonce or PKCE",
               "checks": [
+                "PAR rejects oversized login_hint with invalid_request instead of silently dropping it",
                 "Pushed authorization request completes with the original PKCE state and nonce"
               ]
             }
@@ -3988,7 +3990,7 @@
             {
               "criterion": "Pinned credential metadata and offers with authorization-code PKCE credential authorization",
               "checks": [
-                "Explicit realm scope configuration removes protocol-less SSF scopes before Keycloak 26.8.1 wallet offer lookup",
+                "Explicit realm scope configuration removes protocol-less SSF scopes before wallet offer lookup",
                 "Admin credential entitlement creation persists the expected sdk-jwt configuration for the independent account user",
                 "Credential authorization code and PKCE bind the expected user and exact sdk-jwt configuration",
                 "Real jwt_vc_json issuance verifies the pinned issuer signature disclosed user claims and exact wallet holder key",
@@ -4028,7 +4030,7 @@
             {
               "criterion": "JWT and SD-JWT credential issuance verifies issuer holder binding and selective disclosures; nonce proof batch encryption refresh and account revocation",
               "checks": [
-                "Explicit realm scope configuration removes protocol-less SSF scopes before Keycloak 26.8.1 wallet offer lookup",
+                "Explicit realm scope configuration removes protocol-less SSF scopes before wallet offer lookup",
                 "Admin credential entitlement creation persists the expected sdk-jwt configuration for the independent account user",
                 "Credential authorization code and PKCE bind the expected user and exact sdk-jwt configuration",
                 "Real jwt_vc_json issuance verifies the pinned issuer signature disclosed user claims and exact wallet holder key",
@@ -4367,13 +4369,13 @@
       ]
     },
     {
-      "id": "5ca0cd38dbd9a2b5fa617ee9d8ab81bcecf4ecf2224ea1153d02ff7e92622be4",
+      "id": "1666b00ae7dd7d8350b51a3e836cc4cce34594448db0d4ce342d7d136b639003",
       "serverProfile": "legacy",
       "runtime": "managed",
       "runtimeIdentifier": null,
-      "sourceFingerprint": "45563ed0523f07ed4311d964488ed8619644d1f771afbf5db0107c7dd041dca5",
-      "evidence": "docs/contracts/application-protocol-evidence/5ca0cd38dbd9a2b5fa617ee9d8ab81bcecf4ecf2224ea1153d02ff7e92622be4.json",
-      "evidenceSha256": "5ca0cd38dbd9a2b5fa617ee9d8ab81bcecf4ecf2224ea1153d02ff7e92622be4",
+      "sourceFingerprint": "adfde8c62b67a8eefa3e99bbb7b853a5c09cd3d37114e9fa75ac2484ee17eb45",
+      "evidence": "docs/contracts/application-protocol-evidence/1666b00ae7dd7d8350b51a3e836cc4cce34594448db0d4ce342d7d136b639003.json",
+      "evidenceSha256": "1666b00ae7dd7d8350b51a3e836cc4cce34594448db0d4ce342d7d136b639003",
       "capabilities": [
         {
           "id": "oidc-legacy-exchange",
@@ -4430,13 +4432,13 @@
       ]
     },
     {
-      "id": "8d82303801c9a9dc8ed8f2b0854d97e389377de21fc99bcd4d04b60c1b767f00",
+      "id": "6e06c20205f3e73c8bb179c6d5a832db591f47c76b1b5f71fca8d9df2223df12",
       "serverProfile": "legacy",
       "runtime": "native-aot",
       "runtimeIdentifier": "linux-musl-x64",
-      "sourceFingerprint": "45563ed0523f07ed4311d964488ed8619644d1f771afbf5db0107c7dd041dca5",
-      "evidence": "docs/contracts/application-protocol-evidence/8d82303801c9a9dc8ed8f2b0854d97e389377de21fc99bcd4d04b60c1b767f00.json",
-      "evidenceSha256": "8d82303801c9a9dc8ed8f2b0854d97e389377de21fc99bcd4d04b60c1b767f00",
+      "sourceFingerprint": "adfde8c62b67a8eefa3e99bbb7b853a5c09cd3d37114e9fa75ac2484ee17eb45",
+      "evidence": "docs/contracts/application-protocol-evidence/6e06c20205f3e73c8bb179c6d5a832db591f47c76b1b5f71fca8d9df2223df12.json",
+      "evidenceSha256": "6e06c20205f3e73c8bb179c6d5a832db591f47c76b1b5f71fca8d9df2223df12",
       "capabilities": [
         {
           "id": "oidc-legacy-exchange",

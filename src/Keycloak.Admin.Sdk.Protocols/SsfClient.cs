@@ -38,7 +38,7 @@ public sealed class SsfClient(ProtocolTransport transport)
     private static KeyValuePair<string, string>[] Id(string id) { ArgumentException.ThrowIfNullOrWhiteSpace(id); return [new("stream_id", id)]; }
     private async Task<ProtocolResponse> WriteStreamAsync(HttpMethod method, JsonElement configuration, string token, CancellationToken ct)
     {
-        // 26.8.1 only regenerates the poll endpoint when delivery.method changes. Replacing delivery with the same
+        // Keycloak only regenerates the poll endpoint when delivery.method changes. Replacing delivery with the same
         // poll method otherwise drops endpoint_url, and subsequent SETs lose aud. Preserve the transmitter's pinned
         // poll endpoint when changing other delivery fields. Never navigate to a delivery URL or retry a mutation.
         if (configuration.ValueKind == JsonValueKind.Object && configuration.TryGetProperty("delivery", out var delivery) && delivery.ValueKind == JsonValueKind.Object

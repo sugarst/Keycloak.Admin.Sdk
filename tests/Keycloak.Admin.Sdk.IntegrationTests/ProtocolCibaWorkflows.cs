@@ -62,7 +62,7 @@ internal static class ProtocolCibaWorkflows
             catch (KeycloakProtocolException e) when (e.Error == OAuthError.AccessDenied) { refused = true; }
             check(refused, status == CibaAuthenticationResult.Denied ? "CIBA user denial yields access_denied without issuing credentials" : "CIBA authentication-device cancellation yields access_denied without issuing credentials");
         }
-        // 26.8.1 stores/returns the realm policy lifetime even when requested_expiry is shorter.
+        // Keycloak stores/returns the realm policy lifetime even when requested_expiry is shorter.
         settings.Attributes["cibaExpiresIn"] = "1"; await admin.RealmAdmin.UpdateRealmAsync(realm, settings, ct);
         var expiring = await oidc.RequestBackchannelAuthenticationAsync(pollClient, new CibaAuthenticationRequest { LoginHint = "account-user", BindingMessage = "EXPIRE", RequestedExpirySeconds = 1 }, "openid", ct);
         await ChannelCredential("EXPIRE"); await Task.Delay(TimeSpan.FromSeconds(2), ct); bool expired = false;

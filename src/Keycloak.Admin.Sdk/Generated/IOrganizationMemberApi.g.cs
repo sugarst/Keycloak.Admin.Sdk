@@ -14,7 +14,7 @@ public interface IOrganizationMemberApi
     Task<AdminResponse<long>> CountAsync(string @realm, string @orgId, CancellationToken cancellationToken = default);
 
     /// <summary>Invites an existing user to the organization, using the specified user id Supply HttpContent with the desired server-supported Content-Type; the request consumes and disposes it.</summary>
-    Task<AdminResponse> InviteExistingUserAsync(string @realm, string @orgId, HttpContent? body = null, CancellationToken cancellationToken = default);
+    Task<AdminResponse> InviteExistingUserAsync(string @realm, string @orgId, HttpContent? body = null, string? @clientId = null, CancellationToken cancellationToken = default);
 
     /// <summary>Invites an existing user or sends a registration link to a new user, based on the provided e-mail address. Supply HttpContent with the desired server-supported Content-Type; the request consumes and disposes it.</summary>
     Task<AdminResponse> InviteUserAsync(string @realm, string @orgId, HttpContent? body = null, string? @clientId = null, CancellationToken cancellationToken = default);

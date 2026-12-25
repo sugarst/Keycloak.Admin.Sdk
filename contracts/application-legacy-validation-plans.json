@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "serverVersion": "26.8.2",
-  "sourceCommit": "e514445f9dcdabc5bdcf67cab56c1e49655de067",
+  "serverVersion": "26.8.3",
+  "sourceCommit": "877a59c2b810b774b743818e805d132983803b0c",
   "requiredServerFeatures": [
     "ADMIN_API",
     "ADMIN_FINE_GRAINED_AUTHZ",

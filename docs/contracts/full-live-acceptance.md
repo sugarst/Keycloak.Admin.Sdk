@@ -1,13 +1,13 @@
 # 真实容器全功能验收
 
-固定服务：Keycloak 26.8.2 + postgres:18.0-alpine3.22；构建 SDK 10.0.405，Native AOT 目标 linux-musl-x64。
+固定服务：Keycloak 26.8.3 + postgres:18.0-alpine3.22；构建 SDK 10.0.405，Native AOT 目标 linux-musl-x64。
 
 | 路线 | 执行方式 | 业务断言通过 | 未完成 | 政策排除 | 完成时间 UTC |
 | --- | --- | --- | --- | --- | --- |
-| `fgap-v2-stable` | managed | 478/478 | 0 | 42 | 2026-12-10T09:58:45.2204800+00:00 |
-| `fgap-v2-stable` | native-aot | 478/478 | 0 | 42 | 2026-12-10T09:59:10.3734065+00:00 |
-| `fgap-v1-compat` | managed | 492/492 | 0 | 28 | 2026-12-10T09:57:31.2820446+00:00 |
-| `fgap-v1-compat` | native-aot | 492/492 | 0 | 28 | 2026-12-10T09:57:56.6150849+00:00 |
+| `fgap-v2-stable` | managed | 478/478 | 0 | 42 | 2026-12-25T04:02:14.5384891+00:00 |
+| `fgap-v2-stable` | native-aot | 478/478 | 0 | 42 | 2026-12-25T04:02:46.3949703+00:00 |
+| `fgap-v1-compat` | managed | 492/492 | 0 | 28 | 2026-12-25T04:00:49.7205279+00:00 |
+| `fgap-v1-compat` | native-aot | 492/492 | 0 | 28 | 2026-12-25T04:01:18.0637184+00:00 |
 
 逐接口结果和业务断言见 [full-live-acceptance.tsv](full-live-acceptance.tsv)。排除项不计入成功。范围和排除数量以当前基线及上述实测表为准。
 

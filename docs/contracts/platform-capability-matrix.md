@@ -1,6 +1,6 @@
 # Keycloak 全能力覆盖矩阵 / Platform capability coverage
 
-固定目标 / Exact target: Keycloak 26.8.2, upstream `e514445f9dcdabc5bdcf67cab56c1e49655de067`.
+固定目标 / Exact target: Keycloak 26.8.3, upstream `877a59c2b810b774b743818e805d132983803b0c`.
 
 本表登记上游功能及责任边界。应用协议和 HostIntegration 的支持范围按下表的运行模式、服务端配置和验收证据确定。ServerRuntime 和 ServerExtension 由 Keycloak 或外部工具承担。用户自定义 SPI 需要独立契约。
 

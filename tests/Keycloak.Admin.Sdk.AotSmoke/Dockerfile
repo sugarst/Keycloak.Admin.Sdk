@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1
+# Use the bundled BuildKit frontend so a local build does not need a Docker Hub frontend pull.
 ARG SDK_IMAGE
 FROM ${SDK_IMAGE} AS source
 RUN apk add --no-cache clang build-base zlib-dev

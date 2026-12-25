@@ -14,7 +14,7 @@ public sealed class OAuthPollingLease
 
     public static OAuthPollingLease FromDeviceResponse(ProtocolResponse response, TimeProvider? clock = null)
         => Parse(response, "device_code", clock ?? TimeProvider.System);
-    /// <summary>Optionally cap the returned lifetime to the caller's requested_expiry; 26.8.1 may return a longer realm-policy lifetime.</summary>
+    /// <summary>Optionally cap the returned lifetime to the caller's requested_expiry; Keycloak may return a longer realm-policy lifetime.</summary>
     public static OAuthPollingLease FromCibaResponse(ProtocolResponse response, TimeProvider? clock = null, TimeSpan? maximumLifetime = null)
         => Parse(response, "auth_req_id", clock ?? TimeProvider.System, maximumLifetime);
     private static OAuthPollingLease Parse(ProtocolResponse response, string property, TimeProvider clock, TimeSpan? maximumLifetime = null)
@@ -39,7 +39,7 @@ public sealed partial class OidcClient
         TimeProvider? clock = null, CancellationToken cancellationToken = default)
         => PollAsync(lease, token => RedeemDeviceCodeAsync(client, lease.Identifier, token), clock ?? TimeProvider.System, cancellationToken);
 
-    /// <summary>CIBA poll mode. Ping notifications use CibaPingNotificationValidator before redemption. Keycloak 26.8.1 does not support push mode.</summary>
+    /// <summary>CIBA poll mode. Ping notifications use CibaPingNotificationValidator before redemption. Keycloak does not support push mode.</summary>
     public Task<ProtocolResponse> PollBackchannelAsync(OAuthClientAuthentication client, OAuthPollingLease lease,
         TimeProvider? clock = null, CancellationToken cancellationToken = default)
         => PollAsync(lease, token => RedeemBackchannelAuthenticationAsync(client, lease.Identifier, token), clock ?? TimeProvider.System, cancellationToken);
