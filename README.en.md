@@ -133,6 +133,10 @@ dotnet run --file local/keycloak/Service.cs                # Start local Keycloa
 
 The local console is at <http://127.0.0.1:18080/admin/>. The default user is `admin`; a random password is stored in the generated `local/keycloak/.env`. See the [local environment guide](local/keycloak/README.md) for persistence and service commands, and the [testing guide](docs/testing.md) for test entry points and reports. Without options, `Verify.cs` verifies the current platform's native executable; compiler requirements are listed in the testing guide.
 
+## Samples
+
+- [Customize the login theme with Keycloakify and React](samples/keycloakify-login-theme/README.en.md) · Standalone Keycloak 26.8.1 sample with no .NET SDK dependency.
+
 ## Documentation
 
 The detailed guides and generated reports below are maintained in Chinese; the endpoint inventory is in English.

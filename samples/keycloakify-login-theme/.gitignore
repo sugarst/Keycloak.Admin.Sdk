@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist_keycloak/
+src/kc.gen.tsx
+public/keycloakify-dev-resources/
+.env
+*.log

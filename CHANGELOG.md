@@ -10,6 +10,14 @@
 - 四包仅面向 Keycloak 26.8.4。Admin API 从 520 增至 522 项。组织邀请新增 `clientId` 参数，需重新编译。详见[升级说明](docs/releases/26.8.4/release-notes.md)。
 - Add assignable client scopes and federated identity link queries. Verify delegated permissions, consent form submission, PAR limits and SCIM membership changes on the pinned server. Package dependencies are unchanged.
 
+## 26.8.3（已发布 / Published · 2026-12-25）
+
+- 维护者已手动发布四个 NuGet 包。四包均可搜索和下载，仓库签名验证通过，包内容与 [GitHub Release v26.8.3](https://github.com/sugarst/Keycloak.Admin.Sdk/releases/tag/v26.8.3) 附件一致。见[发布记录](docs/releases/26.8.3/publication.json)。
+- All four packages are listed, indexed and downloadable on NuGet.org. Repository signatures passed verification. All entries except the NuGet signature match the [GitHub release assets](docs/releases/26.8.3/github-release.json) byte for byte.
+
+- 四包精确对齐 Keycloak 26.8.3 的 520 个管理操作。已有用户邀请支持 `clientId`，调用方需重新编译。真实服务回归覆盖作用域管理权限、SCIM 列表与搜索可见性以及 PAR 长度限制。[中英文升级说明](docs/releases/26.8.3/release-notes.md)
+- All four packages target Keycloak 26.8.3 exclusively. Recompile callers of `InviteExistingUserAsync` for the new optional `clientId` parameter. Live regressions cover scope assignment, SCIM visibility, invitation targets and PAR limits. Dependency versions are unchanged.
+
 ## 26.8.2.1（已发布 / Published）
 
 - 四包已由维护者手动上传 NuGet.org；官方注册信息和搜索索引确认 `26.8.2.1` 均已公开列出并可下载。记录逐包发布时间、签名后 SHA-256/SHA-512、图标和双语说明，以及与验收候选的内容比对；见[NuGet 发布记录](docs/releases/26.8.2.1/publication.json)。 / All four packages were manually uploaded by the maintainer and verified as publicly listed, indexed and downloadable. Record per-package publication times, signed-package hashes, icons, bilingual notes and candidate payload comparisons.

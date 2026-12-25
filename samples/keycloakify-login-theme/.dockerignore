@@ -1,0 +1,5 @@
+**
+!docker/
+!docker/Dockerfile
+!dist_keycloak/
+!dist_keycloak/portal-login-1.0.0-kc26.8.1.jar

@@ -1,0 +1,26 @@
+.portal {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(125deg, #e0f2fe, #f8fafc);
+  color: #172554;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+.portal section {
+  box-sizing: border-box;
+  width: min(26rem, 92vw);
+  padding: clamp(1rem, 5vw, 2.5rem);
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 1rem 3rem #17255418;
+  overflow-wrap: anywhere;
+}
+.portal form, .portal label { display: grid; gap: .75rem; min-width: 0; }
+.portal input, .portal button {
+  min-width: 0; padding: .75rem; border: 1px solid #94a3b8;
+  border-radius: .5rem; font: inherit;
+}
+.portal button { background: #1d4ed8; color: white; cursor: pointer; }
+.portal [role="alert"] { color: #b91c1c; }
+.portal nav { display: flex; gap: 1rem; margin-bottom: 1rem; }
+.portal a { color: #1d4ed8; }
