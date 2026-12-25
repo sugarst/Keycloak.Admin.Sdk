@@ -46,7 +46,7 @@ public sealed class OidcAuthorizationOptions
         {
             var details = AuthorizationDetails.Value;
             if (details.ValueKind != JsonValueKind.Array || details.GetArrayLength() != 1 || details.GetRawText().Length > 32768)
-                throw new ArgumentException("Keycloak 26.8.1 requires one bounded credential authorization detail.", nameof(AuthorizationDetails));
+                throw new ArgumentException("Keycloak requires one bounded credential authorization detail.", nameof(AuthorizationDetails));
             WalletJson.Object(details[0]);
             if (WalletJson.String(details[0], "type") != "openid_credential") throw new ArgumentException("A credential authorization detail is required.", nameof(AuthorizationDetails));
             yield return new("authorization_details", details.GetRawText());
@@ -61,8 +61,8 @@ public sealed class OidcAuthorizationOptions
         foreach (var resource in resources)
         {
             ArgumentNullException.ThrowIfNull(resource);
-            // 26.8.1 reads one resource value. Reject repetition rather than silently discard another intended audience constraint.
-            if (++count > 1) throw new ArgumentException("Keycloak 26.8.1 accepts one resource indicator per request.", nameof(resources));
+            // Keycloak reads one resource value. Reject repetition rather than silently discard another intended audience constraint.
+            if (++count > 1) throw new ArgumentException("Keycloak accepts one resource indicator per request.", nameof(resources));
             if (!resource.IsAbsoluteUri || resource.Fragment.Length != 0 || resource.UserInfo.Length != 0 || resource.Query.Length != 0) throw new ArgumentException("Resource indicators must be absolute URIs without credentials, query or fragment.", nameof(Resources));
             yield return new("resource", resource.AbsoluteUri);
         }

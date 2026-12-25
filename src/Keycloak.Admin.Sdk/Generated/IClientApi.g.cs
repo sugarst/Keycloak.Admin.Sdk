@@ -13,6 +13,9 @@ public interface IClientApi
     /// <summary>Delete the client</summary>
     Task<AdminResponse> DeleteClientAsync(string @realm, string @clientUuid, CancellationToken cancellationToken = default);
 
+    /// <summary>Get summaries of client scopes that can be assigned to this client</summary>
+    Task<AdminResponse<List<ClientScopeRepresentation>>> GetAvailableClientScopesAsync(string @realm, string @clientUuid, CancellationToken cancellationToken = default);
+
     /// <summary>Get the client secret</summary>
     Task<AdminResponse<CredentialRepresentation>> GetClientSecretAsync(string @realm, string @clientUuid, CancellationToken cancellationToken = default);
 
@@ -25,7 +28,7 @@ public interface IClientApi
     /// <summary>Invalidate the rotated secret for the client</summary>
     Task<AdminResponse> InvalidateRotatedSecretAsync(string @realm, string @clientUuid, CancellationToken cancellationToken = default);
 
-    /// <summary>Get default client scopes.  Only name and ids are returned.</summary>
+    /// <summary>Get default client scopes, including their names, IDs, descriptions, and parameterized scope flags.</summary>
     Task<AdminResponse<List<ClientScopeRepresentation>>> GetDefaultClientScopesAsync(string @realm, string @clientUuid, CancellationToken cancellationToken = default);
 
     /// <summary>AddDefaultClientScope</summary>
@@ -55,7 +58,7 @@ public interface IClientApi
     /// <summary>Get offline sessions for client. Returns a list of offline user sessions associated with this client</summary>
     Task<AdminResponse<List<UserSessionRepresentation>>> GetOfflineUserSessionsAsync(string @realm, string @clientUuid, int? @first = null, int? @max = null, CancellationToken cancellationToken = default);
 
-    /// <summary>Get optional client scopes.  Only name and ids are returned.</summary>
+    /// <summary>Get optional client scopes, including their names, IDs, descriptions, and parameterized scope flags.</summary>
     Task<AdminResponse<List<ClientScopeRepresentation>>> GetOptionalClientScopesAsync(string @realm, string @clientUuid, CancellationToken cancellationToken = default);
 
     /// <summary>AddOptionalClientScope</summary>

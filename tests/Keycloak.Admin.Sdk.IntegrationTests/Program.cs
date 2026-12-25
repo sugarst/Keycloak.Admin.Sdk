@@ -44,8 +44,8 @@ static async Task RunAsync(CancellationToken cancellationToken)
     string serverVersion = serverInfo.GetProperty("systemInfo").GetProperty("version").GetString()
         ?? throw new InvalidDataException("Keycloak serverinfo did not report a version.");
     bool upgradeRegressions = Environment.GetEnvironmentVariable("KC_TEST_UPGRADE_REGRESSIONS") == "1";
-    if (upgradeRegressions && serverVersion != KeycloakTarget.Version)
-        throw new InvalidDataException("The upgrade regression server does not match the pinned target version.");
+    if (serverVersion != KeycloakTarget.Version)
+        throw new InvalidDataException("The integration server does not match the pinned target version.");
     try
     {
         await sdk.RealmsAdmin.ImportRealmAsync(new StringContent(JsonSerializer.Serialize(new RealmRepresentation { Realm = realm, Enabled = true, OrganizationsEnabled = true }, KeycloakJsonContext.Default.RealmRepresentation), Encoding.UTF8, "application/json"), cancellationToken: cancellationToken);
@@ -135,33 +135,26 @@ static async Task RunAsync(CancellationToken cancellationToken)
         await sdk.OrganizationMember.DeleteAsync(realm, org.Id!, userId, cancellationToken: cancellationToken);
         await sdk.Organization.DeleteAsync(realm, org.Id!, cancellationToken: cancellationToken);
 
-        if (serverVersion == "26.8.1")
-        {
-            await ExpectAdminDenialAsync(() => ReadUsersAsServiceAsync(null), HttpStatusCode.Forbidden);
-        }
-        else
-        {
-            const string adminScope = "kc-admin-api";
-            string adminScopeId = (await sdk.ClientScopes.GetClientScopesAsync(realm, cancellationToken)).Body!.Single(s => s.Name == adminScope).Id!;
-            await sdk.Client.AddOptionalClientScopeAsync(realm, clientId, adminScopeId, cancellationToken);
-            await ExpectAdminDenialAsync(() => ReadUsersAsServiceAsync(adminScope), HttpStatusCode.Forbidden);
-            Console.WriteLine("PASS: 403 for a scoped service account without permission to view users.");
+        const string adminScope = "kc-admin-api";
+        string adminScopeId = (await sdk.ClientScopes.GetClientScopesAsync(realm, cancellationToken)).Body!.Single(s => s.Name == adminScope).Id!;
+        await sdk.Client.AddOptionalClientScopeAsync(realm, clientId, adminScopeId, cancellationToken);
+        await ExpectAdminDenialAsync(() => ReadUsersAsServiceAsync(adminScope), HttpStatusCode.Forbidden);
+        Console.WriteLine("PASS: 403 for a scoped service account without permission to view users.");
 
-            string realmManagementId = (await sdk.Clients.GetClientsAsync(realm, clientId: "realm-management", cancellationToken: cancellationToken)).Body!.Single().Id!;
-            var viewUsers = (await sdk.RoleContainer.GetRoleAsync(realm, realmManagementId, "view-users", cancellationToken)).Body!;
-            await sdk.ClientRoleMappings.AddClientRoleMappingPOSTAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdAsync(
-                realm, serviceAccount.Id!, realmManagementId, [viewUsers], cancellationToken);
-            await ExpectAdminDenialAsync(() => ReadUsersAsServiceAsync(null), HttpStatusCode.Unauthorized);
-            Console.WriteLine("PASS: 401 when a service account with view-users omits kc-admin-api.");
+        string realmManagementId = (await sdk.Clients.GetClientsAsync(realm, clientId: "realm-management", cancellationToken: cancellationToken)).Body!.Single().Id!;
+        var viewUsers = (await sdk.RoleContainer.GetRoleAsync(realm, realmManagementId, "view-users", cancellationToken)).Body!;
+        await sdk.ClientRoleMappings.AddClientRoleMappingPOSTAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdAsync(
+            realm, serviceAccount.Id!, realmManagementId, [viewUsers], cancellationToken);
+        await ExpectAdminDenialAsync(() => ReadUsersAsServiceAsync(null), HttpStatusCode.Unauthorized);
+        Console.WriteLine("PASS: 401 when a service account with view-users omits kc-admin-api.");
 
-            CheckVisibleUser(await ReadUsersAsServiceAsync(adminScope));
-            Console.WriteLine("PASS: 200 with an explicitly requested kc-admin-api scope and view-users.");
+        CheckVisibleUser(await ReadUsersAsServiceAsync(adminScope));
+        Console.WriteLine("PASS: 200 with an explicitly requested kc-admin-api scope and view-users.");
 
-            await sdk.Client.RemoveOptionalClientScopeAsync(realm, clientId, adminScopeId, cancellationToken);
-            await sdk.Client.AddDefaultClientScopeAsync(realm, clientId, adminScopeId, cancellationToken);
-            CheckVisibleUser(await ReadUsersAsServiceAsync(null));
-            Console.WriteLine("PASS: 200 with kc-admin-api assigned as a default scope and view-users.");
-        }
+        await sdk.Client.RemoveOptionalClientScopeAsync(realm, clientId, adminScopeId, cancellationToken);
+        await sdk.Client.AddDefaultClientScopeAsync(realm, clientId, adminScopeId, cancellationToken);
+        CheckVisibleUser(await ReadUsersAsServiceAsync(null));
+        Console.WriteLine("PASS: 200 with kc-admin-api assigned as a default scope and view-users.");
         try { await sdk.User.GetUserAsync(realm, Guid.NewGuid().ToString(), cancellationToken: cancellationToken); throw new Exception("Expected missing user"); }
         catch (KeycloakAdminException e) { Check(e.StatusCode == HttpStatusCode.NotFound, "Missing user status"); }
 

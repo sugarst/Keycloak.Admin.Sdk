@@ -1563,4 +1563,10 @@ public sealed class EndpointMatrixTests
     [TestMethod]
     public Task Operation519() => EndpointMatrix.Cases[519].RunAsync();
 
+    [TestMethod]
+    public Task Operation520() => EndpointMatrix.Cases[520].RunAsync();
+
+    [TestMethod]
+    public Task Operation521() => EndpointMatrix.Cases[521].RunAsync();
+
 }

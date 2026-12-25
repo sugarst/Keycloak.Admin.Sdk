@@ -48,6 +48,7 @@ POST	/admin/realms/{realm}/clear-user-cache	PASS 204	PASS 204	PASS 204	PASS 204	
 GET	/admin/realms/{realm}/clients/{client-uuid}	PASS 200	PASS 200	PASS 200	PASS 200	Unregistering cluster node removes persisted host
 PUT	/admin/realms/{realm}/clients/{client-uuid}	PASS 204	PASS 204	PASS 204	PASS 204	Client update persists while preserving authorization services
 DELETE	/admin/realms/{realm}/clients/{client-uuid}	PASS 204	PASS 204	PASS 204	PASS 204	Deleting client removes actual scope owner
+GET	/admin/realms/{realm}/clients/{client-uuid}/available-client-scopes	PASS 200	PASS 200	PASS 200	PASS 200	Assignable client scopes expose summaries without shared mapper definitions
 GET	/admin/realms/{realm}/clients/{client-uuid}/client-secret	PASS 200	PASS 200	PASS 200	PASS 200	Read client secret matches configured authentication credential
 POST	/admin/realms/{realm}/clients/{client-uuid}/client-secret	PASS 200	PASS 200	PASS 200	PASS 200	Secret rotation retains previous secret and new secret authenticates against real OIDC token endpoint
 GET	/admin/realms/{realm}/clients/{client-uuid}/client-secret/rotated	PASS 200	PASS 200	PASS 200	PASS 200	Secret rotation retains previous secret and new secret authenticates against real OIDC token endpoint
@@ -478,6 +479,7 @@ PUT	/admin/realms/{realm}/users/{user-id}/credentials/{credentialId}/userLabel	P
 PUT	/admin/realms/{realm}/users/{user-id}/disable-credential-types	PASS 204	PASS 204	PASS 204	PASS 204	disable-credential-types delegates to storage updaters; released local OTP provider preserves local OTP (UserCredentialManager.disableCredentialType)
 PUT	/admin/realms/{realm}/users/{user-id}/execute-actions-email	PASS 204	PASS 204	PASS 204	PASS 204	User execute-actions-email delivers action-link email to actual persisted user's address
 GET	/admin/realms/{realm}/users/{user-id}/federated-identity	PASS 200	PASS 200	PASS 200	PASS 200	Federated identity removal persists
+GET	/admin/realms/{realm}/users/{user-id}/federated-identity-links	PASS 200	PASS 200	PASS 200	PASS 200	Linked identities include provider metadata and leave the available provider list
 POST	/admin/realms/{realm}/users/{user-id}/federated-identity/{provider}	PASS 204	PASS 204	PASS 204	PASS 204	Federated identity link persists provider and external subject
 DELETE	/admin/realms/{realm}/users/{user-id}/federated-identity/{provider}	PASS 204	PASS 204	PASS 204	PASS 204	Federated identity removal persists
 GET	/admin/realms/{realm}/users/{user-id}/groups	PASS 200	PASS 200	PASS 200	PASS 200	Leaving group removes membership

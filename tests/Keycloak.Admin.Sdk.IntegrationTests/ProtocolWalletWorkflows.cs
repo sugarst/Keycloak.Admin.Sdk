@@ -14,12 +14,12 @@ internal static class ProtocolWalletWorkflows
     internal static async Task RunAsync(KeycloakAdminClient admin, HttpClient http, ProtocolTransport parent, string realm, string password, Action<bool, string> check, CancellationToken ct)
     {
         await admin.RealmAdmin.UpdateRealmAsync(realm, new() { VerifiableCredentialsEnabled = true }, ct);
-        // 26.8.1 creates these SSF scopes without a protocol; OID4VC offer lookup dereferences it.
+        // Keycloak creates these SSF scopes without a protocol; OID4VC offer lookup dereferences it.
         // This explicit owned-realm setup is required when the two features coexist, not an SDK transport retry or hidden server mutation.
         foreach (var scope in (await admin.ClientScopes.GetClientScopesAsync(realm, ct)).Body!.Where(s => s.Protocol is null && s.Name is "ssf.read" or "ssf.manage"))
         { scope.Protocol = "openid-connect"; await admin.ClientScope.UpdateAsync(realm, scope.Id!, scope, ct); }
         check((await admin.ClientScopes.GetClientScopesAsync(realm, ct)).Body!.All(s => s.Protocol is not null),
-            "Explicit realm scope configuration removes protocol-less SSF scopes before Keycloak 26.8.1 wallet offer lookup");
+            "Explicit realm scope configuration removes protocol-less SSF scopes before wallet offer lookup");
         var server = new Uri(parent.Issuer.AbsoluteUri[..parent.Issuer.AbsoluteUri.IndexOf("/realms/", StringComparison.Ordinal)] + "/");
         var enabled = new Dictionary<string, bool> { ["KeycloakSdk.Protocols"] = true, ["KeycloakSdk.Protocols.Oidc"] = true, ["KeycloakSdk.Protocols.Account"] = true,
             ["KeycloakSdk.Protocols.Wallet"] = true, ["KeycloakSdk.Protocols.WalletOffers"] = true, ["KeycloakSdk.Protocols.WalletPreAuthorized"] = true,

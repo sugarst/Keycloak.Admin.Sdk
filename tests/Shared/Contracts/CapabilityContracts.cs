@@ -27,8 +27,9 @@ public static class CapabilityContracts
         Check(KeycloakCapabilityCatalog.Current.ServerVersion == KeycloakTarget.Version && KeycloakCapabilityCatalog.Find("unsupported-release") is null);
         Check(release.SourceCommit == KeycloakTarget.SourceCommit && release.ServerVersion == KeycloakTarget.Version);
         Check(release.Endpoints.Count == KeycloakTarget.EndpointCount && release.Endpoints.Select(e => e.Operation).Distinct().Count() == KeycloakTarget.EndpointCount);
-        Check(release.Endpoints.Count(e => e.Stage == KeycloakFeatureStage.Preview) == 7 && release.Endpoints.Count(e => e.Stage == KeycloakFeatureStage.Experimental) == 21);
-        Check(release.Endpoints.Count(e => e.Support == KeycloakSupportStatus.Compatibility) == 14);
+        const int preview = 7, experimental = 21, v1Only = 14;
+        Check(release.Endpoints.Count(e => e.Stage == KeycloakFeatureStage.Preview) == preview && release.Endpoints.Count(e => e.Stage == KeycloakFeatureStage.Experimental) == experimental);
+        Check(release.Endpoints.Count(e => e.Support == KeycloakSupportStatus.Compatibility) == v1Only);
         foreach (int route in new[] { 1, 2 })
         {
             var policy = Policy(new(KeycloakTarget.Version, route == 1 ? KeycloakAdminRoute.FgapV1Compatibility : KeycloakAdminRoute.FgapV2Stable), ServerInfo(route: route));
@@ -43,7 +44,7 @@ public static class CapabilityContracts
                 if (decision.IsAllowed) { allowed++; Check(endpoint.Verification == (KeycloakVerification.Contract | KeycloakVerification.Managed | KeycloakVerification.NativeAot)); }
                 else Check(endpoint.Support == KeycloakSupportStatus.NotSupported || endpoint.Support == KeycloakSupportStatus.Compatibility || decision.Reason == KeycloakCapabilityReason.StageNotAllowed);
             }
-            Check(allowed == (route == 1 ? 492 : 478));
+            Check(allowed == KeycloakTarget.EndpointCount - preview - experimental - (route == 1 ? 0 : v1Only));
         }
     }
     public static void Configuration()

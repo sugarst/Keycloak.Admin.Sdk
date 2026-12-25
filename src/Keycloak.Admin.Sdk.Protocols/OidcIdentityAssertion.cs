@@ -5,7 +5,7 @@ namespace Keycloak.Admin.Sdk.Protocols;
 
 public sealed partial class OidcClient
 {
-    /// <summary>Redeems an externally issued oauth-id-jag+jwt. Keycloak 26.8.1 consumes ID-JAGs; it does not provide an ID-JAG issuer/exchange endpoint.
+    /// <summary>Redeems an externally issued oauth-id-jag+jwt. Keycloak consumes ID-JAGs; it does not provide an ID-JAG issuer/exchange endpoint.
     /// The configured trusted provider must verify signature, subject, client_id, audience, iat and one-time use. Use a supported transport to require the actual server feature.</summary>
     public Task<ProtocolResponse> IdentityAssertionGrantAsync(OAuthClientAuthentication client, string assertion, string? scope = null, CancellationToken cancellationToken = default)
     {

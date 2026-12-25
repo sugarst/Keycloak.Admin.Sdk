@@ -103,7 +103,7 @@ public sealed class OidcTokenValidator
         if (token.Typ is not ("JWT" or "oauth-authz-resp+jwt")) throw new InvalidDataException("Invalid authorization response token type.");
         using var document = JsonDocument.Parse(Base64UrlEncoder.DecodeBytes(token.EncodedPayload));
         var payload = document.RootElement;
-        // 26.8.1 writes iss both as a JWT standard claim and an authorization response parameter.
+        // Keycloak writes iss both as a JWT standard claim and an authorization response parameter.
         // Accept only that exact duplicate with both values independently pinned; never permit ambiguous protocol claims.
         if (payload.EnumerateObject().GroupBy(p => p.Name, StringComparer.Ordinal).Any(g => g.Count() != 1
             && (g.Key != "iss" || g.Count() != 2 || g.Any(p => p.Value.ValueKind != JsonValueKind.String || p.Value.GetString() != oidc.Issuer.AbsoluteUri))))

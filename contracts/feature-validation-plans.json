@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "serverVersion": "26.8.2",
+  "serverVersion": "26.8.4",
   "plans": {
     "oid4vc-vci": {
       "featureId": "KeycloakSdk.Oid4vcVci",

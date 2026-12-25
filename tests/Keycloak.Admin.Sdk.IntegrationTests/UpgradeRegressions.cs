@@ -17,7 +17,7 @@ internal static class UpgradeRegressions
         string realm = "sdk-upgrade-" + Guid.NewGuid().ToString("N");
         using var definition = new StringContent(JsonSerializer.Serialize(new RealmRepresentation
         {
-            Realm = realm, Enabled = true, AdminPermissionsEnabled = true
+            Realm = realm, Enabled = true, AdminPermissionsEnabled = true, ScimApiEnabled = true
         }, KeycloakJsonContext.Default.RealmRepresentation), Encoding.UTF8, "application/json");
         await admin.RealmsAdmin.ImportRealmAsync(definition, cancellationToken: ct);
         try
@@ -41,6 +41,28 @@ internal static class UpgradeRegressions
             using var statsTokens = new ClientCredentialsTokenProvider(http, server, realm, "stats-reader",
                 _ => ValueTask.FromResult(statsSecret));
             await VerifyFgapAsync(admin, manager, new KeycloakAdminClient(http, server, statsTokens), transport, realm, statsUser, ct);
+
+            string querySecret = NewPassword();
+            await CreateServiceAccountAsync(admin, realm, realmManagement, scopeId, "query-only", querySecret, "query-users", ct);
+            string queryClient = await FindClientAsync(admin, realm, "query-only", ct);
+            await admin.ProtocolMappers.CreateMapperPOSTAdminRealmsRealmClientsClientUuidProtocolMappersModelsAsync(realm, queryClient,
+                new ProtocolMapperRepresentation
+                {
+                    Name = "scim-audience", Protocol = "openid-connect", ProtocolMapper = "oidc-audience-mapper",
+                    Config = new() { ["included.custom.audience"] = new Uri(server, "realms/" + realm + "/scim/v2").AbsoluteUri,
+                        ["access.token.claim"] = "true", ["id.token.claim"] = "false" }
+                }, ct);
+            using var queryTokens = new ClientCredentialsTokenProvider(http, server, realm, "query-only", _ => ValueTask.FromResult(querySecret));
+            string token = await queryTokens.GetAccessTokenAsync(ct);
+            var users = RealmResourceClient.ScimUsers(transport);
+            var list = (await users.ListAsync(token, [new("filter", "userName eq \"stats-user\"")], ct)).Json!.Value;
+            var search = (await users.SearchAsync(Element(new JsonObject
+            {
+                ["schemas"] = new JsonArray("urn:ietf:params:scim:api:messages:2.0:SearchRequest"),
+                ["filter"] = "userName eq \"stats-user\""
+            }), token, ct)).Json!.Value;
+            Check(new[] { list, search }.All(result => result.GetProperty("totalResults").GetInt32() == 0
+                && result.GetProperty("Resources").GetArrayLength() == 0), "SCIM: query-users alone cannot list or search users under FGAP v2");
         }
         finally
         {
@@ -60,6 +82,10 @@ internal static class UpgradeRegressions
             Name = "mapper-client-scope", Protocol = "openid-connect"
         }, ct);
         string clientId = CreatedId(client), scopeId = CreatedId(scope);
+        await ExpectForbiddenAsync("Realm default scope requires manage-realm",
+            () => manager.RealmAdmin.AddDefaultDefaultClientScopeAsync(realm, scopeId, ct));
+        await ExpectForbiddenAsync("Realm optional scope requires manage-realm",
+            () => manager.RealmAdmin.AddDefaultOptionalClientScopeAsync(realm, scopeId, ct));
         var mapper = AttributeMapper();
         await ExpectForbiddenAsync("Protocol Mapper: delegated client create without allowlist",
             () => manager.ProtocolMappers.CreateMapperPOSTAdminRealmsRealmClientsClientUuidProtocolMappersModelsAsync(realm, clientId, mapper, ct));
@@ -213,6 +239,18 @@ internal static class UpgradeRegressions
             await admin.Policy.CreatePOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionTypeAsync(realm, permissions, "scope", permission, ct);
         }
         await statsReader.Client.UpdateAsync(realm, hiddenId, new() { Name = "managed without view" }, ct);
+        string scopeId = (await statsReader.Client.GetAvailableClientScopesAsync(realm, hiddenId, ct)).Body!
+            .Single(s => s.Name == "mapper-client-scope").Id!;
+        await ExpectForbiddenAsync("FGAP v2: managing a client does not grant access to assigned scope summaries",
+            () => statsReader.Client.GetOptionalClientScopesAsync(realm, hiddenId, ct));
+        await ExpectForbiddenAsync("FGAP v2: viewing a client does not grant access to assignable scopes",
+            () => statsReader.Client.GetAvailableClientScopesAsync(realm, visibleId, ct));
+        await statsReader.Client.AddOptionalClientScopeAsync(realm, hiddenId, scopeId, ct);
+        Check((await admin.Client.GetOptionalClientScopesAsync(realm, hiddenId, ct)).Body!.Any(s => s.Id == scopeId),
+            "FGAP v2: a per-client manager can assign an existing optional scope");
+        await statsReader.Client.RemoveOptionalClientScopeAsync(realm, hiddenId, scopeId, ct);
+        Check((await admin.Client.GetOptionalClientScopesAsync(realm, hiddenId, ct)).Body!.All(s => s.Id != scopeId),
+            "FGAP v2: a per-client manager can remove the scope without global manage-clients");
         var filtered = await statsReader.RealmAdmin.GetClientSessionStatsAsync(realm, ct);
         Check(filtered.StatusCode == HttpStatusCode.OK && filtered.Body is [var row] && row["clientId"] == visible && row["active"] == "1",
             "FGAP v2: 200 statistics include the view client and exclude the manage-only client");

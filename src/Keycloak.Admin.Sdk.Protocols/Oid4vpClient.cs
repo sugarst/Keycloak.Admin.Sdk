@@ -34,7 +34,7 @@ public sealed class Oid4vpRequest
     }
 }
 
-/// <summary>Keycloak 26.8.1's x509_hash verifier profile, signed request_uri, DCQL and direct_post/direct_post.jwt.
+/// <summary>Keycloak's x509_hash verifier profile, signed request_uri, DCQL and direct_post/direct_post.jwt.
 /// Pin expectedVerifierClientId from independently trusted verifier configuration, never from the incoming wallet link.
 /// Login completion remains bound to the original browser; a wallet response alone cannot authenticate a host session.</summary>
 public sealed class Oid4vpClient

@@ -46,6 +46,9 @@ public interface IUserApi
     /// <summary>Get social logins associated with the user</summary>
     Task<AdminResponse<List<FederatedIdentityRepresentation>>> GetFederatedIdentityAsync(string @realm, string @userId, CancellationToken cancellationToken = default);
 
+    /// <summary>Get the identity provider links for the user</summary>
+    Task<AdminResponse<List<FederatedIdentityLinkRepresentation>>> GetFederatedIdentityLinksAsync(string @realm, string @userId, int? @first = null, bool? @linked = null, int? @max = null, string? @search = null, CancellationToken cancellationToken = default);
+
     /// <summary>Add a social login provider to the user</summary>
     Task<AdminResponse> AddFederatedIdentityAsync(string @realm, string @userId, string @provider, FederatedIdentityRepresentation? body = null, CancellationToken cancellationToken = default);
 

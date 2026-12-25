@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "serverVersion": "26.8.2",
-  "sourceCommit": "e514445f9dcdabc5bdcf67cab56c1e49655de067",
+  "serverVersion": "26.8.4",
+  "sourceCommit": "25276dfef2cd63ca74882346ba44a4d90cf31488",
   "requiredServerFeatures": [
     "ADMIN_API",
     "ACCOUNT_API",
@@ -62,6 +62,8 @@
     "SCIM projection returns requested extension attributes without unrelated user fields",
     "SCIM user replace and extension PATCH persist independently",
     "SCIM group create and membership PATCH persist an actual user membership",
+    "SCIM rejects missing member IDs without partial removal",
+    "SCIM value-list removal persists and preserves other group members",
     "SCIM group replace PATCH and search operate on the same stored resource",
     "SCIM membership removal is confirmed through the independent Admin API",
     "SCIM uniqueness filter errors and ordinary-user group denial fail with the expected protocol statuses",
@@ -72,6 +74,7 @@
     "A browser callback transaction cannot be redeemed twice",
     "Refresh and userinfo preserve the authenticated subject",
     "Refresh-token logout invalidates the server session",
+    "PAR rejects oversized login_hint with invalid_request instead of silently dropping it",
     "Pushed authorization request completes with the original PKCE state and nonce",
     "OIDC revocation invalidates the real refresh credential and prevents a subsequent refresh",
     "Client delegation requires real user consent and issues may_act for the FGAP v2 authorized actor",
@@ -320,7 +323,7 @@
     "An already verified OIDC identity expires against signed auth_time independently of a newly issued token or an existing application session",
     "A real password-and-OTP ID token cannot invent the hardware authentication method required by a stronger application policy",
     "Closing the OIDC assurance host flag prevents a new assurance transaction before reading client credentials or sending any protocol request",
-    "Explicit realm scope configuration removes protocol-less SSF scopes before Keycloak 26.8.1 wallet offer lookup",
+    "Explicit realm scope configuration removes protocol-less SSF scopes before wallet offer lookup",
     "Admin credential entitlement creation persists the expected sdk-jwt configuration for the independent account user",
     "Credential authorization code and PKCE bind the expected user and exact sdk-jwt configuration",
     "Real jwt_vc_json issuance verifies the pinned issuer signature disclosed user claims and exact wallet holder key",
@@ -484,6 +487,8 @@
             "SCIM projection returns requested extension attributes without unrelated user fields",
             "SCIM user replace and extension PATCH persist independently",
             "SCIM group create and membership PATCH persist an actual user membership",
+            "SCIM rejects missing member IDs without partial removal",
+            "SCIM value-list removal persists and preserves other group members",
             "SCIM group replace PATCH and search operate on the same stored resource",
             "SCIM membership removal is confirmed through the independent Admin API",
             "SCIM uniqueness filter errors and ordinary-user group denial fail with the expected protocol statuses",
@@ -505,6 +510,8 @@
             "SCIM projection returns requested extension attributes without unrelated user fields",
             "SCIM user replace and extension PATCH persist independently",
             "SCIM group create and membership PATCH persist an actual user membership",
+            "SCIM rejects missing member IDs without partial removal",
+            "SCIM value-list removal persists and preserves other group members",
             "SCIM group replace PATCH and search operate on the same stored resource",
             "SCIM membership removal is confirmed through the independent Admin API",
             "SCIM uniqueness filter errors and ordinary-user group denial fail with the expected protocol statuses",
@@ -526,6 +533,8 @@
             "SCIM projection returns requested extension attributes without unrelated user fields",
             "SCIM user replace and extension PATCH persist independently",
             "SCIM group create and membership PATCH persist an actual user membership",
+            "SCIM rejects missing member IDs without partial removal",
+            "SCIM value-list removal persists and preserves other group members",
             "SCIM group replace PATCH and search operate on the same stored resource",
             "SCIM membership removal is confirmed through the independent Admin API",
             "SCIM uniqueness filter errors and ordinary-user group denial fail with the expected protocol statuses",
@@ -812,6 +821,7 @@
         {
           "criterion": "PAR completes the original authorization transaction without replacing state nonce or PKCE",
           "checks": [
+            "PAR rejects oversized login_hint with invalid_request instead of silently dropping it",
             "Pushed authorization request completes with the original PKCE state and nonce"
           ]
         }
@@ -1547,7 +1557,7 @@
         {
           "criterion": "Pinned credential metadata and offers with authorization-code PKCE credential authorization",
           "checks": [
-            "Explicit realm scope configuration removes protocol-less SSF scopes before Keycloak 26.8.1 wallet offer lookup",
+            "Explicit realm scope configuration removes protocol-less SSF scopes before wallet offer lookup",
             "Admin credential entitlement creation persists the expected sdk-jwt configuration for the independent account user",
             "Credential authorization code and PKCE bind the expected user and exact sdk-jwt configuration",
             "Real jwt_vc_json issuance verifies the pinned issuer signature disclosed user claims and exact wallet holder key",
@@ -1587,7 +1597,7 @@
         {
           "criterion": "JWT and SD-JWT credential issuance verifies issuer holder binding and selective disclosures; nonce proof batch encryption refresh and account revocation",
           "checks": [
-            "Explicit realm scope configuration removes protocol-less SSF scopes before Keycloak 26.8.1 wallet offer lookup",
+            "Explicit realm scope configuration removes protocol-less SSF scopes before wallet offer lookup",
             "Admin credential entitlement creation persists the expected sdk-jwt configuration for the independent account user",
             "Credential authorization code and PKCE bind the expected user and exact sdk-jwt configuration",
             "Real jwt_vc_json issuance verifies the pinned issuer signature disclosed user claims and exact wallet holder key",

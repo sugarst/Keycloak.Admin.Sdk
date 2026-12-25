@@ -48,7 +48,8 @@ internal static class FullMail
         c.Prove(callback.MailCount == initial + 2 && replaced != id && await c.Missing("organizations/{org-id}/invitations/{id}", ip), "Resending sends a second actual email and replaces invitation ID as released source specifies", resend, invitations);
         var remove = await c.Delete("organizations/{org-id}/invitations/{id}", [.. op, ("id", replaced)]);
         c.Prove(await c.Missing("organizations/{org-id}/invitations/{id}", [.. op, ("id", replaced)]), "Deleting invitation removes pending invitation record", remove);
-        var existing = await c.Call("POST", "organizations/{org-id}/members/invite-existing-user", raw: new FormUrlEncodedContent(new Dictionary<string, string> { ["id"] = f.User }), paths: op);
+        var existing = await c.Call("POST", "organizations/{org-id}/members/invite-existing-user", query: O("""{"client_id":"account"}"""),
+            raw: new FormUrlEncodedContent(new Dictionary<string, string> { ["id"] = f.User }), paths: op);
         invitations = await c.Get("organizations/{org-id}/invitations", O("""{"email":"full-user@example.invalid"}"""), op);
         c.Prove(callback.MailCount == initial + 3 && Has(invitations.J, "email", "full-user@example.invalid") && callback.Messages.Last().Contains("full-user@example.invalid", StringComparison.Ordinal), "Existing-user invitation sends actual user email and persists pending membership invitation", existing, invitations);
         await c.Delete("organizations/{org-id}", op);

@@ -2,6 +2,11 @@
 
 记录可分发版本的变化；本地候选通过验收后生成的机器记录见 [docs/releases](docs/releases/README.md)。实际发布以对应发布记录中的 NuGet 链接和发布时间为准。
 
+## 26.8.4（本地候选 / Local candidate）
+
+- 四包仅面向 Keycloak 26.8.4。Admin API 从 520 增至 522 项。组织邀请新增 `clientId` 参数，需重新编译。详见[升级说明](docs/releases/26.8.4/release-notes.md)。
+- Add assignable client scopes and federated identity link queries. Verify delegated permissions, consent form submission, PAR limits and SCIM membership changes on the pinned server. Package dependencies are unchanged.
+
 ## 26.8.2.1（已发布 / Published）
 
 - 四包已由维护者手动上传 NuGet.org；官方注册信息和搜索索引确认 `26.8.2.1` 均已公开列出并可下载。记录逐包发布时间、签名后 SHA-256/SHA-512、图标和双语说明，以及与验收候选的内容比对；见[NuGet 发布记录](docs/releases/26.8.2.1/publication.json)。 / All four packages were manually uploaded by the maintainer and verified as publicly listed, indexed and downloadable. Record per-package publication times, signed-package hashes, icons, bilingual notes and candidate payload comparisons.

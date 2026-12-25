@@ -2,7 +2,7 @@ using System.Text.Json;
 
 namespace Keycloak.Admin.Sdk.Protocols;
 
-// Keycloak 26.8.1 extracts one SD-JWT presentation. The wallet also enforces the requested type and
+// Keycloak extracts one SD-JWT presentation. The wallet also enforces the requested type and
 // disclosed claims, because the upstream verifier currently leaves those DCQL checks to a future task.
 internal static class Oid4vpDcql
 {

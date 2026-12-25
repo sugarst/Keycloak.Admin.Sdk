@@ -103,6 +103,10 @@ internal static class FullCore
         c.Prove(S(client.J, "name") == "Client updated" && client.J?["authorizationServicesEnabled"]?.GetValue<bool>() == true, "Client update persists while preserving authorization services", clientUpdate, client);
         var clients = await c.Get("clients", O("""{"clientId":"full-client"}"""));
         c.Prove(Has(clients.J, "id", cid), "Client query resolves created internal ID", clients);
+        var available = await c.Get("clients/{client-uuid}/available-client-scopes", null, ("client-uuid", cid));
+        var summary = available.J!.AsArray().Single(s => S(s, "id") == scope);
+        c.Prove(S(summary, "name") == "full-client-scopes" && S(summary, "protocol") == "openid-connect"
+            && summary?["protocolMappers"] is null, "Assignable client scopes expose summaries without shared mapper definitions", available);
         foreach (string type in new[] { "default-client-scopes", "optional-client-scopes" })
         {
             string path = "clients/{client-uuid}/" + type;

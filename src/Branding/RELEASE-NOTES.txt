@@ -1,18 +1,16 @@
-Keycloak Admin SDK 26.8.2.1
-Keycloak 26.8.2 / .NET 10
+Keycloak Admin SDK 26.8.4
+Keycloak 26.8.4 / .NET 10
 
 中文
-- 保留 Keycloak 26.8.2 的管理 scope/audience 校验及 ClientCredentialsTokenProviderOptions.Scope；管理客户端应在签发 realm 配置 kc-admin-api。
-- 安全修复：COSE、CBOR、HTTP、ASP.NET Core 认证与 Pkcs/Xml 使用 10.0.16，Http.Resilience 使用 10.11.1；保留显式 Bcl.Cryptography 10.0.16 安全下限。
-- 协议依赖：ITfoxtec SAML 升级至 4.23.1，九个 IdentityModel 组件统一至 8.25.0；适配 Artifact GET QueryString 编码并补充歧义字段回归验证。
-- 构建与发布：固定 SDK 10.0.405、Alpine SDK 10.0.405 和 ASP.NET 运行时 10.0.16；抽取公共构建配置和 CPM 中央包管理，保持既有依赖版本及包依赖关系。
-- 四个包统一内嵌图标和本版中英文更新说明；增加漏洞、CriticalBugs 弃用、实际加载的依赖版本及发布元数据检查。
-- 主包与 Protocols 支持经过验证的 Linux Native AOT 路线；Hosting、Platform 仅声明 Managed 支持。精确目标、能力边界和验收范围以随包能力目录及文档为准。
+- 四个包仅面向 Keycloak 26.8.4，管理接口共 522 项。保留 .NET SDK 10.0.405 和既有 NuGet 依赖版本。
+- 新增 GetAvailableClientScopesAsync 和 GetFederatedIdentityLinksAsync。后者支持 linked、search、first 和 max，并返回包含提供方信息的类型化结果。
+- InviteExistingUserAsync 增加 clientId 查询参数。升级时请重新编译，原来按位置传入的第四个 CancellationToken 请改用 cancellationToken 命名参数。
+- 验证 PAR 超长参数拒绝和 SCIM 按值删除组成员。管理全域默认作用域需要 manage-realm，分配已有作用域给单个客户端需要该客户端的管理权限。
+- 主包和 Protocols 提供 Linux Native AOT 验收路线。Hosting 和 Platform 仅支持 Managed。
 
 English
-- Retain Keycloak 26.8.2 admin scope/audience checks and ClientCredentialsTokenProviderOptions.Scope; configure kc-admin-api in the issuing realm. All four SDK packages use version 26.8.2.1; the server target remains Keycloak 26.8.2.
-- Security: use COSE, CBOR, HTTP, ASP.NET Core authentication and Pkcs/Xml 10.0.16, plus Http.Resilience 10.11.1; retain the explicit Bcl.Cryptography 10.0.16 security floor.
-- Protocol dependencies: upgrade ITfoxtec SAML to 4.23.1 and align all nine IdentityModel components at 8.25.0; adapt Artifact GET QueryString encoding and cover ambiguous callback fields.
-- Build and packaging: pin SDK 10.0.405, Alpine SDK 10.0.405 and ASP.NET runtime 10.0.16; share build metadata and adopt Central Package Management while preserving dependency versions and package relationships.
-- Embed one shared icon and these bilingual release notes in all four packages; verify vulnerabilities, CriticalBugs deprecations, loaded dependency versions and publishing metadata.
-- The core SDK and Protocols support verified Linux Native AOT routes; Hosting and Platform declare Managed support only. Consult the bundled capability catalogs and documentation for the exact target and verified scope.
+- All four packages target Keycloak 26.8.4 exclusively, with 522 Admin API operations. The .NET SDK stays at 10.0.405 and NuGet dependency versions are unchanged.
+- Add GetAvailableClientScopesAsync and GetFederatedIdentityLinksAsync. The latter accepts linked, search, first and max and returns typed provider metadata.
+- InviteExistingUserAsync now accepts clientId. Recompile callers and pass the previous fourth positional CancellationToken as a named cancellationToken argument.
+- Cover oversized PAR parameter rejection and SCIM group member removal by value. Realm-wide defaults require manage-realm. Assigning existing scopes to a client requires permission to manage that client.
+- The core SDK and Protocols include Linux Native AOT validation. Hosting and Platform support Managed execution only.

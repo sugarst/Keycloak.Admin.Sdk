@@ -41,7 +41,7 @@ Core、Protocols 保持 Native AOT 支持；Hosting、Platform 声明 Managed �
 
 源码指纹覆盖全部 `src`、`tests`、`tools` 中相关源码、项目、共享构建属性与 JSON 配置，并包含解决方案文件。Docker 构建复制整个测试和工具目录，因此包含新共享文件和测试构建属性。调整这些输入后，旧证据会失效，需要重新运行真实验收。
 
-完整发布候选使用 `dotnet run --file tools/Release.cs -- --bootstrap`。该命令只生成验证通过的本地候选、清单和包哈希；NuGet 上传由维护者执行。详细步骤见 [手动上传清单](releases/26.8.1-preview.3/manual-upload-checklist.md)。
+完整发布候选使用 `dotnet run --file tools/Release.cs -- --bootstrap`。该命令只生成验证通过的本地候选、清单和包哈希；NuGet 上传由维护者执行。当前版本及制品保存规则见[发布记录](releases/README.md)。
 
 ## English change notes
 

@@ -18,13 +18,13 @@
 
 ## 当前落地范围
 
-以 [支持目录](../contracts/capabilities.json) 为准，当前固定目标为 Keycloak 26.8.1：
+以 [支持目录](../contracts/capabilities.json) 为准，当前固定目标为 Keycloak 26.8.4：
 
 | 功能 | 上游阶段 | 操作数 | SDK 验证与晋升状态 |
 | --- | --- | --- | --- |
-| Client Types | Experimental | 2 | 已有独立业务工作流；仅 Managed / FGAP v2 已晋升，默认开关关闭 |
-| Shared Signals Framework（SSF） | Experimental | 19 | 已有 wire 实现和契约测试，尚缺专用业务验证计划与工作流，未晋升 |
-| OID4VC VCI | Preview | 7 | 已有 wire 实现和契约测试，尚缺专用业务验证计划与工作流，未晋升 |
+| Client Types | Experimental | 2 | FGAP v2 单独验证 Managed 与 Linux Native AOT，默认关闭 |
+| Shared Signals Framework（SSF） | Experimental | 19 | FGAP v2 单独验证 Managed 与 Linux Native AOT，默认关闭 |
+| OID4VC VCI | Preview | 7 | FGAP v2 单独验证 Managed 与 Linux Native AOT，默认关闭 |
 
 Client Types 的 Native AOT 候选验证不会自动赋予原生支持，v1 路线也不继承 v2 的结果。Deprecated 的 FGAP v1 接口继续走既有兼容路线，不作为 Preview / Experimental 功能晋升。
 

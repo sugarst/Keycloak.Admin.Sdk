@@ -40,7 +40,7 @@
 
 主包直接引用 Microsoft.Extensions.Http 10.0.16 和 Microsoft.Extensions.Http.Resilience 10.11.1。DI 的 `options.Resilience` 将读取弹性策略封装为一个 ResilienceHandler，按命名客户端隔离状态，默认关闭。写入、带内容请求和 Token POST 选择空管道，读熔断不会阻断这些请求；具体规则见 [认证与弹性配置](authentication-and-errors.md#http-弹性策略)。Diagnostics 与 Polly 作为 Resilience 的传递依赖还原，不重复添加旧的 Http.Polly 适配器。Platform 直接引用 Protocols、Microsoft.FeatureManagement 4.8.0 和 Microsoft.FeatureManagement.Telemetry.ApplicationInsights 4.8.0，主包通过 Protocols 传递引用；Platform 面向 Managed，`IsAotCompatible=false`。Admin 与协议链共享一次 serverinfo 引导、目录和 gate，可选择原子布尔快照或微软引擎。官方 Application Insights publisher 默认不注册，需明确启用并逐开关开启 telemetry，见[遥测说明](platform-application-insights.md)。主包和 Protocols 的 Native AOT 测试继续独立执行，不引用 Platform。
 
-四个库项目（主包、Platform、Protocols、Hosting）可生成本地 NuGet 包，测试与生成器项目不打包。`26.8.1-preview.2` 已发布 NuGet 包；客户端与开关面介绍见 [README](../README.md#客户端与功能开关)。
+四个库项目（主包、Platform、Protocols、Hosting）可生成本地 NuGet 包，测试与生成器项目不打包。当前客户端与功能开关见 [README](../README.md)，本版调用变化见 [26.8.4 升级说明](releases/26.8.4/release-notes.md)。
 
 ## 范围边界
 

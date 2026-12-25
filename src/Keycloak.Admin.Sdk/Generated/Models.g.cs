@@ -1324,6 +1324,30 @@ public sealed class EventRepresentation
     public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
 }
 
+public sealed class FederatedIdentityLinkRepresentation
+{
+    [JsonPropertyName("identityProvider")]
+    public string? IdentityProvider { get; set; }
+
+    [JsonPropertyName("userId")]
+    public string? UserId { get; set; }
+
+    [JsonPropertyName("userName")]
+    public string? UserName { get; set; }
+
+    [JsonPropertyName("providerId")]
+    public string? ProviderId { get; set; }
+
+    [JsonPropertyName("displayName")]
+    public string? DisplayName { get; set; }
+
+    [JsonPropertyName("social")]
+    public bool? Social { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
 public sealed class FederatedIdentityRepresentation
 {
     [JsonPropertyName("identityProvider")]

@@ -2,7 +2,7 @@
 namespace Keycloak.Admin.Sdk;
 public static class KeycloakTarget
 {
-    public const string Version = "26.8.2";
-    public const string SourceCommit = "e514445f9dcdabc5bdcf67cab56c1e49655de067";
-    public const int EndpointCount = 520;
+    public const string Version = "26.8.4";
+    public const string SourceCommit = "25276dfef2cd63ca74882346ba44a4d90cf31488";
+    public const int EndpointCount = 522;
 }

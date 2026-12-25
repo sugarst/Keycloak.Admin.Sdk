@@ -16,6 +16,10 @@ public sealed class ClientApi(KeycloakAdminClient transport) : IClientApi
     public Task<AdminResponse> DeleteClientAsync(string @realm, string @clientUuid, CancellationToken cancellationToken = default) =>
         transport.SendOperationAsync("Client.DeleteClientAsync", HttpMethod.Delete, AdminUri.Path("/admin/realms/{0}/clients/{1}", [@realm, @clientUuid]), AdminUri.Query([]), null, cancellationToken);
 
+    /// <summary>Get summaries of client scopes that can be assigned to this client</summary>
+    public Task<AdminResponse<List<ClientScopeRepresentation>>> GetAvailableClientScopesAsync(string @realm, string @clientUuid, CancellationToken cancellationToken = default) =>
+        transport.SendJsonOperationAsync("Client.GetAvailableClientScopesAsync", HttpMethod.Get, AdminUri.Path("/admin/realms/{0}/clients/{1}/available-client-scopes", [@realm, @clientUuid]), AdminUri.Query([]), null, AdminJson.TypeInfo<List<ClientScopeRepresentation>>(), cancellationToken);
+
     /// <summary>Get the client secret</summary>
     public Task<AdminResponse<CredentialRepresentation>> GetClientSecretAsync(string @realm, string @clientUuid, CancellationToken cancellationToken = default) =>
         transport.SendJsonOperationAsync("Client.GetClientSecretAsync", HttpMethod.Get, AdminUri.Path("/admin/realms/{0}/clients/{1}/client-secret", [@realm, @clientUuid]), AdminUri.Query([]), null, AdminJson.TypeInfo<CredentialRepresentation>(), cancellationToken);
@@ -32,7 +36,7 @@ public sealed class ClientApi(KeycloakAdminClient transport) : IClientApi
     public Task<AdminResponse> InvalidateRotatedSecretAsync(string @realm, string @clientUuid, CancellationToken cancellationToken = default) =>
         transport.SendOperationAsync("Client.InvalidateRotatedSecretAsync", HttpMethod.Delete, AdminUri.Path("/admin/realms/{0}/clients/{1}/client-secret/rotated", [@realm, @clientUuid]), AdminUri.Query([]), null, cancellationToken);
 
-    /// <summary>Get default client scopes.  Only name and ids are returned.</summary>
+    /// <summary>Get default client scopes, including their names, IDs, descriptions, and parameterized scope flags.</summary>
     public Task<AdminResponse<List<ClientScopeRepresentation>>> GetDefaultClientScopesAsync(string @realm, string @clientUuid, CancellationToken cancellationToken = default) =>
         transport.SendJsonOperationAsync("Client.GetDefaultClientScopesAsync", HttpMethod.Get, AdminUri.Path("/admin/realms/{0}/clients/{1}/default-client-scopes", [@realm, @clientUuid]), AdminUri.Query([]), null, AdminJson.TypeInfo<List<ClientScopeRepresentation>>(), cancellationToken);
 
@@ -72,7 +76,7 @@ public sealed class ClientApi(KeycloakAdminClient transport) : IClientApi
     public Task<AdminResponse<List<UserSessionRepresentation>>> GetOfflineUserSessionsAsync(string @realm, string @clientUuid, int? @first = null, int? @max = null, CancellationToken cancellationToken = default) =>
         transport.SendJsonOperationAsync("Client.GetOfflineUserSessionsAsync", HttpMethod.Get, AdminUri.Path("/admin/realms/{0}/clients/{1}/offline-sessions", [@realm, @clientUuid]), AdminUri.Query([new("first", @first), new("max", @max)]), null, AdminJson.TypeInfo<List<UserSessionRepresentation>>(), cancellationToken);
 
-    /// <summary>Get optional client scopes.  Only name and ids are returned.</summary>
+    /// <summary>Get optional client scopes, including their names, IDs, descriptions, and parameterized scope flags.</summary>
     public Task<AdminResponse<List<ClientScopeRepresentation>>> GetOptionalClientScopesAsync(string @realm, string @clientUuid, CancellationToken cancellationToken = default) =>
         transport.SendJsonOperationAsync("Client.GetOptionalClientScopesAsync", HttpMethod.Get, AdminUri.Path("/admin/realms/{0}/clients/{1}/optional-client-scopes", [@realm, @clientUuid]), AdminUri.Query([]), null, AdminJson.TypeInfo<List<ClientScopeRepresentation>>(), cancellationToken);
 

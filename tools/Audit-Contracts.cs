@@ -24,8 +24,14 @@ return await ScriptHost.ExecuteAsync(args, "dotnet run --file tools/Audit-Contra
     {
         using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(2) };
         http.DefaultRequestHeaders.UserAgent.ParseAdd("Keycloak.Admin.Sdk-alignment-audit/1.0");
-        using var tag = JsonDocument.Parse(await http.GetStringAsync("https://api.github.com/repos/keycloak/keycloak/git/ref/tags/" + version, ct));
-        if (tag.RootElement.GetProperty("object").GetProperty("sha").GetString() != commit) throw new InvalidDataException("Release tag differs from the pinned commit.");
+        // Read the exact public ref without a GitHub REST quota or a local tag cache.
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        timeout.CancelAfter(TimeSpan.FromMinutes(2));
+        string tag = "refs/tags/" + version;
+        var remote = await ScriptHost.RunCheckedAsync(root, "git",
+            ["-c", "credential.helper=", "ls-remote", "--exit-code", "--refs", "https://github.com/keycloak/keycloak.git", tag],
+            timeout.Token, capture: true, environment: new Dictionary<string, string?> { ["GIT_TERMINAL_PROMPT"] = "0" });
+        if (remote.StandardOutput.TrimEnd('\r', '\n') != commit + "\t" + tag) throw new InvalidDataException("Release tag differs from the pinned commit.");
         byte[] currentSpec = await http.GetByteArrayAsync($"https://www.keycloak.org/docs-api/{version}/rest-api/openapi.json", ct);
         if (Convert.ToHexStringLower(SHA256.HashData(currentSpec)) != baseline.RootElement.GetProperty("openApiSha256").GetString()) throw new InvalidDataException("Published OpenAPI differs from the pinned snapshot.");
         Console.WriteLine("Online release tag and official OpenAPI: MATCH");
