@@ -68,9 +68,10 @@ return await ScriptHost.ExecuteAsync(args, "dotnet run --file tools/Test-Applica
             ["KC_TEST_PROTOCOL_PROFILE"] = legacy ? "legacy" : "standard",
             ["KC_TEST_PROTOCOL_COMPONENT"] = supportOnly ? "support" : args.Contains("--hosting-only") ? "hosting" : args.Contains("--oidc-only") ? "oidc" : args.Contains("--saml-only") ? "saml" : args.Contains("--assurance-only") ? "assurance" : args.Contains("--wallet-only") ? "wallet" : args.Contains("--authentication-only") ? "authentication" : null };
         // Both runtimes share the isolated server's loopback network, so callback receivers are reachable without opening host listeners.
+        // Keep host configuration watchers off the Windows-mounted source/build tree.
         childAttempted = true;
         await ScriptHost.RunCheckedAsync(root, "docker", ["run", "--rm", "--name", child, "--network", "container:" + container, "-v", root + ":/workspace", "-w", "/workspace",
-                "-e", "KC_TEST_PROTOCOLS", "-e", "KC_TEST_URL", "-e", "KC_TEST_OPENAPI_URL", "-e", "KC_TEST_PASSWORD", "-e", "KC_TEST_USERNAME", "-e", "KC_TEST_PROTOCOL_COMPONENT", "-e", "KC_TEST_MTLS_DIRECTORY", "-e", "KC_TEST_PROTOCOL_PROFILE", "-e", "KC_TEST_KERBEROS_IMAGE_ID", target.NativeRuntimeImage,
+                "-e", "ASPNETCORE_CONTENTROOT=/tmp", "-e", "KC_TEST_PROTOCOLS", "-e", "KC_TEST_URL", "-e", "KC_TEST_OPENAPI_URL", "-e", "KC_TEST_PASSWORD", "-e", "KC_TEST_USERNAME", "-e", "KC_TEST_PROTOCOL_COMPONENT", "-e", "KC_TEST_MTLS_DIRECTORY", "-e", "KC_TEST_PROTOCOL_PROFILE", "-e", "KC_TEST_KERBEROS_IMAGE_ID", target.NativeRuntimeImage,
                 .. (native ? new[] { "/workspace/" + output + "/Keycloak.Admin.Sdk.IntegrationTests" }
                     : new[] { "dotnet", "/workspace/" + managedOutput + "/Keycloak.Admin.Sdk.IntegrationTests.dll" })], ct, environment: environment);
         succeeded = true;

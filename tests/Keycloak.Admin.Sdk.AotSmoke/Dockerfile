@@ -3,7 +3,7 @@ ARG SDK_IMAGE
 FROM ${SDK_IMAGE} AS source
 RUN apk add --no-cache clang build-base zlib-dev
 WORKDIR /src
-COPY global.json Directory.Build.props Target.props Keycloak.Admin.Sdk.slnx ./
+COPY global.json Directory.Build.props Directory.Packages.props NuGet.Config Target.props Keycloak.Admin.Sdk.slnx ./
 COPY src ./src
 COPY tests ./tests
 COPY contracts ./contracts
@@ -12,7 +12,7 @@ COPY local/keycloak/*.cs local/keycloak/*.yaml ./local/keycloak/
 COPY local/keycloak/kerberos ./local/keycloak/kerberos/
 FROM source AS build
 COPY --from=sdkpackages / /sdk-packages/
-RUN dotnet publish tests/Keycloak.Admin.Sdk.AotSmoke -c Release -r linux-musl-x64 -p:SdkPackageFeed=/sdk-packages -p:TrimmerSingleWarn=false -o /out
+RUN SdkPackageFeed=/sdk-packages dotnet publish tests/Keycloak.Admin.Sdk.AotSmoke -c Release -r linux-musl-x64 -p:TrimmerSingleWarn=false -o /out
 RUN /out/Keycloak.Admin.Sdk.AotSmoke
 FROM scratch AS export
 COPY --from=build /out/ /

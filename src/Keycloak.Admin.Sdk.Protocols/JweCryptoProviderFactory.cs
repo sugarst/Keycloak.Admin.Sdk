@@ -4,7 +4,7 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace Keycloak.Admin.Sdk.Protocols;
 
-// IdentityModel 8.23 delegates key wrapping through this supported extension point. All RSA operations use the platform implementation.
+// IdentityModel 8.25 delegates key wrapping through this supported extension point. All RSA operations use the platform implementation.
 internal sealed class JweCryptoProviderFactory : CryptoProviderFactory
 {
     private const string Oaep256 = "RSA-OAEP-256";

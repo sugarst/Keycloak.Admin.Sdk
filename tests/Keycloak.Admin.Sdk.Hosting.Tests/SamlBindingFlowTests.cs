@@ -69,6 +69,42 @@ public sealed partial class SamlTests
     }
 
     [TestMethod]
+    public async Task ArtifactGetBindingPreservesBase64AndOpaqueRelayStateWithoutQueryInjection()
+    {
+        using var fixture = new Fixture(); var provider = fixture.Provider(sign: true);
+        var bytes = Convert.FromBase64String(Artifact()); bytes[24] = 0xfb; bytes[25] = 0xff; bytes[26] = 0xff;
+        string artifact = Convert.ToBase64String(bytes), state = "opaque+state /&=%雪";
+        Assert.IsTrue(artifact.Contains('+') && artifact.Contains('/') && artifact.EndsWith('='));
+        fixture.Handler.Respond = async (request, ct) =>
+        {
+            var document = XDocument.Parse(await request.Content!.ReadAsStringAsync(ct));
+            var resolve = document.Descendants(KeycloakSamlServiceProvider.Protocol + "ArtifactResolve").Single();
+            Assert.AreEqual(artifact, resolve.Element(KeycloakSamlServiceProvider.Protocol + "Artifact")!.Value);
+            string inner = Encoding.UTF8.GetString(Convert.FromBase64String(fixture.Response()));
+            return new(HttpStatusCode.OK) { Content = new StringContent(Soap(SignArtifact(fixture, resolve.Attribute("ID")!.Value, inner)), Encoding.UTF8, "text/xml") };
+        };
+        var transaction = new SamlLoginTransaction(provider, "_request", state, Callback, responseBinding: SamlBrowserBinding.Artifact);
+        Assert.AreEqual("user", (await transaction.CompleteArtifactAsync(Callback, artifact, state, fixture.Http)).NameId);
+        await Assert.ThrowsAsync<InvalidDataException>(() => transaction.CompleteArtifactAsync(Callback, artifact, state, fixture.Http));
+        Assert.AreEqual(1, fixture.Handler.Calls);
+    }
+
+    [TestMethod]
+    public void SamlPostBindingRejectsDuplicateAndConflictingRecognizedFields()
+    {
+        foreach (var fields in new[]
+        {
+            new System.Collections.Specialized.NameValueCollection(StringComparer.Ordinal) { { "SAMLResponse", "first" }, { "SAMLResponse", "second" } },
+            new System.Collections.Specialized.NameValueCollection(StringComparer.Ordinal) { { "SAMLResponse", "message" }, { "RelayState", "first" }, { "RelayState", "second" } },
+            new System.Collections.Specialized.NameValueCollection(StringComparer.Ordinal) { { "SAMLResponse", "response" }, { "SAMLRequest", "request" } }
+        })
+        {
+            var response = new Saml2AuthnResponse(new() { Issuer = Entity });
+            Assert.Throws<InvalidDataException>(() => new Saml2PostBinding().Unbind(new ITfoxtec.Identity.Saml2.Http.HttpRequest { Method = "POST", Form = fields }, response));
+        }
+    }
+
+    [TestMethod]
     public async Task EcpBindsCredentialsToThePinnedEndpointAndOriginalSignedRequest()
     {
         using var fixture = new Fixture(); var provider = fixture.Provider(sign: true);

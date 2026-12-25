@@ -8,7 +8,7 @@
   },
   "hosting": {
     "assembly": "Keycloak.Admin.Sdk.Hosting",
-    "minimumTests": 35,
+    "minimumTests": 37,
     "methodPercent": 100,
     "linePercent": 100,
     "branchPercent": 100

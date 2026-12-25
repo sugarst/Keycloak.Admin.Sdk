@@ -1,0 +1,13 @@
+<Project>
+  <Import Project="../Directory.Build.props" />
+  <PropertyGroup>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>keycloak-admin-sdk-icon.png</PackageIcon>
+    <PackageReleaseNotes>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)Branding/RELEASE-NOTES.txt'))</PackageReleaseNotes>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)Branding/icons/keycloak-admin-sdk-icon.png" Pack="true" PackagePath="/" />
+    <None Include="$(MSBuildThisFileDirectory)Branding/RELEASE-NOTES.txt" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

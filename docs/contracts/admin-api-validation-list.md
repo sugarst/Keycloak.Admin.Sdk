@@ -1,4 +1,4 @@
-# Keycloak 26.8.1 接口验证索引
+# Keycloak 26.8.2 接口验证索引
 
 由 `tools/Generate-ValidationList.cs` 从支持矩阵与真实业务表生成，共 520 个 HTTP 方法 + 路径。v2 正式范围 478 项，v1 兼容范围 492 项，两者均有托管及 Linux Native AOT 业务证明。执行时间和环境见 [验收汇总](full-live-acceptance.md)。
 

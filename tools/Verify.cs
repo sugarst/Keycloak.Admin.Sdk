@@ -3,8 +3,10 @@
 #:property PublishAot=false
 #:include Shared/ScriptSupport.cs
 #:include Shared/TargetBaseline.cs
+#:include Shared/PackageAudit.cs
 
 using System.IO.Compression;
+using System.Buffers.Binary;
 using System.Runtime.InteropServices;
 using System.Xml.Linq;
 
@@ -27,6 +29,7 @@ return await ScriptHost.ExecuteAsync(args,
         await ScriptHost.RunCheckedAsync(root, "dotnet", ["build", "tools/" + script, "-p:UseAppHost=false", "-o", toolsOutput + "/" + Path.GetFileNameWithoutExtension(script)], ct);
     await ScriptHost.RunCheckedAsync(root, "dotnet", ["build", "local/keycloak/Service.cs", "-p:UseAppHost=false", "-o", toolsOutput + "/Service"], ct);
     await ScriptHost.RunCheckedAsync(root, "dotnet", ["build", "Keycloak.Admin.Sdk.slnx", "-c", "Release"], ct);
+    await CheckPackageAuditAsync(root, "Keycloak.Admin.Sdk.slnx", ct);
     await ScriptHost.RunCheckedAsync(root, "dotnet", ["run", "--file", "tools/Generate-TestMatrix.cs", "--", "--check"], ct);
     await ScriptHost.RunCheckedAsync(root, "dotnet", ["run", "--file", "tools/Generate-LiveRoutes.cs", "--", "--check"], ct);
     await ScriptHost.RunCheckedAsync(root, "dotnet", ["run", "--file", "tools/Check-AdminRoutes.cs"], ct);
@@ -58,8 +61,8 @@ return await ScriptHost.ExecuteAsync(args,
     {
         ["Keycloak.Admin.Sdk"] = ["Microsoft.Extensions.Http", "Microsoft.Extensions.Http.Resilience"],
         ["Keycloak.Admin.Sdk.Platform"] = ["Keycloak.Admin.Sdk.Protocols", "Microsoft.FeatureManagement", "Microsoft.FeatureManagement.Telemetry.ApplicationInsights"],
-        ["Keycloak.Admin.Sdk.Protocols"] = ["Keycloak.Admin.Sdk", "Microsoft.IdentityModel.JsonWebTokens", "System.Security.Cryptography.Cose"],
-        ["Keycloak.Admin.Sdk.Hosting"] = ["Keycloak.Admin.Sdk.Protocols", "ITfoxtec.Identity.Saml2", "System.Security.Cryptography.Pkcs", "System.Security.Cryptography.Xml", "Microsoft.AspNetCore.Authentication.OpenIdConnect", "Microsoft.AspNetCore.Authentication.JwtBearer"]
+        ["Keycloak.Admin.Sdk.Protocols"] = ["Keycloak.Admin.Sdk", "Microsoft.IdentityModel.JsonWebTokens", "Microsoft.Bcl.Cryptography", "System.Security.Cryptography.Cose"],
+        ["Keycloak.Admin.Sdk.Hosting"] = ["Keycloak.Admin.Sdk.Protocols", "ITfoxtec.Identity.Saml2", "Microsoft.IdentityModel.Protocols.OpenIdConnect", "Microsoft.IdentityModel.Tokens.Saml", "System.Security.Cryptography.Pkcs", "System.Security.Cryptography.Xml", "Microsoft.AspNetCore.Authentication.OpenIdConnect", "Microsoft.AspNetCore.Authentication.JwtBearer"]
     };
     foreach (var (id, expected) in dependencies)
     {
@@ -67,18 +70,47 @@ return await ScriptHost.ExecuteAsync(args,
         using var package = ZipFile.OpenRead(Path.Combine(feed, $"{id}.{target.PackageVersion}.nupkg"));
         await using var content = package.Entries.Single(e => e.FullName.EndsWith(".nuspec", StringComparison.Ordinal)).Open();
         var manifest = await XDocument.LoadAsync(content, LoadOptions.None, ct);
+        string notes = (await File.ReadAllTextAsync(Path.Combine(root, "src/Branding/RELEASE-NOTES.txt"), ct)).Replace("\r\n", "\n", StringComparison.Ordinal).Trim();
+        if (!notes.StartsWith("Keycloak Admin SDK " + target.PackageVersion + "\n", StringComparison.Ordinal)
+            || !notes.Contains("中文", StringComparison.Ordinal) || !notes.Contains("English", StringComparison.Ordinal) || notes.Length > 35_000
+            || manifest.Descendants().SingleOrDefault(e => e.Name.LocalName == "releaseNotes")?.Value.Replace("\r\n", "\n", StringComparison.Ordinal).Trim() != notes)
+            throw new InvalidDataException($"Missing or stale bilingual release notes in {id}.");
+        using var notesReader = new StreamReader((package.GetEntry("RELEASE-NOTES.txt") ?? throw new InvalidDataException($"Missing release notes file in {id}.")).Open());
+        if ((await notesReader.ReadToEndAsync(ct)).Replace("\r\n", "\n", StringComparison.Ordinal).Trim() != notes)
+            throw new InvalidDataException($"Packaged release notes differ from the NuGet metadata in {id}.");
+        if (manifest.Descendants().SingleOrDefault(e => e.Name.LocalName == "icon")?.Value != "keycloak-admin-sdk-icon.png")
+            throw new InvalidDataException($"Missing shared package icon metadata in {id}.");
+        await using var iconStream = (package.GetEntry("keycloak-admin-sdk-icon.png") ?? throw new InvalidDataException($"Missing package icon in {id}.")).Open();
+        using var iconContent = new MemoryStream(); await iconStream.CopyToAsync(iconContent, ct);
+        byte[] icon = iconContent.ToArray();
+        byte[] expectedIcon = await File.ReadAllBytesAsync(Path.Combine(root, "src/Branding/icons/keycloak-admin-sdk-icon.png"), ct);
+        if (icon.Length is < 24 or > 1_048_576 || !icon.AsSpan(0, 8).SequenceEqual(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 })
+            || BinaryPrimitives.ReadInt32BigEndian(icon.AsSpan(16, 4)) != BinaryPrimitives.ReadInt32BigEndian(expectedIcon.AsSpan(16, 4))
+            || BinaryPrimitives.ReadInt32BigEndian(icon.AsSpan(20, 4)) != BinaryPrimitives.ReadInt32BigEndian(expectedIcon.AsSpan(20, 4))
+            || !icon.SequenceEqual(expectedIcon))
+            throw new InvalidDataException($"Invalid or mismatched project PNG package icon in {id}.");
+        Console.WriteLine("PASS shared package icon and bilingual release notes: " + id);
         var actual = manifest.Descendants().Where(e => e.Name.LocalName == "dependency").Select(e => (string)e.Attribute("id")!);
         if (!expected.ToHashSet(StringComparer.OrdinalIgnoreCase).SetEquals(actual))
             throw new InvalidDataException($"Unexpected dependencies in {id}: {string.Join(", ", actual)}");
-        if (id == "Keycloak.Admin.Sdk")
-            foreach (var (dependency, version) in new[] { ("Microsoft.Extensions.Http", "10.0.15"), ("Microsoft.Extensions.Http.Resilience", "10.11.0") })
-                if (manifest.Descendants().Single(e => e.Name.LocalName == "dependency" && (string?)e.Attribute("id") == dependency).Attribute("version")!.Value != version)
-                    throw new InvalidDataException($"Unexpected dependency version for {dependency}.");
+        (string Dependency, string Version)[] versions = id switch
+        {
+            "Keycloak.Admin.Sdk" => [("Microsoft.Extensions.Http", "10.0.16"), ("Microsoft.Extensions.Http.Resilience", "10.11.1")],
+            "Keycloak.Admin.Sdk.Protocols" => [("Microsoft.IdentityModel.JsonWebTokens", "8.25.0"), ("Microsoft.Bcl.Cryptography", "10.0.16"), ("System.Security.Cryptography.Cose", "10.0.16")],
+            "Keycloak.Admin.Sdk.Hosting" => [("ITfoxtec.Identity.Saml2", "4.23.1"), ("Microsoft.IdentityModel.Protocols.OpenIdConnect", "8.25.0"), ("Microsoft.IdentityModel.Tokens.Saml", "8.25.0"),
+                ("System.Security.Cryptography.Pkcs", "10.0.16"), ("System.Security.Cryptography.Xml", "10.0.16"),
+                ("Microsoft.AspNetCore.Authentication.OpenIdConnect", "10.0.16"), ("Microsoft.AspNetCore.Authentication.JwtBearer", "10.0.16")],
+            _ => []
+        };
+        foreach (var (dependency, version) in versions)
+            if (manifest.Descendants().Single(e => e.Name.LocalName == "dependency" && (string?)e.Attribute("id") == dependency).Attribute("version")!.Value != version)
+                throw new InvalidDataException($"Unexpected dependency version for {dependency}.");
     }
     if (Directory.GetFiles(feed, "*.nupkg").Length != dependencies.Count)
         throw new InvalidDataException($"Expected exactly {dependencies.Count} SDK packages in {feed}.");
     await ScriptHost.RunCheckedAsync(root, "dotnet", ["run", "--project", "tests/Keycloak.Admin.Sdk.Hosting.Tests/PackageSmoke", "-c", "Release", "-p:SdkPackageFeed=" + feed,
-        "-p:RestorePackagesPath=" + Path.Combine(root, testResults, "hosting-package-cache")], ct);
+        "-p:RestorePackagesPath=" + Path.Combine(root, testResults, "hosting-package-cache")], ct, environment: new Dictionary<string, string?> { ["SdkPackageFeed"] = feed });
+    await CheckPackageAuditAsync(root, "tests/Keycloak.Admin.Sdk.Hosting.Tests/PackageSmoke/PackageSmoke.csproj", ct, feed);
     if (args.Contains("--native-container"))
         await ScriptHost.RunCheckedAsync(root, "docker", ["build", .. target.DockerBuildArgs, "--build-context", "sdkpackages=" + feed, "-f", "tests/Keycloak.Admin.Sdk.AotSmoke/Dockerfile", "--target", "export",
             "--output", "type=local,dest=artifacts/aot/linux-musl-x64", "."], ct);
@@ -86,8 +118,24 @@ return await ScriptHost.ExecuteAsync(args,
     {
         string rid = RuntimeInformation.RuntimeIdentifier;
         string output = "artifacts/aot/" + rid;
-        await ScriptHost.RunCheckedAsync(root, "dotnet", ["publish", "tests/Keycloak.Admin.Sdk.AotSmoke", "-c", "Release", "-r", rid, "-p:SdkPackageFeed=" + feed, "-p:RestorePackagesPath=" + Path.Combine(root, testResults, "packages"), "-o", output], ct);
+        await ScriptHost.RunCheckedAsync(root, "dotnet", ["publish", "tests/Keycloak.Admin.Sdk.AotSmoke", "-c", "Release", "-r", rid, "-p:SdkPackageFeed=" + feed, "-p:RestorePackagesPath=" + Path.Combine(root, testResults, "packages"), "-o", output], ct, environment: new Dictionary<string, string?> { ["SdkPackageFeed"] = feed });
         string executable = Path.Combine(root, output, "Keycloak.Admin.Sdk.AotSmoke" + (OperatingSystem.IsWindows() ? ".exe" : ""));
         await ScriptHost.RunCheckedAsync(root, executable, [], ct);
     }
 });
+
+static async Task CheckPackageAuditAsync(string root, string project, CancellationToken ct, string? packageFeed = null)
+{
+    // The CLI can exit successfully while reporting vulnerabilities; inspect its structured report.
+    // Evaluate the consumer with the same package/project-reference mode used for its restore.
+    var environment = packageFeed is null ? null : new Dictionary<string, string?> { ["SdkPackageFeed"] = packageFeed };
+    foreach (string audit in new[] { "--vulnerable", "--deprecated" })
+    {
+        var result = await ScriptHost.RunAsync(root, "dotnet", ["package", "list", "--project", project,
+            audit, "--include-transitive", "--no-restore", "--format", "json", "--output-version", "1"], ct, capture: true, environment: environment);
+        if (result.ExitCode != 0 || !string.IsNullOrWhiteSpace(result.StandardError))
+            throw new InvalidDataException("NuGet audit did not complete cleanly: " + result.StandardOutput + result.StandardError);
+        PackageAudit.Validate(result.StandardOutput);
+        Console.WriteLine($"PASS NuGet {audit} audit (direct and transitive; critical deprecations rejected): {project}");
+    }
+}

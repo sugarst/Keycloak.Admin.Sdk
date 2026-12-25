@@ -3,11 +3,10 @@
     <IsPackable>false</IsPackable><OutputType>Exe</OutputType>
     <PublishAot>true</PublishAot>
     <IlcTreatWarningsAsErrors>true</IlcTreatWarningsAsErrors>
-    <RestoreAdditionalProjectSources Condition="'$(SdkPackageFeed)' != ''">$(SdkPackageFeed);$(RestoreAdditionalProjectSources)</RestoreAdditionalProjectSources>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Condition="'$(SdkPackageFeed)' != ''" Include="Keycloak.Admin.Sdk" Version="[$(Version)]" />
-    <PackageReference Condition="'$(SdkPackageFeed)' != ''" Include="Keycloak.Admin.Sdk.Protocols" Version="[$(Version)]" />
+    <PackageReference Condition="'$(SdkPackageFeed)' != ''" Include="Keycloak.Admin.Sdk" />
+    <PackageReference Condition="'$(SdkPackageFeed)' != ''" Include="Keycloak.Admin.Sdk.Protocols" />
     <ProjectReference Condition="'$(SdkPackageFeed)' == ''" Include="../../src/Keycloak.Admin.Sdk/Keycloak.Admin.Sdk.csproj" />
     <ProjectReference Condition="'$(SdkPackageFeed)' == ''" Include="../../src/Keycloak.Admin.Sdk.Protocols/Keycloak.Admin.Sdk.Protocols.csproj" />
   </ItemGroup>

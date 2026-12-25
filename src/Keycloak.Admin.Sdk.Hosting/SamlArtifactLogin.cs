@@ -1,4 +1,3 @@
-using System.Collections.Specialized;
 using System.Text;
 using ITfoxtec.Identity.Saml2;
 using ITfoxtec.Identity.Saml2.Schemas;
@@ -23,7 +22,10 @@ public sealed partial class KeycloakSamlServiceProvider
             var configuration = Configuration(); var endpoint = new Uri(transport.Issuer.AbsoluteUri + "/protocol/saml/resolve");
             configuration.ArtifactResolutionService = new Saml2IndexedEndpoint { Index = 0, Location = endpoint };
             var resolve = new Saml2ArtifactResolve(configuration);
-            new Saml2ArtifactBinding().Unbind(new ITfoxtec.Identity.Saml2.Http.HttpRequest { Method = "GET", Query = new NameValueCollection { ["SAMLart"] = artifact, ["RelayState"] = relayState } }, resolve);
+            // This API accepts parsed single values. Encode an unambiguous query for the vendor GET binding,
+            // which reads QueryString rather than the decoded Query collection starting with 4.23.1.
+            string query = "?SAMLart=" + Uri.EscapeDataString(artifact) + "&RelayState=" + Uri.EscapeDataString(relayState);
+            new Saml2ArtifactBinding().Unbind(new ITfoxtec.Identity.Saml2.Http.HttpRequest { Method = "GET", QueryString = query }, resolve);
             consume();
             using var bounded = new HttpClient(new ArtifactHttpHandler(http, endpoint, token => EnsureSamlLoginAsync(contexts, token)));
             var response = await new Saml2SoapEnvelope().ResolveAsync(new FixedArtifactClient(bounded), resolve, new Saml2AuthnResponse(configuration), ct).ConfigureAwait(false);
