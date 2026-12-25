@@ -4,6 +4,10 @@
 
 A **.NET 10 / Native AOT** client for the Keycloak Admin REST API, pinned to **Keycloak 26.8.4** on this branch. The main package references Microsoft.Extensions.Http **10.0.16** and Microsoft.Extensions.Http.Resilience **10.11.1**, and uses source-generated JSON metadata with reflection serialization disabled. This repository pins .NET SDK **10.0.405**.
 
+**26.8.4 is available on NuGet.org** · [GitHub Release v26.8.4](https://github.com/sugarst/Keycloak.Admin.Sdk/releases/tag/v26.8.4) · [Publication record](docs/releases/26.8.4/publication.json)
+
+[Keycloak.Admin.Sdk](https://www.nuget.org/packages/Keycloak.Admin.Sdk/26.8.4) · [Protocols](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Protocols/26.8.4) · [Hosting](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Hosting/26.8.4) · [Platform](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Platform/26.8.4)
+
 [Upgrade guide for Keycloak 26.8.4](docs/releases/26.8.4/release-notes.md)
 
 All four 26.8.4 packages target this server version only. Use `GetAvailableClientScopesAsync` and `GetFederatedIdentityLinksAsync` for the new queries. Recompile calls to `InviteExistingUserAsync` and pass `cancellationToken` by name when omitting the new `clientId` argument.
@@ -82,7 +86,7 @@ Platform integrates Microsoft.FeatureManagement and its official Application Ins
 
 ## Keycloak 26.8.4 capability boundaries
 
-This development branch maintains two separate matrices: [Admin API operations](docs/contracts/admin-api-support-matrix.tsv) and [platform capabilities](docs/contracts/platform-capability-matrix.md), covering 80 pinned upstream feature flags and 52 application capability families. Application capabilities are independently verified for an exact version and runtime. Deployment, databases, clustering, server UI and Java SPI responsibilities are documented in the [implementation scope](docs/full-platform-coverage.md). The 522-operation count below applies only to the Admin API.
+This branch maintains separate matrices for [Admin API operations](docs/contracts/admin-api-support-matrix.tsv) and [platform capabilities](docs/contracts/platform-capability-matrix.md), covering 80 pinned upstream feature flags and 52 application capability families. Application capabilities are independently verified for an exact version and runtime. Deployment, databases, clustering, server UI and Java SPI responsibilities are documented in the [implementation scope](docs/full-platform-coverage.md). The 522-operation count below applies only to the Admin API.
 
 The [standard protocol report](docs/contracts/application-protocol-workflows.md), [legacy protocol report](docs/contracts/application-protocol-legacy-workflows.md) and [Admin API results](docs/contracts/full-live-acceptance.md) identify the checks completed for each runtime on the pinned server image.
 
@@ -141,4 +145,4 @@ The detailed guides and generated reports below are maintained in Chinese; the e
 
 [Apache License 2.0](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for contract provenance and attribution.
 
-See [preview.3 project structure](docs/project-architecture.md) for package boundaries and test organization.
+See [project structure](docs/project-architecture.md) for package boundaries and test organization.

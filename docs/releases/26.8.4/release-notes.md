@@ -1,8 +1,23 @@
 # Keycloak Admin SDK 26.8.4
 
+## 发布与下载 / Downloads
+
+[GitHub Release v26.8.4](https://github.com/sugarst/Keycloak.Admin.Sdk/releases/tag/v26.8.4) · [NuGet 发布记录 / Publication record](publication.json) · [GitHub 附件清单 / Asset list](github-release.json)
+
+| NuGet.org | 发布时间 / Published (UTC) |
+| --- | --- |
+| [Keycloak.Admin.Sdk 26.8.4](https://www.nuget.org/packages/Keycloak.Admin.Sdk/26.8.4) | 2026-12-25 05:40:47.323 |
+| [Keycloak.Admin.Sdk.Protocols 26.8.4](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Protocols/26.8.4) | 2026-12-25 05:41:00.03 |
+| [Keycloak.Admin.Sdk.Hosting 26.8.4](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Hosting/26.8.4) | 2026-12-25 05:41:11.893 |
+| [Keycloak.Admin.Sdk.Platform 26.8.4](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Platform/26.8.4) | 2026-12-25 05:41:24.707 |
+
 ## 中文
 
-四个系列包统一为 `26.8.4`，只面向 Keycloak **26.8.4**。从 SDK 26.8.2.1 直接升级即可。固定的 .NET SDK 仍为 10.0.405，NuGet 依赖版本保持不变。当前为本地候选。
+维护者已将四个包手动上传至 NuGet.org。四个包均可搜索、可下载，已通过仓库签名和官方目录 SHA-512 校验。除 NuGet 添加的 `.signature.p7s` 外，包内每个文件都与 GitHub 附件逐字节一致，包括图标和中英文更新说明。请使用发布记录中的 `publishedPackageSha256` 核对 NuGet 下载件，使用 `candidatePackageSha256` 核对 GitHub 原包。
+
+包元数据记录的是构建时的提交 `8a60f80b`。发布标签指向 `f7a3a97f`，其源码指纹与[原始验收清单](ad15a5e29b52adb530fcb9521d160609bf147fa9eeb8643e9836f2e3ee87faf8.json)一致。清单中的 `published=false` 记录构建时的状态。
+
+四个系列包统一为 `26.8.4`，只面向 Keycloak **26.8.4**。从 SDK 26.8.2.1 直接升级即可。固定的 .NET SDK 仍为 10.0.405，NuGet 依赖版本保持不变。
 
 ### 调用方迁移
 
@@ -37,7 +52,11 @@ var providers = await sdk.User.GetFederatedIdentityLinksAsync(
 
 ## English
 
-All four packages target Keycloak **26.8.4** exclusively. Upgrade directly from SDK 26.8.2.1 and recompile. The .NET SDK remains 10.0.405 and NuGet dependency versions are unchanged. These are local candidates.
+The maintainer manually published all four packages to NuGet.org. Each package is searchable and downloadable. Repository signatures and catalog SHA-512 hashes were verified. All files, including the icon and bilingual notes, match the GitHub assets byte for byte except for the added `.signature.p7s`. Use `publishedPackageSha256` for NuGet downloads and `candidatePackageSha256` for GitHub downloads.
+
+The package metadata records the build-time HEAD `8a60f80b`. The release tag points to `f7a3a97f`, whose source fingerprint matches the [original acceptance manifest](ad15a5e29b52adb530fcb9521d160609bf147fa9eeb8643e9836f2e3ee87faf8.json). Its `published=false` value describes the build-time state.
+
+All four packages target Keycloak **26.8.4** exclusively. Upgrade directly from SDK 26.8.2.1 and recompile. The .NET SDK remains 10.0.405 and NuGet dependency versions are unchanged.
 
 The Admin API now exposes 522 operations. The examples above show the updated invitation signature and the two new queries. Use the named `cancellationToken` argument if omitting `clientId`. Update any custom implementations of the generated interfaces. Client scope summaries require client management permission. Reading assigned scopes requires view permission. Federated identity links default to linked identities. Searching available providers requires user management and identity provider visibility.
 
