@@ -178,14 +178,14 @@ GET	/admin/realms/{realm}/organizations/{org-id}/identity-providers/{alias}	PASS
 PUT	/admin/realms/{realm}/organizations/{org-id}/identity-providers/{alias}	PASS 204	PASS 204	PASS 204	PASS 204	Per-organization identity-provider link stores auto-membership setting
 DELETE	/admin/realms/{realm}/organizations/{org-id}/identity-providers/{alias}	PASS 204	PASS 204	PASS 204	PASS 204	Organization unlink removes identity-provider association
 GET	/admin/realms/{realm}/organizations/{org-id}/identity-providers/{alias}/groups	PASS 200	PASS 200	PASS 200	PASS 200	Organization member/group and linked provider group queries reflect actual membership
-GET	/admin/realms/{realm}/organizations/{org-id}/invitations	PASS 200	PASS 200	PASS 200	PASS 200	Existing-user invitation sends actual user email and persists pending membership invitation
+GET	/admin/realms/{realm}/organizations/{org-id}/invitations	PASS 200	PASS 200	PASS 200	PASS 200	Existing-user invitation with client_id=account sends email and persists a pending invitation
 GET	/admin/realms/{realm}/organizations/{org-id}/invitations/{id}	PASS 200	PASS 200	PASS 200	PASS 200	New-user invitation sends email and persists pending invitation with organization/expiry
 DELETE	/admin/realms/{realm}/organizations/{org-id}/invitations/{id}	PASS 204	PASS 204	PASS 204	PASS 204	Deleting invitation removes pending invitation record
 POST	/admin/realms/{realm}/organizations/{org-id}/invitations/{id}/resend	PASS 204	PASS 204	PASS 204	PASS 204	Resending sends a second actual email and replaces invitation ID as released source specifies
 GET	/admin/realms/{realm}/organizations/{org-id}/members	PASS 200	PASS 200	PASS 200	PASS 200	Unmanaged member removal preserves underlying user
 POST	/admin/realms/{realm}/organizations/{org-id}/members	PASS 201	PASS 201	PASS 201	PASS 201	Organization membership is visible through member, count and reverse-organization queries
 GET	/admin/realms/{realm}/organizations/{org-id}/members/count	PASS 200	PASS 200	PASS 200	PASS 200	Organization membership is visible through member, count and reverse-organization queries
-POST	/admin/realms/{realm}/organizations/{org-id}/members/invite-existing-user	PASS 204	PASS 204	PASS 204	PASS 204	Existing-user invitation sends actual user email and persists pending membership invitation
+POST	/admin/realms/{realm}/organizations/{org-id}/members/invite-existing-user	PASS 204	PASS 204	PASS 204	PASS 204	Existing-user invitation with client_id=account sends email and persists a pending invitation
 POST	/admin/realms/{realm}/organizations/{org-id}/members/invite-user	PASS 204	PASS 204	PASS 204	PASS 204	New-user invitation sends email and persists pending invitation with organization/expiry
 GET	/admin/realms/{realm}/organizations/{org-id}/members/{member-id}	PASS 200	PASS 200	PASS 200	PASS 200	Changing membership type restores unmanaged state
 DELETE	/admin/realms/{realm}/organizations/{org-id}/members/{member-id}	PASS 204	PASS 204	PASS 204	PASS 204	Unmanaged member removal preserves underlying user

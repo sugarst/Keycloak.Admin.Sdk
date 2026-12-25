@@ -33,6 +33,12 @@ internal static class ProtocolOidcWorkflows
         catch (KeycloakProtocolException e) when (e.Error == OAuthError.InvalidGrant) { logoutDenied = true; }
         check(logoutDenied, "Refresh-token logout invalidates the server session");
         var parTransaction = new OidcLoginTransaction(oidc, "browser-app", redirect);
+        bool oversizedHintRejected = false;
+        var oversized = new Uri(parTransaction.AuthorizationUri.AbsoluteUri + "&login_hint=" + new string('x', 256));
+        try { await oidc.PushAuthorizationAsync(client, oversized, ct); }
+        catch (KeycloakProtocolException e) when (e.StatusCode == HttpStatusCode.BadRequest && e.Error == OAuthError.InvalidRequest)
+        { oversizedHintRejected = true; }
+        check(oversizedHintRejected, "PAR rejects oversized login_hint with invalid_request instead of silently dropping it");
         var pushed = await oidc.PushAuthorizationAsync(client, parTransaction.AuthorizationUri, ct);
         var parLogin = await ProtocolBrowserFixture.LoginAsync(oidc.CreatePushedAuthorizationUri("browser-app", pushed), redirect, "account-user", secret, ct);
         var parResult = await parTransaction.CompleteAsync(parLogin.Callback, client, new(oidc, "browser-app"), ct);

@@ -12592,6 +12592,15 @@
       "post" : {
         "tags" : [ "Organizations" ],
         "summary" : "Invites an existing user to the organization, using the specified user id",
+        "description" : "The client_id query parameter is optional. If no client_id is provided, the account client is used. After accepting the invitation the user is redirected to the selected client's home URL; for the account client the organization redirect URL is used instead when configured.",
+        "parameters" : [ {
+          "name" : "client_id",
+          "in" : "query",
+          "description" : "Client id",
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
         "requestBody" : {
           "content" : {
             "application/x-www-form-urlencoded" : {

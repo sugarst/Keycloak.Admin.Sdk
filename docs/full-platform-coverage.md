@@ -1,6 +1,6 @@
-# Keycloak 26.8.2 全能力覆盖
+# Keycloak 26.8.3 全能力覆盖
 
-本分支以 Keycloak 26.8.2 为固定目标，覆盖供应用调用的 API、认证与授权协议。部署、数据库、多集群、服务端 UI 和 Java SPI 的实施由 Keycloak 或外部工具承担。用户自定义扩展需要独立契约。
+本分支以 Keycloak 26.8.3 为固定目标，覆盖供应用调用的 API、认证与授权协议。部署、数据库、多集群、服务端 UI 和 Java SPI 的实施由 Keycloak 或外部工具承担。用户自定义扩展需要独立契约。
 
 ## 两种支持矩阵
 
@@ -62,11 +62,11 @@ dotnet run --file tools/Verify.cs -- --native-container
 
 验证输入包含协议与宿主安全测试及 AOT smoke。生成的 Admin/平台支持目录和应用证据注册表不作为验证输入，避免晋升改变自身指纹；规则、计划、目标与实现仍全部绑定。修改这些输入后旧证据自动退出当前支持，历史归档保留。
 
-全覆盖门禁根据全部应用能力与 Admin API 的支持配置计算完成状态。`Release.cs` 在构建和真实业务验收前检查此门禁。当前 52/52 个审阅应用能力族均已完成实现与独立晋升，矩阵为 `complete=true`。520 项 Admin API 中 506 项为 Supported，14 项保留 FGAP v1 Compatibility。标准计划 Managed 434/434、Native AOT 391/391，旧版兼容计划分别通过 20/20。此完成状态只适用于矩阵记录的版本、运行环境和责任边界。
+全覆盖门禁根据全部应用能力与 Admin API 的支持配置计算完成状态。`Release.cs` 在构建和真实业务验收前检查此门禁。当前 52/52 个审阅应用能力族均已完成实现与独立晋升，矩阵为 `complete=true`。520 项 Admin API 中 506 项为 Supported，14 项保留 FGAP v1 Compatibility。标准协议和兼容协议的断言数量见[标准验收](contracts/application-protocol-workflows.md)和[兼容验收](contracts/application-protocol-legacy-workflows.md)。此完成状态只适用于矩阵记录的版本、运行环境和责任边界。
 
 Managed 的验收覆盖全部 52 个应用能力族。Linux Native AOT 在 `linux-musl-x64` 上覆盖其中 50 个。ASP.NET Core 浏览器 OIDC 和 SAML 的宿主集成仅在 Managed 上通过。其余 OIDC 能力按矩阵中各自的配置支持。Native AOT 使用主包快照门禁，`Platform` 的微软引擎与遥测验收属于 Managed。Admin API 的两条 FGAP 路线分别在 Managed 和 Native AOT 上验收。详见[全能力矩阵](contracts/platform-capability-matrix.md)和 [Admin API 真实验收](contracts/full-live-acceptance.md)。
 
-26.8.2 的四个包已通过本地候选验收，NuGet 尚未发布。当前候选清单记录门禁结果与包哈希。服务端专项另有逐项结果和后续计划。 [中英文升级说明与候选清单](releases/26.8.2/release-notes.md) · [28 项服务端专项](releases/26.8.2/server-validation.md)
+四个包均面向 Keycloak 26.8.3。变更、调用迁移和验证边界见[中英文升级说明](releases/26.8.3/release-notes.md)。
 
 委托撤销遵循固定服务端语义：删除 delegate 权限后，主体令牌刷新移除 may_act；刷新后的令牌不能继续委托。已经签发的 access token 有自己的有效期，不能把删除权限表述为即时撤销所有令牌。即时关闭业务还须使用宿主开关及适用的会话注销/撤销。
 

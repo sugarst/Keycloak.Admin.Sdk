@@ -7,7 +7,7 @@ using System.Text.Json.Nodes;
 
 namespace Keycloak.Admin.Sdk.Protocols;
 
-/// <summary>Pinned 26.8.1 CIBA request options. The server supports poll/ping; push delivery and user_code are not available upstream.</summary>
+/// <summary>CIBA request options. The server supports poll/ping; push delivery and user_code are not available upstream.</summary>
 public sealed class CibaAuthenticationRequest
 {
     public string? LoginHint { get; init; }

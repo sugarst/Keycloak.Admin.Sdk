@@ -567,7 +567,7 @@ public static partial class ContractSuite
         await sdk.OrganizationMember.CountAsync("value /%中", "value /%中");
         handler.AssertCalled();
         handler.ExpectedMethod = "POST"; handler.ExpectedPath = "/prefix/admin/realms/value%20%2F%25%E4%B8%AD/organizations/value%20%2F%25%E4%B8%AD/members/invite-existing-user"; handler.ResponseBody = "";
-        await sdk.OrganizationMember.InviteExistingUserAsync("value /%中", "value /%中", body: new StringContent("payload"));
+        await sdk.OrganizationMember.InviteExistingUserAsync("value /%中", "value /%中", body: new StringContent("payload"), @clientId: "q +&中");
         handler.AssertCalled();
         handler.ExpectedMethod = "POST"; handler.ExpectedPath = "/prefix/admin/realms/value%20%2F%25%E4%B8%AD/organizations/value%20%2F%25%E4%B8%AD/members/invite-user"; handler.ResponseBody = "";
         await sdk.OrganizationMember.InviteUserAsync("value /%中", "value /%中", body: new StringContent("payload"), @clientId: "q +&中");

@@ -1,6 +1,6 @@
 # 服务端认证与应用接入
 
-固定目标为 Keycloak 26.8.1。应用通过 OIDC 或 SAML 接收已经验证的身份；WebAuthn、Passkey、OTP、恢复码、邮箱确认和 Kerberos 的认证流程由 Keycloak、用户浏览器及其可信基础设施执行。SDK 不接收浏览器认证器的私钥，也不要求应用代收用户密码。
+固定目标为 Keycloak 26.8.3。应用通过 OIDC 或 SAML 接收已经验证的身份；WebAuthn、Passkey、OTP、恢复码、邮箱确认和 Kerberos 的认证流程由 Keycloak、用户浏览器及其可信基础设施执行。SDK 不接收浏览器认证器的私钥，也不要求应用代收用户密码。
 
 ## 发起登录与账号操作
 
