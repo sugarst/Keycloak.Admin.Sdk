@@ -2,9 +2,24 @@
 
 [中文](#中文) · [English](#english) · [Keycloak 26.8.3](https://github.com/keycloak/keycloak/releases/tag/26.8.3) · [Upstream migration notes](https://github.com/keycloak/keycloak/blob/26.8.3/docs/documentation/upgrading/topics/changes/changes-26_8_3.adoc)
 
+## 发布与下载 / Downloads
+
+[GitHub Release v26.8.3](https://github.com/sugarst/Keycloak.Admin.Sdk/releases/tag/v26.8.3) · [NuGet 发布记录 / Publication record](publication.json) · [GitHub 附件清单 / Asset list](github-release.json)
+
+| NuGet.org | 发布时间 / Published (UTC) |
+| --- | --- |
+| [Keycloak.Admin.Sdk 26.8.3](https://www.nuget.org/packages/Keycloak.Admin.Sdk/26.8.3) | 2026-12-25 05:39:15.767 |
+| [Keycloak.Admin.Sdk.Protocols 26.8.3](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Protocols/26.8.3) | 2026-12-25 05:39:37.83 |
+| [Keycloak.Admin.Sdk.Hosting 26.8.3](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Hosting/26.8.3) | 2026-12-25 05:39:52.81 |
+| [Keycloak.Admin.Sdk.Platform 26.8.3](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Platform/26.8.3) | 2026-12-25 05:40:06.813 |
+
 ## 中文
 
-四个 SDK 包只面向 Keycloak **26.8.3**，本地验收不触发发布。开发及构建使用 .NET SDK 10.0.405。包之间的引用同步到 26.8.3，第三方依赖版本不变。固定的源码提交、OpenAPI 校验值和容器镜像摘要见[版本基线](../../../contracts/baseline.json)。
+维护者已将四个包手动上传至 NuGet.org。四个包均可搜索、可下载，已通过仓库签名和官方目录 SHA-512 校验。除 NuGet 添加的 `.signature.p7s` 外，包内每个文件都与 GitHub 附件逐字节一致，包括图标和中英文更新说明。请使用发布记录中的 `publishedPackageSha256` 核对 NuGet 下载件，使用 `candidatePackageSha256` 核对 GitHub 原包。
+
+包元数据记录的是构建时的提交 `8a60f80b`。发布标签指向 `b5e56693`，其源码指纹与[原始验收清单](3e5f3a1a9031b52dd94348b625fb547c5f195999383e1af1c1866837aade4869.json)一致。清单中的 `published=false` 记录构建时的状态。
+
+四个 SDK 包只面向 Keycloak **26.8.3**。开发及构建使用 .NET SDK 10.0.405。包之间的引用同步到 26.8.3，第三方依赖版本不变。固定的源码提交、OpenAPI 校验值和容器镜像摘要见[版本基线](../../../contracts/baseline.json)。
 
 ### 组织邀请
 
@@ -42,7 +57,11 @@ await sdk.OrganizationMember.InviteExistingUserAsync(
 
 ## English
 
-All four packages target Keycloak **26.8.3** only. The build uses .NET SDK 10.0.405 with unchanged third-party dependency versions. Local validation does not publish packages. The [baseline](../../../contracts/baseline.json) pins the source revision, OpenAPI checksum and server image digest.
+The maintainer manually published all four packages to NuGet.org. Each package is searchable and downloadable. Repository signatures and catalog SHA-512 hashes were verified. All files, including the icon and bilingual notes, match the GitHub assets byte for byte except for the added `.signature.p7s`. Use `publishedPackageSha256` for NuGet downloads and `candidatePackageSha256` for GitHub downloads.
+
+The package metadata records the build-time HEAD `8a60f80b`. The release tag points to `b5e56693`, whose source fingerprint matches the [original acceptance manifest](3e5f3a1a9031b52dd94348b625fb547c5f195999383e1af1c1866837aade4869.json). Its `published=false` value describes the build-time state.
+
+All four packages target Keycloak **26.8.3** only. The build uses .NET SDK 10.0.405 with unchanged third-party dependency versions. The [baseline](../../../contracts/baseline.json) pins the source revision, OpenAPI checksum and server image digest.
 
 ### Calling the invitation API
 

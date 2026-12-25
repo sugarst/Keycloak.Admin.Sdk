@@ -2,7 +2,10 @@
 
 记录可分发版本的变化；本地候选通过验收后生成的机器记录见 [docs/releases](docs/releases/README.md)。实际发布以对应发布记录中的 NuGet 链接和发布时间为准。
 
-## 26.8.3（未发布 / Unreleased）
+## 26.8.3（已发布 / Published · 2026-12-25）
+
+- 维护者已手动发布四个 NuGet 包。四包均可搜索和下载，仓库签名验证通过，包内容与 [GitHub Release v26.8.3](https://github.com/sugarst/Keycloak.Admin.Sdk/releases/tag/v26.8.3) 附件一致。见[发布记录](docs/releases/26.8.3/publication.json)。
+- All four packages are listed, indexed and downloadable on NuGet.org. Repository signatures passed verification. All entries except the NuGet signature match the [GitHub release assets](docs/releases/26.8.3/github-release.json) byte for byte.
 
 - 四包精确对齐 Keycloak 26.8.3 的 520 个管理操作。已有用户邀请支持 `clientId`，调用方需重新编译。真实服务回归覆盖作用域管理权限、SCIM 列表与搜索可见性以及 PAR 长度限制。[中英文升级说明](docs/releases/26.8.3/release-notes.md)
 - All four packages target Keycloak 26.8.3 exclusively. Recompile callers of `InviteExistingUserAsync` for the new optional `clientId` parameter. Live regressions cover scope assignment, SCIM visibility, invitation targets and PAR limits. Dependency versions are unchanged.
