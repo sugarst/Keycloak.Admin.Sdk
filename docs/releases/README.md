@@ -25,6 +25,8 @@
 
 `26.8.3` 的四个包已由维护者手动发布至 NuGet.org。查看[中英文说明及下载链接](26.8.3/release-notes.md)、[NuGet 发布记录](26.8.3/publication.json)和[GitHub 发布回执](26.8.3/github-release.json)。原始验收清单保留构建时的状态。
 
+`26.8.3.1` 的四个包已由维护者手动发布至 NuGet.org。查看[中英文说明及下载链接](26.8.3.1/release-notes.md)、[NuGet 发布记录](26.8.3.1/publication.json)和[GitHub 发布回执](26.8.3.1/github-release.json)。原始验收清单保留构建时的状态。
+
 `26.8.4` 的四个包已由维护者手动发布至 NuGet.org。查看[中英文说明及下载链接](26.8.4/release-notes.md)、[NuGet 发布记录](26.8.4/publication.json)和[GitHub 发布回执](26.8.4/github-release.json)。原始验收清单保留构建时的状态。
 
 ## 单独保存的制品
