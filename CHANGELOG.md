@@ -10,6 +10,13 @@
 - 四包仅面向 Keycloak 26.8.4。Admin API 从 520 增至 522 项。组织邀请新增 `clientId` 参数，需重新编译。详见[升级说明](docs/releases/26.8.4/release-notes.md)。
 - Add assignable client scopes and federated identity link queries. Verify delegated permissions, consent form submission, PAR limits and SCIM membership changes on the pinned server. Package dependencies are unchanged.
 
+## 26.8.3.1（已发布 / Published · 2026-12-29）
+
+- 四个包已在 NuGet.org 上架，仓库签名和包内容核验通过。见[发布说明与下载](docs/releases/26.8.3.1/release-notes.md)、[核验记录](docs/releases/26.8.3.1/publication.json)和 [GitHub Release](https://github.com/sugarst/Keycloak.Admin.Sdk/releases/tag/v26.8.3.1)。
+
+- 四个包继续面向 Keycloak 26.8.3 和 .NET 10。Protocols 和 Hosting 将 IdentityModel 最低依赖版本提升至 8.26.0。使用中央包管理的应用请同步检查版本固定项。
+- All four packages retain Keycloak 26.8.3 and .NET 10. Protocols and Hosting now require IdentityModel 8.26.0 or later. Check any central version pins before upgrading.
+
 ## 26.8.3（已发布 / Published · 2026-12-25）
 
 - 维护者已手动发布四个 NuGet 包。四包均可搜索和下载，仓库签名验证通过，包内容与 [GitHub Release v26.8.3](https://github.com/sugarst/Keycloak.Admin.Sdk/releases/tag/v26.8.3) 附件一致。见[发布记录](docs/releases/26.8.3/publication.json)。

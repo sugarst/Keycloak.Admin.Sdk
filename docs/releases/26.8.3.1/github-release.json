@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "publicationTarget": "GitHub Release",
+  "packageVersion": "26.8.3.1",
+  "keycloakVersion": "26.8.3",
+  "releaseId": 502007784,
+  "releaseUrl": "https://github.com/sugarst/Keycloak.Admin.Sdk/releases/tag/v26.8.3.1",
+  "tag": "v26.8.3.1",
+  "tagCommit": "109dca00060af4c9e157dcf78aea84abc8723190",
+  "packageBuildCommit": "54fd0e7176c0931ccdbd0e1ec8da135defde3484",
+  "sourceFingerprint": "76e92758e34e249730e3ca3c230e9fda30b82fbb1530648e201592caed115554",
+  "candidateManifest": "docs/releases/26.8.3.1/76e92758e34e249730e3ca3c230e9fda30b82fbb1530648e201592caed115554.json",
+  "publishedUtc": "2026-12-29T07:20:08Z",
+  "draft": false,
+  "prerelease": false,
+  "nugetOrgUploadedByThisRelease": false,
+  "assets": [
+    {
+      "name": "Keycloak.Admin.Sdk-26.8.3.1-source.zip",
+      "size": 6137258,
+      "sha256": "830404a49e7d838cf3913a89d3554cee22faa3081c1fbda83b03d9355b9ef75c",
+      "url": "https://github.com/sugarst/Keycloak.Admin.Sdk/releases/download/v26.8.3.1/Keycloak.Admin.Sdk-26.8.3.1-source.zip",
+      "state": "uploaded"
+    },
+    {
+      "name": "Keycloak.Admin.Sdk.26.8.3.1.nupkg",
+      "size": 431774,
+      "sha256": "836104b71f00b8771732305ae53bad02c9f64846059fe41bd25f976afc27fceb",
+      "url": "https://github.com/sugarst/Keycloak.Admin.Sdk/releases/download/v26.8.3.1/Keycloak.Admin.Sdk.26.8.3.1.nupkg",
+      "state": "uploaded"
+    },
+    {
+      "name": "Keycloak.Admin.Sdk.Hosting.26.8.3.1.nupkg",
+      "size": 66504,
+      "sha256": "17f1ebe502084b8f9c36ba45ebe2a7228e7c9142a36a287763b22ed171e8165b",
+      "url": "https://github.com/sugarst/Keycloak.Admin.Sdk/releases/download/v26.8.3.1/Keycloak.Admin.Sdk.Hosting.26.8.3.1.nupkg",
+      "state": "uploaded"
+    },
+    {
+      "name": "Keycloak.Admin.Sdk.Platform.26.8.3.1.nupkg",
+      "size": 29055,
+      "sha256": "bf6b7a95464779635d5640399fcc28877c58f578851c1e52eb5acffe83809001",
+      "url": "https://github.com/sugarst/Keycloak.Admin.Sdk/releases/download/v26.8.3.1/Keycloak.Admin.Sdk.Platform.26.8.3.1.nupkg",
+      "state": "uploaded"
+    },
+    {
+      "name": "Keycloak.Admin.Sdk.Protocols.26.8.3.1.nupkg",
+      "size": 161269,
+      "sha256": "0f9be3d7e9f73544177add298171569c8c63fed33d570f1fed493a20c7d8e86a",
+      "url": "https://github.com/sugarst/Keycloak.Admin.Sdk/releases/download/v26.8.3.1/Keycloak.Admin.Sdk.Protocols.26.8.3.1.nupkg",
+      "state": "uploaded"
+    },
+    {
+      "name": "release-manifest.json",
+      "size": 213051,
+      "sha256": "af29a4b90d0d40a894401dba3bb41aa4f293b7b77c8851aa90c6ec7d28ada032",
+      "url": "https://github.com/sugarst/Keycloak.Admin.Sdk/releases/download/v26.8.3.1/release-manifest.json",
+      "state": "uploaded"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "size": 717,
+      "sha256": "cb981072b82ce170dc5ddcacfe2fc2fe04c9e2d705f8406d23b2c759e0e8b2a5",
+      "url": "https://github.com/sugarst/Keycloak.Admin.Sdk/releases/download/v26.8.3.1/SHA256SUMS.txt",
+      "state": "uploaded"
+    },
+    {
+      "name": "validation-evidence.zip",
+      "size": 789943,
+      "sha256": "d7ed557435ee3897cfcf7ec7eb53e3d7ca74492a087f3464bc9009f940383718",
+      "url": "https://github.com/sugarst/Keycloak.Admin.Sdk/releases/download/v26.8.3.1/validation-evidence.zip",
+      "state": "uploaded"
+    }
+  ]
+}
