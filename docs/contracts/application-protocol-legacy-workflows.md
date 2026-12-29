@@ -1,11 +1,11 @@
 # 兼容应用协议工作流验收
 
-固定 Keycloak 26.8.4，验证输入指纹 `c20e8cd641ae8b01a17e6082203aa7f4260b2ca24e7583d55cc6f2ca7b166aa1`。
+固定 Keycloak 26.8.4，验证输入指纹 `d39dc86b1f496eb5bb98a25d85d70c5252f8770d29719007917fddaca3673bd9`。
 
 | 运行模式 | 业务断言 | 不可变证据 |
 | --- | --- | --- |
-| managed | 20/20 | [ba7a31e18299](application-protocol-evidence/ba7a31e1829970a862fe33c3e3b091ec413bffa3397447026a107e462f425213.json) |
-| native-aot | 20/20 | [43b0565b29d2](application-protocol-evidence/43b0565b29d2dc9ffe5426c952fe8ac5bf272ceded24c5d6910e33522d553d65.json) |
+| managed | 20/20 | [7a9cc0b424f0](application-protocol-evidence/7a9cc0b424f08a0785c953397636e08175cc3db7075a19a3d99258fd83479bad.json) |
+| native-aot | 20/20 | [5922692454a1](application-protocol-evidence/5922692454a1d5b818c67a33a1ef5b9cc65c60973aa204b043b534dc95f3db3c.json) |
 
 覆盖 FGAP v1 下的旧版令牌交换、授权模拟身份和旧版身份代理令牌访问。两个运行模式均在隔离容器网络实际调用固定服务端。
 

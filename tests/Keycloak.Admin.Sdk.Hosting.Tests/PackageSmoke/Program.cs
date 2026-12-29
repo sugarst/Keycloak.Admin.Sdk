@@ -31,7 +31,7 @@ foreach (string name in new[] { "Microsoft.IdentityModel.Abstractions", "Microso
 {
     var assembly = Assembly.Load(name);
     string version = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion.Split('+')[0];
-    if (!Version.TryParse(version, out var actual) || actual.Major != 8 || actual.Minor != 25 || actual.Build != 0)
+    if (!Version.TryParse(version, out var actual) || actual.Major != 8 || actual.Minor != 26 || actual.Build != 0)
         throw new InvalidOperationException($"Package consumer loaded a mismatched IdentityModel component: {name} {version}.");
 }
 var services = new ServiceCollection();
@@ -40,4 +40,4 @@ services.AddFeatureManagement().AddKeycloakApplicationInsightsTelemetry();
 using var provider = services.BuildServiceProvider();
 _ = provider.GetRequiredService<IVariantFeatureManager>();
 Console.WriteLine("PASS Managed Hosting/Platform package consumer, optional telemetry disabled, and XML/PKCS/COSE/CBOR/Bcl cryptography >= 10.0.16.");
-Console.WriteLine("PASS all nine IdentityModel runtime components aligned at 8.25.0.");
+Console.WriteLine("PASS all nine IdentityModel runtime components aligned at 8.26.0.");

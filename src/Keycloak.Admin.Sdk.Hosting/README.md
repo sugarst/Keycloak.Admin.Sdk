@@ -2,7 +2,7 @@
 
 当前开发模块提供固定 Keycloak 目标的 Managed 宿主集成。依赖成熟的 ASP.NET Core OIDC/JWT 与 ITfoxtec SAML 实现；引用依赖不产生完整协议验收，实际支持以应用能力矩阵为准。
 
-要求 .NET/ASP.NET Core 10.0.16 或更新的 10.0 补丁版本。SAML 使用 ITfoxtec 4.23.1，OIDC/JWT/SAML 的九个 IdentityModel 组件统一为 8.25.0，并保留 Bcl.Cryptography 10.0.16 安全下限。
+要求 .NET/ASP.NET Core 10.0.16 或更新的 10.0 补丁版本。SAML 使用 ITfoxtec 4.23.1，OIDC/JWT/SAML 的九个 IdentityModel 组件统一为 8.26.0，并保留 Bcl.Cryptography 10.0.16 安全下限。
 
 通过 `ProtocolTransport.CreateSupported` 创建传输后，宿主集成也必须先通过独立支持策略和 `Keycloak.Admin.Sdk.Platform` 的统一开关面。普通构造传输只用于显式协议开发及候选验收。
 
