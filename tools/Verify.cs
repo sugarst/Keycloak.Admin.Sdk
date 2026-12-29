@@ -96,8 +96,8 @@ return await ScriptHost.ExecuteAsync(args,
         (string Dependency, string Version)[] versions = id switch
         {
             "Keycloak.Admin.Sdk" => [("Microsoft.Extensions.Http", "10.0.16"), ("Microsoft.Extensions.Http.Resilience", "10.11.1")],
-            "Keycloak.Admin.Sdk.Protocols" => [("Microsoft.IdentityModel.JsonWebTokens", "8.25.0"), ("Microsoft.Bcl.Cryptography", "10.0.16"), ("System.Security.Cryptography.Cose", "10.0.16")],
-            "Keycloak.Admin.Sdk.Hosting" => [("ITfoxtec.Identity.Saml2", "4.23.1"), ("Microsoft.IdentityModel.Protocols.OpenIdConnect", "8.25.0"), ("Microsoft.IdentityModel.Tokens.Saml", "8.25.0"),
+            "Keycloak.Admin.Sdk.Protocols" => [("Microsoft.IdentityModel.JsonWebTokens", "8.26.0"), ("Microsoft.Bcl.Cryptography", "10.0.16"), ("System.Security.Cryptography.Cose", "10.0.16")],
+            "Keycloak.Admin.Sdk.Hosting" => [("ITfoxtec.Identity.Saml2", "4.23.1"), ("Microsoft.IdentityModel.Protocols.OpenIdConnect", "8.26.0"), ("Microsoft.IdentityModel.Tokens.Saml", "8.26.0"),
                 ("System.Security.Cryptography.Pkcs", "10.0.16"), ("System.Security.Cryptography.Xml", "10.0.16"),
                 ("Microsoft.AspNetCore.Authentication.OpenIdConnect", "10.0.16"), ("Microsoft.AspNetCore.Authentication.JwtBearer", "10.0.16")],
             _ => []
