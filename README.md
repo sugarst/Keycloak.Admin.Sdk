@@ -6,8 +6,6 @@
 
 **26.8.4.1 已发布至 NuGet.org** · [GitHub Release v26.8.4.1](https://github.com/sugarst/Keycloak.Admin.Sdk/releases/tag/v26.8.4.1) · [发布核验记录](docs/releases/26.8.4.1/publication.json)
 
-[Keycloak.Admin.Sdk](https://www.nuget.org/packages/Keycloak.Admin.Sdk/26.8.4.1) · [Protocols](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Protocols/26.8.4.1) · [Hosting](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Hosting/26.8.4.1) · [Platform](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Platform/26.8.4.1)
-
 [SDK 26.8.4.1 发布说明](docs/releases/26.8.4.1/release-notes.md) · [Keycloak 26.8.4 中英文升级说明](docs/releases/26.8.4/release-notes.md)
 
 SDK 26.8.4.1 保持公共 API 不变，Protocols 和 Hosting 要求 IdentityModel 8.26.0 或更高版本。
@@ -16,7 +14,49 @@ SDK 26.8.4.1 保持公共 API 不变，Protocols 和 Hosting 要求 IdentityMode
 
 公开 API 仍可能调整。开发时可引用[核心项目](src/Keycloak.Admin.Sdk/Keycloak.Admin.Sdk.csproj)。
 
+## 如何选择 NuGet 包
+
+只需**管理用户和角色**时，安装主包即可。为 **ASP.NET Core 应用接入登录**时，优先选 Hosting。应用需要自行控制登录流程时，选 Protocols。
+
+| NuGet 包 | 功能定位 | 适用场景 | Native AOT |
+| --- | --- | --- | --- |
+| [Keycloak.Admin.Sdk](https://www.nuget.org/packages/Keycloak.Admin.Sdk/26.8.4.1) | Admin REST API 与服务账号认证 | 在后台服务中开通用户账号、分配角色，或管理 Realm 和客户端。 | 已验证 `linux-musl-x64` |
+| [Keycloak.Admin.Sdk.Protocols](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Protocols/26.8.4.1) | OAuth、OIDC 协议客户端、令牌交换、账户 API 和 SCIM | 为桌面应用实现 PKCE 登录，在微服务间交换令牌，或通过 SCIM 同步用户。 | 已验证 `linux-musl-x64` |
+| [Keycloak.Admin.Sdk.Hosting](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Hosting/26.8.4.1) | ASP.NET Core 认证和会话集成 | 为 Web 应用接入 OIDC 单点登录和注销，在 API 中验证 JWT Bearer 令牌，或让应用作为 SAML 服务提供方接入单点登录。 | 仅托管运行时 |
+| [Keycloak.Admin.Sdk.Platform](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Platform/26.8.4.1) | 统一控制管理接口和应用协议的功能开关 | 通过 Microsoft.FeatureManagement 分批启用功能，按需将开关评估结果发送到 Application Insights。 | 仅托管运行时 |
+
+钱包与身份代理场景详见 [Protocols](src/Keycloak.Admin.Sdk.Protocols/README.md)，MCP 资源元数据配置详见 [Hosting](src/Keycloak.Admin.Sdk.Hosting/README.md)。
+
+### 包依赖关系
+
+箭头指向**直接依赖的包**。NuGet 会自动还原传递依赖。
+
+```mermaid
+flowchart TD
+    H["Hosting<br/>ASP.NET Core 认证"]
+    F["Platform<br/>功能开关"]
+    P["Protocols<br/>身份协议"]
+    A["Keycloak.Admin.Sdk<br/>管理接口"]
+    H --> P
+    F --> P
+    P --> A
+    style H fill:#ffedd5,stroke:#c2410c,color:#7c2d12,stroke-width:2px
+    style F fill:#f3e8ff,stroke:#9333ea,color:#581c87,stroke-width:2px
+    style P fill:#dcfce7,stroke:#15803d,color:#14532d,stroke-width:2px
+    style A fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+```
+
+Hosting 和 Platform 都依赖 Protocols，Protocols 再依赖主包。若 ASP.NET Core 应用同时需要认证和统一功能开关，请**同时安装 Hosting 和 Platform**。直接引用的 SDK 包应保持版本一致。
+
+功能开关控制应用可以发起哪些 SDK 调用。Keycloak 仍会校验调用方的权限。
+
 ## 快速开始
+
+以下管理接口示例只需安装主包。
+
+```shell
+dotnet add package Keycloak.Admin.Sdk --version 26.8.4.1
+```
 
 先在 Keycloak 配置服务账号及目标 realm 的管理权限，再在 ASP.NET Core 或 Generic Host 中注册：
 
@@ -79,13 +119,6 @@ Platform 同包接入 Microsoft.FeatureManagement 及官方 Application Insights
 本分支以两种独立矩阵维护支持范围：[Admin API 操作矩阵](docs/contracts/admin-api-support-matrix.tsv)，以及包含 80 个上游功能开关、52 个应用能力族的[全能力矩阵](docs/contracts/platform-capability-matrix.md)。应用可调用能力按固定版本和运行模式独立验收；部署、数据库、多集群、服务端界面和 Java SPI 的责任边界见[实施说明](docs/full-platform-coverage.md)。下述 522 项覆盖只属于 Admin API。
 
 标准协议、兼容协议和管理接口分别在目标镜像上验证。各运行模式的实际通过数见[标准协议验收](docs/contracts/application-protocol-workflows.md)、[兼容协议验收](docs/contracts/application-protocol-legacy-workflows.md)和[管理接口验收](docs/contracts/full-live-acceptance.md)。
-
-| 包 | 使用场景 |
-| --- | --- |
-| `Keycloak.Admin.Sdk` | 管理接口、服务账号认证与支持策略 |
-| `Keycloak.Admin.Sdk.Protocols` | 应用 OIDC/OAuth、账户、SCIM、授权、钱包及身份代理；支持 Managed 和已验证的 Linux Native AOT |
-| `Keycloak.Admin.Sdk.Hosting` | ASP.NET Core 登录、资源令牌、注销、MCP 元数据及 SAML；仅 Managed |
-| `Keycloak.Admin.Sdk.Platform` | Managed 宿主统一开关面；支持微软引擎与可选官方 Application Insights 遥测 |
 
 主包按 HTTP 方法 + 路径生成了 522 项 Admin API 操作。已纳入支持范围的功能包括 realm、用户、组、角色、客户端、客户端作用域、身份提供方、认证流程、授权策略、组织、工作流及管理控制台扩展等。实际可用范围还取决于声明的 FGAP 路线、服务器功能配置和账号权限。
 

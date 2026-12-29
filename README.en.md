@@ -6,8 +6,6 @@ A **.NET 10 / Native AOT** client for the Keycloak Admin REST API, pinned to **K
 
 **26.8.4.1 is available on NuGet.org** · [GitHub Release v26.8.4.1](https://github.com/sugarst/Keycloak.Admin.Sdk/releases/tag/v26.8.4.1) · [Publication record](docs/releases/26.8.4.1/publication.json)
 
-[Keycloak.Admin.Sdk](https://www.nuget.org/packages/Keycloak.Admin.Sdk/26.8.4.1) · [Protocols](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Protocols/26.8.4.1) · [Hosting](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Hosting/26.8.4.1) · [Platform](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Platform/26.8.4.1)
-
 [SDK 26.8.4.1 release notes](docs/releases/26.8.4.1/release-notes.md) · [Upgrade guide for Keycloak 26.8.4](docs/releases/26.8.4/release-notes.md)
 
 SDK 26.8.4.1 keeps the public API unchanged. Protocols and Hosting now require IdentityModel 8.26.0 or later.
@@ -16,7 +14,49 @@ All four SDK packages target this server version only. Use `GetAvailableClientSc
 
 Public APIs may change. For development, reference the [core project](src/Keycloak.Admin.Sdk/Keycloak.Admin.Sdk.csproj).
 
+## Choose a NuGet package
+
+For **user and role administration**, install only the core package. For **ASP.NET Core sign-in**, start with Hosting. Choose Protocols when your application manages the login flow itself.
+
+| NuGet package | Role | When to use it | Native AOT |
+| --- | --- | --- | --- |
+| [Keycloak.Admin.Sdk](https://www.nuget.org/packages/Keycloak.Admin.Sdk/26.8.4.1) | Admin REST API and service accounts | Provision users, assign roles, or manage realms and clients from a backend service. | Verified on `linux-musl-x64` |
+| [Keycloak.Admin.Sdk.Protocols](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Protocols/26.8.4.1) | OAuth and OIDC clients, token exchange, Account API and SCIM | Build a desktop sign-in flow with PKCE, exchange tokens between services, or sync users via SCIM. | Verified on `linux-musl-x64` |
+| [Keycloak.Admin.Sdk.Hosting](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Hosting/26.8.4.1) | ASP.NET Core authentication and session integration | Add OIDC single sign-on and logout to a web app, validate JWT bearer tokens in an API, or configure your app as a SAML service provider. | Managed only |
+| [Keycloak.Admin.Sdk.Platform](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Platform/26.8.4.1) | Shared feature flags for Admin API and protocol calls | Roll out a capability gradually with Microsoft.FeatureManagement and optionally track evaluations in Application Insights. | Managed only |
+
+For wallet and identity brokering workflows, see [Protocols](src/Keycloak.Admin.Sdk.Protocols/README.md). For MCP resource metadata, see [Hosting](src/Keycloak.Admin.Sdk.Hosting/README.md).
+
+### Package dependencies
+
+Each arrow points to a **direct dependency**. NuGet restores transitive dependencies automatically.
+
+```mermaid
+flowchart TD
+    H["Hosting<br/>ASP.NET Core authentication"]
+    F["Platform<br/>Feature flags"]
+    P["Protocols<br/>Identity protocols"]
+    A["Keycloak.Admin.Sdk<br/>Admin REST API"]
+    H --> P
+    F --> P
+    P --> A
+    style H fill:#ffedd5,stroke:#c2410c,color:#7c2d12,stroke-width:2px
+    style F fill:#f3e8ff,stroke:#9333ea,color:#581c87,stroke-width:2px
+    style P fill:#dcfce7,stroke:#15803d,color:#14532d,stroke-width:2px
+    style A fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+```
+
+Hosting and Platform each depend on Protocols, which depends on the core package. **Install both Hosting and Platform** if your ASP.NET Core app needs authentication and shared feature flags. Keep all directly referenced SDK packages on the same version.
+
+Feature flags control which SDK calls the application can make. Keycloak still checks the caller’s permissions.
+
 ## Quick start
+
+Install the core package for the Admin API example below.
+
+```shell
+dotnet add package Keycloak.Admin.Sdk --version 26.8.4.1
+```
 
 Configure a Keycloak service account with management permissions for the target realm, then register the SDK in ASP.NET Core or a Generic Host:
 
@@ -91,13 +131,6 @@ Platform integrates Microsoft.FeatureManagement and its official Application Ins
 This branch maintains separate matrices for [Admin API operations](docs/contracts/admin-api-support-matrix.tsv) and [platform capabilities](docs/contracts/platform-capability-matrix.md), covering 80 pinned upstream feature flags and 52 application capability families. Application capabilities are independently verified for an exact version and runtime. Deployment, databases, clustering, server UI and Java SPI responsibilities are documented in the [implementation scope](docs/full-platform-coverage.md). The 522-operation count below applies only to the Admin API.
 
 The [standard protocol report](docs/contracts/application-protocol-workflows.md), [legacy protocol report](docs/contracts/application-protocol-legacy-workflows.md) and [Admin API results](docs/contracts/full-live-acceptance.md) identify the checks completed for each runtime on the pinned server image.
-
-| Package | Use |
-| --- | --- |
-| `Keycloak.Admin.Sdk` | Admin API, service-account authentication and support policy |
-| `Keycloak.Admin.Sdk.Protocols` | Application OIDC/OAuth, Account, SCIM, authorization, wallets and identity brokering; Managed and verified Linux Native AOT |
-| `Keycloak.Admin.Sdk.Hosting` | ASP.NET Core login, resource tokens, logout, MCP metadata and SAML; Managed only |
-| `Keycloak.Admin.Sdk.Platform` | Managed host switches for Admin and protocols, with Microsoft's engine and optional official Application Insights telemetry |
 
 The main package generates 522 Admin API operations, counted by HTTP method and path. Supported areas include realms, users, groups, roles, clients, client scopes, identity providers, authentication flows, authorization policies, organizations, workflows and admin console extensions. Availability also depends on the declared FGAP route, server features and account permissions.
 
