@@ -4,13 +4,15 @@
 
 面向 **.NET 10 / Native AOT** 的 Keycloak Admin REST API 客户端，本分支的固定目标是 **Keycloak 26.8.4**。主包引用 Microsoft.Extensions.Http **10.0.16** 和 Microsoft.Extensions.Http.Resilience **10.11.1**，使用源生成 JSON 元数据，默认关闭反射序列化。仓库固定 .NET SDK **10.0.405**。
 
-**26.8.4 已发布至 NuGet.org** · [GitHub Release v26.8.4](https://github.com/sugarst/Keycloak.Admin.Sdk/releases/tag/v26.8.4) · [发布核验记录](docs/releases/26.8.4/publication.json)
+**26.8.4.1 已发布至 NuGet.org** · [GitHub Release v26.8.4.1](https://github.com/sugarst/Keycloak.Admin.Sdk/releases/tag/v26.8.4.1) · [发布核验记录](docs/releases/26.8.4.1/publication.json)
 
-[Keycloak.Admin.Sdk](https://www.nuget.org/packages/Keycloak.Admin.Sdk/26.8.4) · [Protocols](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Protocols/26.8.4) · [Hosting](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Hosting/26.8.4) · [Platform](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Platform/26.8.4)
+[Keycloak.Admin.Sdk](https://www.nuget.org/packages/Keycloak.Admin.Sdk/26.8.4.1) · [Protocols](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Protocols/26.8.4.1) · [Hosting](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Hosting/26.8.4.1) · [Platform](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Platform/26.8.4.1)
 
-[Keycloak 26.8.4 中英文升级说明](docs/releases/26.8.4/release-notes.md)
+[SDK 26.8.4.1 发布说明](docs/releases/26.8.4.1/release-notes.md) · [Keycloak 26.8.4 中英文升级说明](docs/releases/26.8.4/release-notes.md)
 
-四个 26.8.4 包只面向本版服务端。新增 `GetAvailableClientScopesAsync` 和 `GetFederatedIdentityLinksAsync`。调用 `InviteExistingUserAsync` 的项目需重新编译，省略新增的 `clientId` 时请用命名参数传递 `cancellationToken`。
+SDK 26.8.4.1 保持公共 API 不变，Protocols 和 Hosting 要求 IdentityModel 8.26.0 或更高版本。
+
+四个 SDK 包只面向本版服务端。新增 `GetAvailableClientScopesAsync` 和 `GetFederatedIdentityLinksAsync`。调用 `InviteExistingUserAsync` 的项目需重新编译，省略新增的 `clientId` 时请用命名参数传递 `cancellationToken`。
 
 公开 API 仍可能调整。开发时可引用[核心项目](src/Keycloak.Admin.Sdk/Keycloak.Admin.Sdk.csproj)。
 

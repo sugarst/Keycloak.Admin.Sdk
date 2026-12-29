@@ -2,7 +2,9 @@
 
 记录可分发版本的变化；本地候选通过验收后生成的机器记录见 [docs/releases](docs/releases/README.md)。实际发布以对应发布记录中的 NuGet 链接和发布时间为准。
 
-## 26.8.4.1（候选 / Candidate）
+## 26.8.4.1（已发布 / Published · 2026-12-29）
+
+- 四个包已在 NuGet.org 上架，仓库签名和包内容核验通过。见[发布说明与下载](docs/releases/26.8.4.1/release-notes.md)、[核验记录](docs/releases/26.8.4.1/publication.json)和 [GitHub Release](https://github.com/sugarst/Keycloak.Admin.Sdk/releases/tag/v26.8.4.1)。
 
 - 四个包继续面向 Keycloak 26.8.4 和 .NET 10。Protocols 和 Hosting 将 IdentityModel 最低依赖版本提升至 8.26.0。使用中央包管理的应用请同步检查版本固定项。
 - All four packages retain Keycloak 26.8.4 and .NET 10. Protocols and Hosting now require IdentityModel 8.26.0 or later. Check any central version pins before upgrading.

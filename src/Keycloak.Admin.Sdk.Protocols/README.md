@@ -10,7 +10,7 @@ JAR 使用 `OidcRequestObjectSigner` 配合 `OidcLoginTransaction.StartSignedAsy
 
 默认交互登录使用 code + PKCE。显式兼容集成可使用 `OidcBrowserTransaction` 的隐式／混合／none 响应；前端 ID Token 强制绑定适用的 access token/code hash，OAuth-only 与 none 不产生登录身份。JWE 支持宿主提供的解密密钥及 RSA-OAEP／RSA-OAEP-256，禁止 RSA1_5 解包。宿主始终负责保护并绑定原始浏览器事务。
 
-[Keycloak.Admin.Sdk.Protocols 26.8.4](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Protocols/26.8.4) 已发布至 NuGet.org。ASP.NET Core 会话和 SAML SP 位于单独的 Managed `Keycloak.Admin.Sdk.Hosting` 包。每项协议、认证和钱包能力都按独立运行时证据晋升；具体支持以矩阵为准。服务端版本、功能阶段、授权和同意须独立核验。
+[Keycloak.Admin.Sdk.Protocols 26.8.4.1](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Protocols/26.8.4.1) 已发布至 NuGet.org。ASP.NET Core 会话和 SAML SP 位于单独的 Managed `Keycloak.Admin.Sdk.Hosting` 包。每项协议、认证和钱包能力都按独立运行时证据晋升；具体支持以矩阵为准。服务端版本、功能阶段、授权和同意须独立核验。
 
 服务器托管认证可通过 `OidcAuthorizationOptions.Action` 与 `RequiredAuthenticationCapabilities` 声明独立依赖。WebAuthn、Passkey、恢复码、邮箱确认、Kerberos、临时身份与弃用兼容流程分别控制；验证刷新身份时使用 `ValidateRefreshedIdTokenAsync` 绑定原先已验证的用户和客户端。详见[认证集成](../../docs/authentication-integration.md)。
 
