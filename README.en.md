@@ -4,11 +4,13 @@
 
 A **.NET 10 / Native AOT** client for the Keycloak Admin REST API, pinned to **Keycloak 26.8.3** on this branch. The main package references Microsoft.Extensions.Http **10.0.16** and Microsoft.Extensions.Http.Resilience **10.11.1**, and uses source-generated JSON metadata with reflection serialization disabled. This repository pins .NET SDK **10.0.405**.
 
-**26.8.3 is available on NuGet.org** · [GitHub Release v26.8.3](https://github.com/sugarst/Keycloak.Admin.Sdk/releases/tag/v26.8.3) · [Publication record](docs/releases/26.8.3/publication.json)
+**26.8.3.1 is available on NuGet.org** · [GitHub Release v26.8.3.1](https://github.com/sugarst/Keycloak.Admin.Sdk/releases/tag/v26.8.3.1) · [Publication record](docs/releases/26.8.3.1/publication.json)
 
-[Keycloak.Admin.Sdk](https://www.nuget.org/packages/Keycloak.Admin.Sdk/26.8.3) · [Protocols](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Protocols/26.8.3) · [Hosting](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Hosting/26.8.3) · [Platform](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Platform/26.8.3)
+[Keycloak.Admin.Sdk](https://www.nuget.org/packages/Keycloak.Admin.Sdk/26.8.3.1) · [Protocols](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Protocols/26.8.3.1) · [Hosting](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Hosting/26.8.3.1) · [Platform](https://www.nuget.org/packages/Keycloak.Admin.Sdk.Platform/26.8.3.1)
 
-[Keycloak 26.8.3 upgrade notes](docs/releases/26.8.3/release-notes.md)
+[SDK 26.8.3.1 release notes](docs/releases/26.8.3.1/release-notes.md) · [Keycloak 26.8.3 upgrade notes](docs/releases/26.8.3/release-notes.md)
+
+SDK 26.8.3.1 keeps the public API unchanged. Protocols and Hosting now require IdentityModel 8.26.0 or later.
 
 All four SDK packages target this exact server version. `InviteExistingUserAsync` accepts an optional `clientId` query argument. Recompile callers and pass `cancellationToken` by name if omitting `clientId`.
 
